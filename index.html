@@ -94,24 +94,9 @@
       <div class="footer-copy">&copy; 2026 SDA Church Budget Management System</div>
     </div>
   </div>
-  <script type="module">
-    const base = "https://gstatic.com";
-    const { initializeApp } = await import(base + "firebase-app.js");
-    const { getAuth, signInWithEmailAndPassword } = await import(base + "firebase-auth.js");
-    const { getFirestore, doc, getDoc } = await import(base + "firebase-firestore.js");
-
-    const firebaseConfig = {
-      apiKey: "AIzaSyAJuGAzt-iO9czObVVs24OfWp3UPYMis6Y",
-      authDomain: "https://firebaseapp.com",
-      projectId: "bajeti-ya-kanisa",
-      storageBucket: "bajeti-ya-kanisa.firebasestorage.app",
-      messagingSenderId: "910433076675",
-      appId: "1:910433076675:web:f790765621acee5f4ee976"
-    };
-
-    const app = initializeApp(firebaseConfig);
-    const auth = getAuth(app);
-    const db = getFirestore(app);
+  <script>
+    const API_KEY = "AIzaSyAJuGAzt-iO9czObVVs24OfWp3UPYMis6Y";
+    const PROJECT_ID = "bajeti-ya-kanisa";
 
     const togglePassword = document.getElementById('togglePassword');
     const passwordInput = document.getElementById('password');
@@ -142,19 +127,45 @@
       loginBtn.textContent = 'INAINGIA KWENYE MFUMO...';
 
       try {
-        const cred = await signInWithEmailAndPassword(auth, email, password);
-        const snap = await getDoc(doc(db, "users", cred.user.uid));
+        // 1. Thibitisha Email na Password moja kwa moja kupitia Firebase Auth API
+        const authUrl = ["https://googleapis.com", "v1/accounts:signInWithPassword?key=" + API_KEY].join("/");
+        const authRes = await fetch(authUrl, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email: email, password: password, returnSecureToken: true })
+        });
+        const authData = await authRes.json();
 
-        if (snap.exists()) {
+        if (!authRes.ok) {
+          throw new Error(authData.error ? authData.error.message : "Barua pepe au nenosiri si sahihi.");
+        }
+
+        const uid = authData.localId;
+        const idToken = authData.idToken;
+
+        // 2. Soma cheo chake kutoka Firestore Database (users/{uid})
+        const dbUrl = ["https://googleapis.com", "v1/projects", PROJECT_ID, "databases/(default)/documents/users", uid].join("/");
+        const dbRes = await fetch(dbUrl, {
+          headers: { 'Authorization': 'Bearer ' + idToken }
+        });
+        const dbData = await dbRes.json();
+
+        if (dbRes.ok && dbData.fields) {
+          const f = dbData.fields;
           localStorage.setItem('sda_user', JSON.stringify({
-            uid: cred.user.uid,
+            uid: uid,
             email: email,
-            ...snap.data()
+            token: idToken,
+            name: f.name ? f.name.stringValue : email,
+            role: f.role ? f.role.stringValue : 'karani',
+            district: f.district ? f.district.stringValue : 'ALL',
+            church: f.church ? f.church.stringValue : 'ALL'
           }));
-          showMessage("Umefanikiwa! Inafungua Dashboard...", false);
+
+          showMessage("Umefanikiwa kuingia! Inafungua Dashboard...", false);
           window.location.href = "dashboard.html";
         } else {
-          showMessage("Akaunti yako haina cheo kwenye Database (users). Wasiliana na IT.", true);
+          showMessage("Akaunti imetambuliwa, lakini haina cheo kwenye Firestore (users/" + uid + ").", true);
         }
       } catch (err) {
         showMessage("Hitilafu: " + err.message, true);
