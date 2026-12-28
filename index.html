@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ingia - Mfumo wa Bajeti | SDA Mtaa wa Kayenze</title>
+  <link rel="stylesheet" href="https://cloudflare.com">
+  <style>
+    :root {
+      --sda-teal: #005570;
+      --sda-teal-dark: #003d52;
+      --sda-gold: #D4AF37;
+      --bg-light: #F4F7F6;
+      --text-dark: #1E293B;
+      --text-muted: #64748B;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Roboto, Arial, sans-serif; }
+    body { background-color: var(--bg-light); min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 15px; }
+    .login-wrapper { background: #fff; width: 100%; max-width: 920px; border-radius: 16px; box-shadow: 0 10px 30px rgba(0,0,0,0.08); overflow: hidden; display: flex; flex-direction: row; }
+    .brand-panel { background: linear-gradient(135deg, var(--sda-teal) 0%, var(--sda-teal-dark) 100%); color: #fff; flex: 1; padding: 45px 35px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; border-right: 4px solid var(--sda-gold); }
+    .church-icon { width: 85px; height: 85px; background: rgba(255,255,255,0.12); border: 2px solid var(--sda-gold); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 38px; color: var(--sda-gold); margin-bottom: 20px; }
+    .brand-panel h1 { font-size: 20px; font-weight: 700; margin-bottom: 8px; line-height: 1.4; }
+    .brand-panel .district { font-size: 15px; font-weight: 600; color: var(--sda-gold); margin-bottom: 4px; }
+    .brand-panel .address { font-size: 13px; opacity: 0.85; margin-bottom: 25px; }
+    .divider { width: 60px; height: 2px; background-color: var(--sda-gold); margin-bottom: 20px; }
+    .system-name { font-size: 15px; opacity: 0.95; }
+    .form-panel { flex: 1.1; padding: 45px 40px; display: flex; flex-direction: column; justify-content: center; }
+    .form-header h2 { color: var(--text-dark); font-size: 22px; margin-bottom: 12px; }
+    .role-badges { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 25px; }
+    .badge { background-color: #E2E8F0; color: var(--sda-teal-dark); font-size: 12px; font-weight: 600; padding: 5px 12px; border-radius: 20px; }
+    .input-group { margin-bottom: 18px; }
+    .input-group label { display: block; font-size: 13px; font-weight: 600; color: var(--text-dark); margin-bottom: 6px; }
+    .input-wrapper { position: relative; display: flex; align-items: center; }
+    .input-wrapper i.left-icon { position: absolute; left: 14px; color: var(--text-muted); font-size: 15px; }
+    .input-wrapper input { width: 100%; padding: 13px 40px; border: 1.5px solid #CBD5E1; border-radius: 8px; font-size: 15px; color: var(--text-dark); }
+    .input-wrapper input:focus { outline: none; border-color: var(--sda-teal); }
+    .toggle-password { position: absolute; right: 14px; color: var(--text-muted); cursor: pointer; font-size: 15px; }
+    .btn-login { width: 100%; padding: 14px; background-color: var(--sda-teal); color: #fff; border: none; border-radius: 8px; font-size: 15px; font-weight: 700; cursor: pointer; margin-top: 8px; }
+    .btn-login:hover { background-color: var(--sda-teal-dark); }
+    .btn-login:disabled { background-color: #94A3B8; cursor: not-allowed; }
+    .msg-box { padding: 10px 12px; border-radius: 6px; font-size: 13px; margin-bottom: 15px; display: none; }
+    .error-msg { background-color: #FEE2E2; color: #B91C1C; }
+    .success-msg { background-color: #DCFCE7; color: #15803D; }
+    .help-text { text-align: center; margin-top: 18px; font-size: 13px; color: var(--text-muted); }
+    .help-text a { color: var(--sda-teal); text-decoration: none; font-weight: 600; }
+    .footer-copy { text-align: center; margin-top: 30px; font-size: 12px; color: #94A3B8; }
+    @media (max-width: 768px) {
+      .login-wrapper { flex-direction: column; max-width: 440px; }
+      .brand-panel { padding: 30px 20px; border-right: none; border-bottom: 4px solid var(--sda-gold); }
+      .church-icon { width: 65px; height: 65px; font-size: 28px; margin-bottom: 12px; }
+      .brand-panel h1 { font-size: 17px; }
+      .divider, .system-name { display: none; }
+      .brand-panel .address { margin-bottom: 0; }
+      .form-panel { padding: 30px 24px; }
+      .form-header h2 { font-size: 19px; text-align: center; }
+      .role-badges { justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+  <div class="login-wrapper">
+    <div class="brand-panel">
+      <div class="church-icon"><i class="fa-solid fa-church"></i></div>
+      <h1>KANISA LA WAADVENTISTA WASABATO</h1>
+      <div class="district">MTAA WA KAYENZE</div>
+      <div class="address">P.O. Box 401, Pasiansi, Mwanza</div>
+      <div class="divider"></div>
+      <div class="system-name">Mfumo wa Maandalizi na Usimamizi wa Bajeti</div>
+    </div>
+
+    <div class="form-panel">
+      <div class="form-header">
+        <h2>Karibu • Ingia Kwenye Mfumo</h2>
+        <div class="role-badges">
+          <span class="badge">IT / Msimamizi</span>
+          <span class="badge">Mchungaji</span>
+          <span class="badge">Karani wa Kanisa</span>
+        </div>
+      </div>
+
+      <div id="statusBox" class="msg-box"></div>
+
+      <form id="loginForm">
+        <div class="input-group">
+          <label for="email">Barua Pepe (Email)</label>
+          <div class="input-wrapper">
+            <i class="fa-regular fa-envelope left-icon"></i>
+            <input type="email" id="email" placeholder="mfano: karani@kayenzesda.org" required>
+          </div>
+        </div>
+
+        <div class="input-group">
+          <label for="password">Nenosiri (Password)</label>
+          <div class="input-wrapper">
+            <i class="fa-solid fa-lock left-icon"></i>
+            <input type="password" id="password" placeholder="Weka nenosiri lako" required>
+            <i class="fa-regular fa-eye toggle-password" id="togglePassword"></i>
+          </div>
+        </div>
+
+        <button type="submit" class="btn-login" id="loginBtn">INGIA KWENYE MFUMO</button>
+      </form>
+
+      <div class="help-text">
+        Umesahau nenosiri? <a href="#" onclick="alert('Wasiliana na Idara ya IT ya Mtaa wa Kayenze.')">Wasiliana na IT wa Mtaa</a>
+      </div>
+
+      <div class="footer-copy">&copy; 2026 SDA Mtaa wa Kayenze • Pasiansi, Mwanza</div>
+    </div>
+  </div>
+  <script>
+    const togglePassword = document.getElementById('togglePassword');
+    const passwordInput = document.getElementById('password');
+
+    togglePassword.addEventListener('click', () => {
+      const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+      passwordInput.setAttribute('type', type);
+      togglePassword.classList.toggle('fa-eye');
+      togglePassword.classList.toggle('fa-eye-slash');
+    });
+
+    const GOOGLE_SCRIPT_URL = "WEKA_LINK_YA_GOOGLE_SCRIPT_HAPA";
+    const loginForm = document.getElementById('loginForm');
+    const statusBox = document.getElementById('statusBox');
+    const loginBtn = document.getElementById('loginBtn');
+
+    function showMessage(text, isError = true) {
+      statusBox.textContent = text;
+      statusBox.className = isError ? 'msg-box error-msg' : 'msg-box success-msg';
+      statusBox.style.display = 'block';
+    }
+
+    loginForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      statusBox.style.display = 'none';
+      const email = document.getElementById('email').value.trim();
+      const password = passwordInput.value;
+
+      if (GOOGLE_SCRIPT_URL === "WEKA_LINK_YA_GOOGLE_SCRIPT_HAPA") {
+        showMessage("Ukurasa uko tayari! Sasa unganisha na Google Sheet ili uweze kuingia.", true);
+        return;
+      }
+
+      loginBtn.disabled = true;
+      loginBtn.textContent = 'INAKAGUA TAARIFA...';
+
+      try {
+        const response = await fetch(GOOGLE_SCRIPT_URL, {
+          method: 'POST',
+          body: JSON.stringify({ action: 'login', email: email, password: password })
+        });
+        const result = await response.json();
+
+        if (result.status === 'success') {
+          showMessage("Umefanikiwa kuingia! Inafungua Dashboard...", false);
+          localStorage.setItem('kayenze_user', JSON.stringify(result.user));
+          setTimeout(() => { window.location.href = "dashboard.html"; }, 1000);
+        } else {
+          showMessage(result.message || "Barua pepe au nenosiri si sahihi.", true);
+        }
+      } catch (error) {
+        showMessage("Hitilafu ya mtandao. Jaribu tena.", true);
+      } finally {
+        loginBtn.disabled = false;
+        loginBtn.textContent = 'INGIA KWENYE MFUMO';
+      }
+    });
+  </script>
+</body>
+</html>
