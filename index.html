@@ -3,19 +3,20 @@
     import { getAuth, signInWithEmailAndPassword } from "https://gstatic.com";
     import { getFirestore, doc, getDoc } from "https://gstatic.com";
 
-    // Badilisha taarifa hizi na zile za mradi wako wa Firebase
     const firebaseConfig = {
-      apiKey: "WEKA_API_KEY_YAKO_HAPA",
-      authDomain: "WEKA_AUTH_DOMAIN_YAKO_HAPA",
-      projectId: "WEKA_PROJECT_ID_YAKO_HAPA",
-      storageBucket: "WEKA_STORAGE_BUCKET_YAKO_HAPA",
-      messagingSenderId: "WEKA_MESSAGING_ID_YAKO_HAPA",
-      appId: "WEKA_APP_ID_YAKO_HAPA"
+      apiKey: "AIzaSyAJuGAzt-iO9czObVVs24OfWp3UPYMis6Y",
+      authDomain: "bajeti-ya-kanisa.firebaseapp.com",
+      projectId: "bajeti-ya-kanisa",
+      storageBucket: "bajeti-ya-kanisa.firebasestorage.app",
+      messagingSenderId: "910433076675",
+      appId: "1:910433076675:web:f790765621acee5f4ee976",
+      measurementId: "G-NDWG7CXEQ9"
     };
 
     const app = initializeApp(firebaseConfig);
     const auth = getAuth(app);
     const db = getFirestore(app);
+
     const togglePassword = document.getElementById('togglePassword');
     const passwordInput = document.getElementById('password');
     const loginForm = document.getElementById('loginForm');
@@ -41,33 +42,26 @@
       const email = document.getElementById('email').value.trim();
       const password = passwordInput.value;
 
-      if (firebaseConfig.apiKey === "WEKA_API_KEY_YAKO_HAPA") {
-        showMessage("Ukurasa uko tayari! Sasa weka taarifa zako za Firebase Config.", true);
-        return;
-      }
-
       loginBtn.disabled = true;
-      loginBtn.textContent = 'INAKAGUA TAARIFA...';
+      loginBtn.textContent = 'INAINGIA KWENYE MFUMO...';
 
       try {
-        const userCredential = await signInWithEmailAndPassword(auth, email, password);
-        const user = userCredential.user;
-        const userDoc = await getDoc(doc(db, "users", user.uid));
+        const cred = await signInWithEmailAndPassword(auth, email, password);
+        const snap = await getDoc(doc(db, "users", cred.user.uid));
 
-        if (userDoc.exists()) {
-          localStorage.setItem('kayenze_user', JSON.stringify({
-            uid: user.uid,
+        if (snap.exists()) {
+          localStorage.setItem('sda_user', JSON.stringify({
+            uid: cred.user.uid,
             email: email,
-            name: userDoc.data().name || email,
-            role: userDoc.data().role
+            ...snap.data()
           }));
-          showMessage("Umefanikiwa kuingia! Inafungua Dashboard...", false);
-          setTimeout(() => { window.location.href = "dashboard.html"; }, 1000);
+          showMessage("Umefanikiwa! Inafungua Dashboard...", false);
+          window.location.href = "dashboard.html";
         } else {
-          showMessage("Akaunti yako haina cheo kilichosajiliwa. Wasiliana na IT.", true);
+          showMessage("Akaunti yako haina cheo kwenye Database (users). Wasiliana na IT.", true);
         }
-      } catch (error) {
-        showMessage("Barua pepe au nenosiri si sahihi. Jaribu tena.", true);
+      } catch (err) {
+        showMessage("Hitilafu: Barua pepe au nenosiri si sahihi.", true);
       } finally {
         loginBtn.disabled = false;
         loginBtn.textContent = 'INGIA KWENYE MFUMO';
