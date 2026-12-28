@@ -289,29 +289,12 @@
     function googleTranslateElementInit() {
       new google.translate.TranslateElement({ pageLanguage: 'sw', includedLanguages: 'sw,en,fr', layout: google.translate.TranslateElement.InlineLayout.SIMPLE }, 'google_translate_element');
     }
-  </script>
-  <script type="text/javascript" src="https://google.com"></script>
-
-  <script type="module">
-    import { initializeApp } from "https://gstatic.com";
-    import { getAuth, signOut } from "https://gstatic.com";
-    import { getFirestore, collection, addDoc, getDocs, doc, updateDoc, setDoc } from "https://gstatic.com";
-
-    const firebaseConfig = {
-      apiKey: "AIzaSyAJuGAzt-iO9czObVVs24OfWp3UPYMis6Y",
-      authDomain: "https://firebaseapp.com",
-      projectId: "bajeti-ya-kanisa",
-      storageBucket: "bajeti-ya-kanisa.firebasestorage.app",
-      messagingSenderId: "910433076675",
-      appId: "1:910433076675:web:f790765621acee5f4ee976"
-    };
-
-    const app = initializeApp(firebaseConfig);
-    const auth = getAuth(app);
-    const db = getFirestore(app);
-
+   <script>
+    const PROJECT_ID = "bajeti-ya-kanisa";
     const savedUser = JSON.parse(localStorage.getItem('sda_user'));
-    if (!savedUser) window.location.href = "index.html";
+    if (!savedUser || !savedUser.token) {
+      window.location.href = "index.html";
+    }
 
     let currentRole = savedUser.role || 'karani';
     let statusFilter = 'ALL';
@@ -325,57 +308,109 @@
     document.getElementById('menu-it').style.display = (currentRole === 'it') ? 'block' : 'none';
     if (currentRole === 'it') document.getElementById('sec-it-admin').style.display = 'block';
 
-    window.toggleSub = (id) => document.getElementById(id).classList.toggle('open');
-    window.showSection = (sec) => {
+    function toggleSub(id) { document.getElementById(id).classList.toggle('open'); }
+    function showSection(sec) {
       document.getElementById('sec-overview').style.display = (sec === 'overview') ? 'block' : 'none';
       document.getElementById('sec-budget-form').style.display = (sec === 'budget-form') ? 'block' : 'none';
       document.getElementById('sec-it-admin').style.display = (sec === 'it-admin') ? 'block' : 'none';
-    };
-    window.setType = (t) => { document.getElementById('formType').value = t; };
-    window.filterStatus = (st) => { statusFilter = st; window.showSection('overview'); window.renderDashboard(); };
-    window.toggleDarkMode = () => {
+    }
+    function setType(t) { document.getElementById('formType').value = t; }
+    function filterStatus(st) { statusFilter = st; showSection('overview'); renderDashboard(); }
+    function toggleDarkMode() {
       document.body.classList.toggle('dark-mode');
       document.getElementById('themeIcon').classList.toggle('fa-moon');
       document.getElementById('themeIcon').classList.toggle('fa-sun');
-    };
-    window.changePhoto = () => {
+    }
+    function changePhoto() {
       const url = prompt("Weka link ya picha yako mpya:");
       if (url) document.getElementById('userAvatar').src = url;
-    };
-    window.logout = async () => {
-      await signOut(auth);
+    }
+    function logout() {
       localStorage.removeItem('sda_user');
       window.location.href = "index.html";
-    };
-    window.exportExcel = () => {
-      const wb = XLSX.utils.table_to_book(document.getElementById("budgetTable"), { sheet: "Bajeti_SDA" });
-      XLSX.writeFile(wb, "Ripoti_Bajeti_SDA.xlsx");
-    };
-    async function loadFirebaseData() {
-      const distSnap = await getDocs(collection(db, "districts"));
-      districtsData = {};
-      distSnap.forEach(d => { districtsData[d.id] = d.data().churches || []; });
-
-      if (Object.keys(districtsData).length === 0) {
-        districtsData["Mtaa wa Kayenze"] = ["Kayenze Kati", "Pasiansi", "Kayenze Magharibi"];
-        await setDoc(doc(db, "districts", "Mtaa wa Kayenze"), { churches: districtsData["Mtaa wa Kayenze"] });
+    }
+    function exportExcel() {
+      if (typeof XLSX !== 'undefined') {
+        const wb = XLSX.utils.table_to_book(document.getElementById("budgetTable"), { sheet: "Bajeti_SDA" });
+        XLSX.writeFile(wb, "Ripoti_Bajeti_SDA.xlsx");
+      } else {
+        alert("Tumia kitufe cha PDF/Print kuchapisha ripoti.");
       }
+    }
+    const BASE_DB = ["https://googleapis.com", "v1/projects", PROJECT_ID, "databases/(default)/documents"].join("/");
 
-      const distSel = document.getElementById('districtFilter');
-      distSel.innerHTML = '';
-      Object.keys(districtsData).forEach(d => {
-        if (currentRole === 'it' || savedUser.district === 'ALL' || savedUser.district === d) {
-          distSel.innerHTML += `<option value="${d}">${d}</option>`;
+    async function loadFirebaseData() {
+      try {
+        // 1. Pakua Mitaa & Makanisa
+        const distRes = await fetch(BASE_DB + "/districts", {
+          headers: { 'Authorization': 'Bearer ' + savedUser.token }
+        });
+        const distJson = await distRes.json();
+        districtsData = {};
+
+        if (distJson.documents) {
+          distJson.documents.forEach(doc => {
+            const name = doc.name.split('/').pop();
+            const arr = (doc.fields && doc.fields.churches && doc.fields.churches.arrayValue && doc.fields.churches.arrayValue.values) || [];
+            districtsData[name] = arr.map(v => v.stringValue);
+          });
         }
-      });
 
-      const budSnap = await getDocs(collection(db, "budgets"));
-      budgets = [];
-      budSnap.forEach(b => budgets.push({ id: b.id, ...b.data() }));
-      window.loadChurchesForDistrict();
+        if (Object.keys(districtsData).length === 0) {
+          districtsData["Mtaa wa Kayenze"] = ["Kayenze Kati", "Pasiansi", "Kayenze Magharibi"];
+          await saveDistrictToFirestore("Mtaa wa Kayenze", districtsData["Mtaa wa Kayenze"]);
+        }
+
+        const distSel = document.getElementById('districtFilter');
+        distSel.innerHTML = '';
+        Object.keys(districtsData).forEach(d => {
+          if (currentRole === 'it' || savedUser.district === 'ALL' || savedUser.district === d) {
+            distSel.innerHTML += `<option value="${d}">${d}</option>`;
+          }
+        });
+
+        // 2. Pakua Bajeti
+        const budRes = await fetch(BASE_DB + "/budgets", {
+          headers: { 'Authorization': 'Bearer ' + savedUser.token }
+        });
+        const budJson = await budRes.json();
+        budgets = [];
+
+        if (budJson.documents) {
+          budJson.documents.forEach(doc => {
+            const id = doc.name.split('/').pop();
+            const f = doc.fields || {};
+            budgets.push({
+              id: id,
+              district: f.district ? f.district.stringValue : "",
+              church: f.church ? f.church.stringValue : "",
+              type: f.type ? f.type.stringValue : "",
+              dept: f.dept ? f.dept.stringValue : "",
+              item: f.item ? f.item.stringValue : "",
+              amount: f.amount ? Number(f.amount.integerValue || f.amount.doubleValue || 0) : 0,
+              status: f.status ? f.status.stringValue : "Inasubiri"
+            });
+          });
+        }
+        loadChurchesForDistrict();
+      } catch (err) {
+        console.error(err);
+      }
     }
 
-    window.loadChurchesForDistrict = () => {
+    async function saveDistrictToFirestore(distName, churchesArr) {
+      await fetch(BASE_DB + "/districts/" + encodeURIComponent(distName), {
+        method: 'PATCH',
+        headers: { 'Authorization': 'Bearer ' + savedUser.token, 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          fields: {
+            churches: { arrayValue: { values: churchesArr.map(c => ({ stringValue: c })) } }
+          }
+        })
+      });
+    }
+
+    function loadChurchesForDistrict() {
       const dist = document.getElementById('districtFilter').value;
       document.getElementById('sideDistrictName').textContent = dist;
       const churchSel = document.getElementById('churchFilter');
@@ -389,59 +424,79 @@
           formChurchSel.innerHTML += `<option value="${ch}">${ch}</option>`;
         }
       });
-      window.renderDashboard();
-    };
+      renderDashboard();
+    }
 
     document.getElementById('addBudgetForm').addEventListener('submit', async (e) => {
       e.preventDefault();
       const dist = document.getElementById('districtFilter').value;
-      const newEntry = {
+      const entry = {
         district: dist,
         church: document.getElementById('formChurch').value,
         type: document.getElementById('formType').value,
         dept: document.getElementById('formDept').value,
         item: document.getElementById('formItem').value,
         amount: Number(document.getElementById('formAmount').value),
-        status: "Inasubiri",
-        createdBy: savedUser.email,
-        createdAt: new Date().toISOString()
+        status: "Inasubiri"
       };
-      const docRef = await addDoc(collection(db, "budgets"), newEntry);
-      budgets.unshift({ id: docRef.id, ...newEntry });
+
+      const res = await fetch(BASE_DB + "/budgets", {
+        method: 'POST',
+        headers: { 'Authorization': 'Bearer ' + savedUser.token, 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          fields: {
+            district: { stringValue: entry.district },
+            church: { stringValue: entry.church },
+            type: { stringValue: entry.type },
+            dept: { stringValue: entry.dept },
+            item: { stringValue: entry.item },
+            amount: { integerValue: entry.amount },
+            status: { stringValue: entry.status },
+            createdBy: { stringValue: savedUser.email }
+          }
+        })
+      });
+      const data = await res.json();
+      entry.id = data.name.split('/').pop();
+      budgets.unshift(entry);
       e.target.reset();
       alert("Bajeti imehifadhiwa kwenye Firebase!");
-      window.showSection('overview');
-      window.renderDashboard();
+      showSection('overview');
+      renderDashboard();
     });
 
-    window.updateBudgetStatus = async (id, newStatus) => {
-      await updateDoc(doc(db, "budgets", id), { status: newStatus });
+    async function updateBudgetStatus(id, newStatus) {
+      await fetch(BASE_DB + "/budgets/" + id + "?updateMask.fieldPaths=status", {
+        method: 'PATCH',
+        headers: { 'Authorization': 'Bearer ' + savedUser.token, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ fields: { status: { stringValue: newStatus } } })
+      });
       const item = budgets.find(b => b.id === id);
       if (item) item.status = newStatus;
-      window.renderDashboard();
-    };
+      renderDashboard();
+    }
 
-    window.addNewDistrict = async () => {
+    async function addNewDistrict() {
       const name = document.getElementById('newDistrictInput').value.trim();
       if (!name) return;
-      await setDoc(doc(db, "districts", name), { churches: [] });
+      await saveDistrictToFirestore(name, []);
       document.getElementById('newDistrictInput').value = '';
       alert(`Mtaa "${name}" umehifadhiwa!`);
       loadFirebaseData();
-    };
+    }
 
-    window.addNewChurch = async () => {
+    async function addNewChurch() {
       const dist = document.getElementById('districtFilter').value;
       const chName = document.getElementById('newChurchInput').value.trim();
       if (!chName) return;
       const updated = [...(districtsData[dist] || []), chName];
-      await setDoc(doc(db, "districts", dist), { churches: updated });
+      await saveDistrictToFirestore(dist, updated);
       document.getElementById('newChurchInput').value = '';
       alert(`Kanisa "${chName}" limeongezwa!`);
       loadFirebaseData();
-    };
+    }
 
-    window.renderDashboard = () => {
+    function renderDashboard() {
       const dist = document.getElementById('districtFilter').value;
       const church = document.getElementById('churchFilter').value;
       const filtered = budgets.filter(b => b.district === dist && ((church === 'ALL') || (b.church === church)) && ((statusFilter === 'ALL') || (b.status === statusFilter)));
@@ -475,14 +530,16 @@
       balEl.style.color = bal >= 0 ? '#16A34A' : '#DC2626';
       document.getElementById('kpiApprovedCount').textContent = approvedCount;
 
-      const ctxBar = document.getElementById('barChart').getContext('2d');
-      if (barChartInstance) barChartInstance.destroy();
-      barChartInstance = new Chart(ctxBar, { type: 'bar', data: { labels: Object.keys(churchMap), datasets: [{ label: 'Mapato', data: Object.values(churchMap).map(v => v.inc), backgroundColor: '#16A34A' }, { label: 'Matumizi', data: Object.values(churchMap).map(v => v.exp), backgroundColor: '#005570' }] } });
+      if (typeof Chart !== 'undefined') {
+        const ctxBar = document.getElementById('barChart').getContext('2d');
+        if (barChartInstance) barChartInstance.destroy();
+        barChartInstance = new Chart(ctxBar, { type: 'bar', data: { labels: Object.keys(churchMap), datasets: [{ label: 'Mapato', data: Object.values(churchMap).map(v => v.inc), backgroundColor: '#16A34A' }, { label: 'Matumizi', data: Object.values(churchMap).map(v => v.exp), backgroundColor: '#005570' }] } });
 
-      const ctxDonut = document.getElementById('donutChart').getContext('2d');
-      if (donutChartInstance) donutChartInstance.destroy();
-      donutChartInstance = new Chart(ctxDonut, { type: 'doughnut', data: { labels: Object.keys(deptTotals), datasets: [{ data: Object.values(deptTotals), backgroundColor: ['#005570', '#D4AF37', '#16A34A', '#0284C7', '#9333EA', '#EA580C'] }] } });
-    };
+        const ctxDonut = document.getElementById('donutChart').getContext('2d');
+        if (donutChartInstance) donutChartInstance.destroy();
+        donutChartInstance = new Chart(ctxDonut, { type: 'doughnut', data: { labels: Object.keys(deptTotals), datasets: [{ data: Object.values(deptTotals), backgroundColor: ['#005570', '#D4AF37', '#16A34A', '#0284C7', '#9333EA', '#EA580C'] }] } });
+      }
+    }
 
     loadFirebaseData();
   </script>
