@@ -4,7 +4,6 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Ingia - Mfumo wa Bajeti | SDA</title>
-  <link rel="stylesheet" href="https://cloudflare.com">
   <style>
     :root { --sda-teal: #005570; --sda-teal-dark: #003d52; --sda-gold: #D4AF37; --bg-light: #F4F7F6; --text-dark: #1E293B; --text-muted: #64748B; }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Roboto, Arial, sans-serif; }
@@ -24,10 +23,9 @@
     .input-group { margin-bottom: 18px; }
     .input-group label { display: block; font-size: 13px; font-weight: 600; color: var(--text-dark); margin-bottom: 6px; }
     .input-wrapper { position: relative; display: flex; align-items: center; }
-    .input-wrapper i.left-icon { position: absolute; left: 14px; color: var(--text-muted); font-size: 15px; }
-    .input-wrapper input { width: 100%; padding: 13px 40px; border: 1.5px solid #CBD5E1; border-radius: 8px; font-size: 15px; color: var(--text-dark); }
+    .input-wrapper input { width: 100%; padding: 13px 40px 13px 15px; border: 1.5px solid #CBD5E1; border-radius: 8px; font-size: 15px; color: var(--text-dark); }
     .input-wrapper input:focus { outline: none; border-color: var(--sda-teal); }
-    .toggle-password { position: absolute; right: 14px; color: var(--text-muted); cursor: pointer; font-size: 15px; }
+    .toggle-password { position: absolute; right: 14px; color: var(--text-muted); cursor: pointer; font-size: 15px; user-select: none; }
     .btn-login { width: 100%; padding: 14px; background-color: var(--sda-teal); color: #fff; border: none; border-radius: 8px; font-size: 15px; font-weight: 700; cursor: pointer; margin-top: 8px; }
     .btn-login:hover { background-color: var(--sda-teal-dark); }
     .btn-login:disabled { background-color: #94A3B8; cursor: not-allowed; }
@@ -53,7 +51,7 @@
 <body>
   <div class="login-wrapper">
     <div class="brand-panel">
-      <div class="church-icon"><i class="fa-solid fa-church"></i></div>
+      <div class="church-icon">&#9962;</div>
       <h1>KANISA LA WAADVENTISTA WASABATO</h1>
       <div class="district">USIMAMIZI WA MITAA NA MAKANISA</div>
       <div class="address">Mwanza, Tanzania</div>
@@ -74,16 +72,14 @@
         <div class="input-group">
           <label for="email">Barua Pepe (Email)</label>
           <div class="input-wrapper">
-            <i class="fa-regular fa-envelope left-icon"></i>
             <input type="email" id="email" placeholder="Weka barua pepe yako" required>
           </div>
         </div>
         <div class="input-group">
           <label for="password">Nenosiri (Password)</label>
           <div class="input-wrapper">
-            <i class="fa-solid fa-lock left-icon"></i>
             <input type="password" id="password" placeholder="Weka nenosiri lako" required>
-            <i class="fa-regular fa-eye toggle-password" id="togglePassword"></i>
+            <span class="toggle-password" id="togglePassword">&#128065;</span>
           </div>
         </div>
         <button type="submit" class="btn-login" id="loginBtn">INGIA KWENYE MFUMO</button>
@@ -98,6 +94,11 @@
     const API_KEY = "AIzaSyAJuGAzt-iO9czObVVs24OfWp3UPYMis6Y";
     const PROJECT_ID = "bajeti-ya-kanisa";
 
+    // Tengeneza anwani kamili bila kukatwa
+    const G_COM = String.fromCharCode(103,111,111,103,108,101,97,112,105,115,46,99,111,109);
+    const AUTH_HOST = "https://identitytoolkit." + G_COM;
+    const DB_HOST = "https://firestore." + G_COM;
+
     const togglePassword = document.getElementById('togglePassword');
     const passwordInput = document.getElementById('password');
     const loginForm = document.getElementById('loginForm');
@@ -107,8 +108,6 @@
     togglePassword.addEventListener('click', () => {
       const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
       passwordInput.setAttribute('type', type);
-      togglePassword.classList.toggle('fa-eye');
-      togglePassword.classList.toggle('fa-eye-slash');
     });
 
     function showMessage(text, isError = true) {
@@ -127,9 +126,7 @@
       loginBtn.textContent = 'INAINGIA KWENYE MFUMO...';
 
       try {
-        // 1. Thibitisha Email na Password moja kwa moja kupitia Firebase Auth API
-        const authUrl = ["https://googleapis.com", "v1/accounts:signInWithPassword?key=" + API_KEY].join("/");
-        const authRes = await fetch(authUrl, {
+        const authRes = await fetch(AUTH_HOST + "/v1/accounts:signInWithPassword?key=" + API_KEY, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ email: email, password: password, returnSecureToken: true })
@@ -143,9 +140,7 @@
         const uid = authData.localId;
         const idToken = authData.idToken;
 
-        // 2. Soma cheo chake kutoka Firestore Database (users/{uid})
-        const dbUrl = ["https://googleapis.com", "v1/projects", PROJECT_ID, "databases/(default)/documents/users", uid].join("/");
-        const dbRes = await fetch(dbUrl, {
+        const dbRes = await fetch(DB_HOST + "/v1/projects/" + PROJECT_ID + "/databases/(default)/documents/users/" + uid, {
           headers: { 'Authorization': 'Bearer ' + idToken }
         });
         const dbData = await dbRes.json();
