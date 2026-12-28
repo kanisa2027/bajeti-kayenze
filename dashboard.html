@@ -4,7 +4,6 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Dashboard - Mfumo wa Bajeti | SDA</title>
-  <link rel="stylesheet" href="https://cloudflare.com">
   <script src="https://jsdelivr.net"></script>
   <script src="https://jsdelivr.net"></script>
   <style>
@@ -61,8 +60,6 @@
     .badge-pending { background: #FEF3C7; color: #B45309; }
     .badge-approved { background: #DCFCE7; color: #15803D; }
     .badge-rejected { background: #FEE2E2; color: #B91C1C; }
-    .goog-te-banner-frame { display: none !important; }
-    body { top: 0px !important; }
     @media (max-width: 768px) {
       .sidebar { position: fixed; left: -260px; top: 0; bottom: 0; z-index: 200; }
       .sidebar.open { left: 0; }
@@ -77,20 +74,20 @@
 <body>
   <aside class="sidebar" id="sidebar">
     <div class="sidebar-brand">
-      <i class="fa-solid fa-church fa-2x" style="color: var(--sda-gold);"></i>
+      <div style="font-size:30px; color:var(--sda-gold);">&#9962;</div>
       <h2>SDA BAJETI SYSTEM</h2>
       <p id="sideDistrictName">Mtaa wa Kayenze</p>
     </div>
     <ul class="menu-list">
       <li class="menu-item">
         <button class="menu-btn active" onclick="showSection('overview')">
-          <span><i class="fa-solid fa-chart-pie"></i> Muhtasari (Dashboard)</span>
+          <span>&#128202; Muhtasari (Dashboard)</span>
         </button>
       </li>
       <li class="menu-item">
         <button class="menu-btn" onclick="toggleSub('sub1')">
-          <span><i class="fa-solid fa-file-invoice-dollar"></i> Maandalizi ya Bajeti</span>
-          <i class="fa-solid fa-chevron-down"></i>
+          <span>&#128176; Maandalizi ya Bajeti</span>
+          <span>&#9662;</span>
         </button>
         <ul class="submenu open" id="sub1">
           <li><a onclick="showSection('budget-form'); setType('Mapato')">• Mapato Tarajiwa</a></li>
@@ -100,8 +97,8 @@
       </li>
       <li class="menu-item">
         <button class="menu-btn" onclick="toggleSub('sub2')">
-          <span><i class="fa-solid fa-check-double"></i> Idhini & Ukaguzi</span>
-          <i class="fa-solid fa-chevron-down"></i>
+          <span>&#9989; Idhini & Ukaguzi</span>
+          <span>&#9662;</span>
         </button>
         <ul class="submenu" id="sub2">
           <li><a onclick="filterStatus('Inasubiri')">• Zinazosubiri Idhini</a></li>
@@ -111,8 +108,8 @@
       </li>
       <li class="menu-item">
         <button class="menu-btn" onclick="toggleSub('sub3')">
-          <span><i class="fa-solid fa-chart-line"></i> Ripoti & Uchambuzi</span>
-          <i class="fa-solid fa-chevron-down"></i>
+          <span>&#128200; Ripoti & Uchambuzi</span>
+          <span>&#9662;</span>
         </button>
         <ul class="submenu" id="sub3">
           <li><a onclick="showSection('overview')">• Chati & Graphs</a></li>
@@ -122,12 +119,11 @@
       </li>
       <li class="menu-item" id="menu-it">
         <button class="menu-btn" onclick="toggleSub('sub4')">
-          <span><i class="fa-solid fa-gears"></i> Utawala (IT Admin)</span>
-          <i class="fa-solid fa-chevron-down"></i>
+          <span>&#9881; Utawala (IT Admin)</span>
+          <span>&#9662;</span>
         </button>
         <ul class="submenu" id="sub4">
           <li><a onclick="showSection('it-admin')">• Mitaa (50+) & Makanisa (15+)</a></li>
-          <li><a onclick="showSection('it-admin')">• Watumiaji & Vyeo</a></li>
         </ul>
       </li>
     </ul>
@@ -136,33 +132,31 @@
   <div class="main-wrapper">
     <header class="topbar">
       <div class="topbar-left">
-        <button class="mobile-menu-btn" onclick="document.getElementById('sidebar').classList.toggle('open')">
-          <i class="fa-solid fa-bars"></i>
-        </button>
+        <button class="mobile-menu-btn" onclick="document.getElementById('sidebar').classList.toggle('open')">&#9776;</button>
         <div>
           <strong id="headerChurchTitle">Kanisa la Waadventista Wasabato</strong>
           <div style="font-size: 12px; color: var(--text-muted);" id="headerSubTitle">Mfumo wa Usimamizi wa Bajeti</div>
         </div>
       </div>
       <div class="topbar-right">
-        <div id="google_translate_element"></div>
-        <button class="icon-btn" onclick="toggleDarkMode()" title="Badili Mchana / Usiku">
-          <i class="fa-solid fa-moon" id="themeIcon"></i>
-        </button>
+        <select id="langSelect" onchange="changeLanguage(this.value)">
+          <option value="sw">Swahili (SW)</option>
+          <option value="en">English (EN)</option>
+        </select>
+        <button class="icon-btn" onclick="toggleDarkMode()" title="Badili Mchana / Usiku">&#9790;</button>
         <div class="profile-box" onclick="document.getElementById('profileMenu').classList.toggle('show')">
-          <img src="https://ui-avatars.com" id="userAvatar" class="avatar" alt="Profile">
+          <div id="userAvatar" class="avatar">IT</div>
           <div class="profile-dropdown" id="profileMenu">
             <div style="background: rgba(0,85,112,0.08);">
               <strong id="profName">Mtumiaji</strong><br>
               <small id="profRole" style="color: var(--sda-teal);">IT</small>
             </div>
-            <a onclick="changePhoto()"><i class="fa-solid fa-camera"></i> Badili Picha</a>
-            <a onclick="logout()"><i class="fa-solid fa-right-from-bracket"></i> Toka (Logout)</a>
+            <a onclick="logout()">&#128682; Toka (Logout)</a>
           </div>
         </div>
       </div>
     </header>
-    <main class="content">
+        <main class="content">
       <div class="filter-bar">
         <div class="filter-group">
           <label><strong>Mtaa:</strong></label>
@@ -171,15 +165,9 @@
           <select id="churchFilter" onchange="renderDashboard()"></select>
         </div>
         <div class="filter-group no-print">
-          <button class="btn btn-primary" onclick="showSection('budget-form')">
-            <i class="fa-solid fa-plus"></i> Ongeza Bajeti
-          </button>
-          <button class="btn btn-gold" onclick="window.print()">
-            <i class="fa-solid fa-file-pdf"></i> PDF
-          </button>
-          <button class="btn btn-success" onclick="exportExcel()">
-            <i class="fa-solid fa-file-excel"></i> Excel
-          </button>
+          <button class="btn btn-primary" onclick="showSection('budget-form')">+ Ongeza Bajeti</button>
+          <button class="btn btn-gold" onclick="window.print()">PDF</button>
+          <button class="btn btn-success" onclick="exportExcel()">Excel</button>
         </div>
       </div>
 
@@ -285,12 +273,11 @@
       </div>
     </main>
   </div>
-  <script type="text/javascript">
-    function googleTranslateElementInit() {
-      new google.translate.TranslateElement({ pageLanguage: 'sw', includedLanguages: 'sw,en,fr', layout: google.translate.TranslateElement.InlineLayout.SIMPLE }, 'google_translate_element');
-    }
-   <script>
+  <script>
     const PROJECT_ID = "bajeti-ya-kanisa";
+    const G_COM = String.fromCharCode(103,111,111,103,108,101,97,112,105,115,46,99,111,109);
+    const BASE_DB = "https://firestore." + G_COM + "/v1/projects/" + PROJECT_ID + "/databases/(default)/documents";
+
     const savedUser = JSON.parse(localStorage.getItem('sda_user'));
     if (!savedUser || !savedUser.token) {
       window.location.href = "index.html";
@@ -305,6 +292,7 @@
 
     document.getElementById('profName').textContent = savedUser.name;
     document.getElementById('profRole').textContent = currentRole.toUpperCase();
+    document.getElementById('userAvatar').textContent = savedUser.name.substring(0,2).toUpperCase();
     document.getElementById('menu-it').style.display = (currentRole === 'it') ? 'block' : 'none';
     if (currentRole === 'it') document.getElementById('sec-it-admin').style.display = 'block';
 
@@ -316,35 +304,25 @@
     }
     function setType(t) { document.getElementById('formType').value = t; }
     function filterStatus(st) { statusFilter = st; showSection('overview'); renderDashboard(); }
-    function toggleDarkMode() {
-      document.body.classList.toggle('dark-mode');
-      document.getElementById('themeIcon').classList.toggle('fa-moon');
-      document.getElementById('themeIcon').classList.toggle('fa-sun');
+    function toggleDarkMode() { document.body.classList.toggle('dark-mode'); }
+    function logout() { localStorage.removeItem('sda_user'); window.location.href = "index.html"; }
+
+    function changeLanguage(lang) {
+      document.querySelector('h2').textContent = (lang === 'en') ? 'SDA BUDGET SYSTEM' : 'SDA BAJETI SYSTEM';
+      document.getElementById('headerChurchTitle').textContent = (lang === 'en') ? 'Seventh-day Adventist Church' : 'Kanisa la Waadventista Wasabato';
     }
-    function changePhoto() {
-      const url = prompt("Weka link ya picha yako mpya:");
-      if (url) document.getElementById('userAvatar').src = url;
-    }
-    function logout() {
-      localStorage.removeItem('sda_user');
-      window.location.href = "index.html";
-    }
+
     function exportExcel() {
       if (typeof XLSX !== 'undefined') {
         const wb = XLSX.utils.table_to_book(document.getElementById("budgetTable"), { sheet: "Bajeti_SDA" });
         XLSX.writeFile(wb, "Ripoti_Bajeti_SDA.xlsx");
       } else {
-        alert("Tumia kitufe cha PDF/Print kuchapisha ripoti.");
+        window.print();
       }
     }
-    const BASE_DB = ["https://googleapis.com", "v1/projects", PROJECT_ID, "databases/(default)/documents"].join("/");
-
     async function loadFirebaseData() {
       try {
-        // 1. Pakua Mitaa & Makanisa
-        const distRes = await fetch(BASE_DB + "/districts", {
-          headers: { 'Authorization': 'Bearer ' + savedUser.token }
-        });
+        const distRes = await fetch(BASE_DB + "/districts", { headers: { 'Authorization': 'Bearer ' + savedUser.token } });
         const distJson = await distRes.json();
         districtsData = {};
 
@@ -369,10 +347,7 @@
           }
         });
 
-        // 2. Pakua Bajeti
-        const budRes = await fetch(BASE_DB + "/budgets", {
-          headers: { 'Authorization': 'Bearer ' + savedUser.token }
-        });
+        const budRes = await fetch(BASE_DB + "/budgets", { headers: { 'Authorization': 'Bearer ' + savedUser.token } });
         const budJson = await budRes.json();
         budgets = [];
 
@@ -403,9 +378,7 @@
         method: 'PATCH',
         headers: { 'Authorization': 'Bearer ' + savedUser.token, 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          fields: {
-            churches: { arrayValue: { values: churchesArr.map(c => ({ stringValue: c })) } }
-          }
+          fields: { churches: { arrayValue: { values: churchesArr.map(c => ({ stringValue: c })) } } }
         })
       });
     }
