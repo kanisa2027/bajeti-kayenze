@@ -95,9 +95,10 @@
     </div>
   </div>
   <script type="module">
-    import { initializeApp } from "https://gstatic.com";
-    import { getAuth, signInWithEmailAndPassword } from "https://gstatic.com";
-    import { getFirestore, doc, getDoc } from "https://gstatic.com";
+    const base = "https://gstatic.com";
+    const { initializeApp } = await import(base + "firebase-app.js");
+    const { getAuth, signInWithEmailAndPassword } = await import(base + "firebase-auth.js");
+    const { getFirestore, doc, getDoc } = await import(base + "firebase-firestore.js");
 
     const firebaseConfig = {
       apiKey: "AIzaSyAJuGAzt-iO9czObVVs24OfWp3UPYMis6Y",
