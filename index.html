@@ -4,185 +4,91 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Ingia - Mfumo wa Bajeti | SDA</title>
-    <link rel="manifest" href="./manifest.json">
+  <link rel="manifest" href="./manifest.json">
   <meta name="theme-color" content="#005570">
-  <link rel="apple-touch-icon" href="./logo.png">
-
   <style>
-    :root { --sda-teal: #005570; --sda-teal-dark: #003d52; --sda-gold: #D4AF37; --bg-light: #F4F7F6; --text-dark: #1E293B; --text-muted: #64748B; }
+    :root { --sda-teal: #005570; --sda-teal-dark: #00384a; --sda-gold: #D4AF37; --bg-light: #F4F7F6; --text-dark: #1E293B; }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Roboto, Arial, sans-serif; }
-    body { background-color: var(--bg-light); min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 15px; top: 0 !important; }
+    body { background: var(--bg-light); min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 15px; top: 0 !important; }
     .goog-te-banner-frame, .skiptranslate > iframe { display: none !important; }
-    .login-wrapper { background: #fff; width: 100%; max-width: 920px; border-radius: 16px; box-shadow: 0 10px 30px rgba(0,0,0,0.08); overflow: hidden; display: flex; flex-direction: row; position: relative; }
-    .lang-corner { position: absolute; top: 15px; right: 15px; z-index: 10; }
-    .brand-panel { background: linear-gradient(135deg, var(--sda-teal) 0%, var(--sda-teal-dark) 100%); color: #fff; flex: 1; padding: 45px 35px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; border-right: 4px solid var(--sda-gold); }
-    .logo-box { width: 95px; height: 95px; background: #fff; border: 3px solid var(--sda-gold); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-bottom: 18px; overflow: hidden; padding: 6px; }
-    .logo-box img { width: 100%; height: 100%; object-fit: contain; }
-    .brand-panel h1 { font-size: 20px; font-weight: 700; margin-bottom: 8px; line-height: 1.4; }
-    .brand-panel .district { font-size: 15px; font-weight: 600; color: var(--sda-gold); margin-bottom: 4px; }
-    .brand-panel .address { font-size: 13px; opacity: 0.85; margin-bottom: 25px; }
-    .divider { width: 60px; height: 2px; background-color: var(--sda-gold); margin-bottom: 20px; }
-    .system-name { font-size: 15px; opacity: 0.95; }
-    .form-panel { flex: 1.1; padding: 50px 40px 40px; display: flex; flex-direction: column; justify-content: center; }
-    .form-header h2 { color: var(--text-dark); font-size: 22px; margin-bottom: 12px; }
-    .role-badges { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 25px; }
-    .badge { background-color: #E2E8F0; color: var(--sda-teal-dark); font-size: 12px; font-weight: 600; padding: 5px 12px; border-radius: 20px; }
-    .input-group { margin-bottom: 18px; }
-    .input-group label { display: block; font-size: 13px; font-weight: 600; color: var(--text-dark); margin-bottom: 6px; }
-    .input-wrapper { position: relative; display: flex; align-items: center; }
-    .input-wrapper input { width: 100%; padding: 13px 40px 13px 15px; border: 1.5px solid #CBD5E1; border-radius: 8px; font-size: 15px; color: var(--text-dark); }
-    .input-wrapper input:focus { outline: none; border-color: var(--sda-teal); }
-    .toggle-password { position: absolute; right: 14px; color: var(--text-muted); cursor: pointer; font-size: 15px; user-select: none; }
-    .btn-login { width: 100%; padding: 14px; background-color: var(--sda-teal); color: #fff; border: none; border-radius: 8px; font-size: 15px; font-weight: 700; cursor: pointer; margin-top: 8px; }
-    .btn-login:hover { background-color: var(--sda-teal-dark); }
-    .btn-login:disabled { background-color: #94A3B8; cursor: not-allowed; }
-    .msg-box { padding: 10px 12px; border-radius: 6px; font-size: 13px; margin-bottom: 15px; display: none; }
-    .error-msg { background-color: #FEE2E2; color: #B91C1C; }
-    .success-msg { background-color: #DCFCE7; color: #15803D; }
-    .help-text { text-align: center; margin-top: 18px; font-size: 13px; color: var(--text-muted); }
-    .help-text a { color: var(--sda-teal); text-decoration: none; font-weight: 600; }
-    .footer-copy { text-align: center; margin-top: 30px; font-size: 12px; color: #94A3B8; }
-    @media (max-width: 768px) {
-      .login-wrapper { flex-direction: column; max-width: 440px; }
-      .brand-panel { padding: 35px 20px 25px; border-right: none; border-bottom: 4px solid var(--sda-gold); }
-      .logo-box { width: 75px; height: 75px; margin-bottom: 12px; }
-      .brand-panel h1 { font-size: 17px; }
-      .divider, .system-name { display: none; }
-      .brand-panel .address { margin-bottom: 0; }
-      .form-panel { padding: 30px 24px; }
-      .form-header h2 { font-size: 19px; text-align: center; }
-      .role-badges { justify-content: center; }
-    }
+    .card { background: #fff; width: 100%; max-width: 880px; border-radius: 16px; box-shadow: 0 10px 30px rgba(0,0,0,0.08); overflow: hidden; display: flex; position: relative; }
+    .left { background: linear-gradient(135deg, var(--sda-teal), var(--sda-teal-dark)); color: #fff; flex: 1; padding: 40px 30px; text-align: center; display: flex; flex-direction: column; align-items: center; justify-content: center; border-right: 4px solid var(--sda-gold); }
+    .logo { width: 90px; height: 90px; background: #fff; border: 3px solid var(--sda-gold); border-radius: 50%; padding: 6px; margin-bottom: 16px; object-fit: contain; }
+    .right { flex: 1.1; padding: 45px 35px; display: flex; flex-direction: column; justify-content: center; }
+    input { width: 100%; padding: 12px; margin: 6px 0 16px; border: 1.5px solid #CBD5E1; border-radius: 8px; font-size: 15px; }
+    button { width: 100%; padding: 14px; background: var(--sda-teal); color: #fff; border: none; border-radius: 8px; font-size: 15px; font-weight: 700; cursor: pointer; }
+    .msg { padding: 10px; border-radius: 6px; font-size: 13px; margin-bottom: 12px; display: none; background: #FEE2E2; color: #B91C1C; }
+    @media (max-width: 768px) { .card { flex-direction: column; max-width: 420px; } .left { border-right: none; border-bottom: 4px solid var(--sda-gold); padding: 25px; } }
   </style>
 </head>
 <body>
-  <div class="login-wrapper">
-    <div class="lang-corner" id="google_translate_element"></div>
-    <div class="brand-panel">
-      <div class="logo-box">
-  <img src="logo.png" alt="Nembo ya SDA" style="width:100%; height:100%; object-fit:contain;">
-</div>
-
-      <h1>KANISA LA WAADVENTISTA WASABATO</h1>
-      <div class="district">USIMAMIZI WA MITAA NA MAKANISA</div>
-      <div class="address">P.O. Box 401, Pasiansi, Mwanza</div>
-      <div class="divider"></div>
-      <div class="system-name">Mfumo wa Maandalizi na Usimamizi wa Bajeti</div>
+  <div class="card">
+    <div style="position:absolute; top:12px; right:12px;" id="google_translate_element"></div>
+    <div class="left">
+      <img src="logo.png" alt="SDA Logo" class="logo">
+      <h2 style="font-size:19px; margin-bottom:6px;">KANISA LA WAADVENTISTA WASABATO</h2>
+      <p style="color:var(--sda-gold); font-weight:600; font-size:14px;">MFUMO WA BAJETI YA MITAA & MAKANISA</p>
+      <p style="font-size:12px; opacity:0.85; margin-top:6px;">P.O. Box 401, Pasiansi, Mwanza</p>
     </div>
-    <div class="form-panel">
-      <div class="form-header">
-        <h2>Karibu • Ingia Kwenye Mfumo</h2>
-        <div class="role-badges">
-          <span class="badge">IT / Msimamizi</span>
-          <span class="badge">Mchungaji</span>
-          <span class="badge">Karani wa Kanisa</span>
-        </div>
-      </div>
-      <div id="statusBox" class="msg-box"></div>
+    <div class="right">
+      <h2 style="margin-bottom:15px; color:var(--text-dark);">Ingia Kwenye Mfumo</h2>
+      <div id="statusBox" class="msg"></div>
       <form id="loginForm">
-        <div class="input-group">
-          <label for="email">Barua Pepe (Email)</label>
-          <div class="input-wrapper">
-            <input type="email" id="email" placeholder="Weka barua pepe yako" required>
-          </div>
-        </div>
-        <div class="input-group">
-          <label for="password">Nenosiri (Password)</label>
-          <div class="input-wrapper">
-            <input type="password" id="password" placeholder="Weka nenosiri lako" required>
-            <span class="toggle-password" id="togglePassword">&#128065;</span>
-          </div>
-        </div>
-        <button type="submit" class="btn-login" id="loginBtn">INGIA KWENYE MFUMO</button>
+        <label><strong>Barua Pepe (Email)</strong></label>
+        <input type="email" id="email" placeholder="Weka barua pepe" required>
+        <label><strong>Nenosiri (Password)</strong></label>
+        <input type="password" id="password" placeholder="Weka nenosiri" required>
+        <button type="submit" id="loginBtn">INGIA KWENYE MFUMO</button>
       </form>
-      <div class="help-text">
-        Umesahau nenosiri? <a href="#" onclick="alert('Wasiliana na Idara ya IT ili kubadilishiwa nenosiri.')">Wasiliana na IT</a>
-      </div>
-      <div class="footer-copy">&copy; 2026 SDA Church Budget Management System</div>
     </div>
   </div>
+
+  <script src="app.js"></script>
   <script>
-    function googleTranslateElementInit() {
-      new google.translate.TranslateElement({ pageLanguage: 'sw', includedLanguages: 'sw,en,fr', layout: google.translate.TranslateElement.InlineLayout.SIMPLE }, 'google_translate_element');
-    }
-    const gtScript = document.createElement('script');
-    gtScript.src = "https://translate." + String.fromCharCode(103,111,111,103,108,101,46,99,111,109) + "/translate_a/element.js?cb=googleTranslateElementInit";
-    document.body.appendChild(gtScript);
-
-    const API_KEY = "AIzaSyAJuGAzt-iO9czObVVs24OfWp3UPYMis6Y";
-    const PROJECT_ID = "bajeti-ya-kanisa";
-    const G_COM = String.fromCharCode(103,111,111,103,108,101,97,112,105,115,46,99,111,109);
-    const AUTH_HOST = "https://identitytoolkit." + G_COM;
-    const DB_HOST = "https://firestore." + G_COM;
-
-    const togglePassword = document.getElementById('togglePassword');
-    const passwordInput = document.getElementById('password');
-    const loginForm = document.getElementById('loginForm');
-    const statusBox = document.getElementById('statusBox');
-    const loginBtn = document.getElementById('loginBtn');
-
-    togglePassword.addEventListener('click', () => {
-      const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
-      passwordInput.setAttribute('type', type);
-    });
-
-    function showMessage(text, isError = true) {
-      statusBox.textContent = text;
-      statusBox.className = isError ? 'msg-box error-msg' : 'msg-box success-msg';
-      statusBox.style.display = 'block';
-    }
-
-    loginForm.addEventListener('submit', async (e) => {
+    document.getElementById('loginForm').addEventListener('submit', async (e) => {
       e.preventDefault();
-      statusBox.style.display = 'none';
-      const email = document.getElementById('email').value.trim();
-      const password = passwordInput.value;
-
-      loginBtn.disabled = true;
-      loginBtn.textContent = 'INAINGIA KWENYE MFUMO...';
+      const box = document.getElementById('statusBox');
+      const btn = document.getElementById('loginBtn');
+      box.style.display = 'none';
+      btn.disabled = true; btn.textContent = 'INAINGIA...';
 
       try {
+        const email = document.getElementById('email').value.trim();
+        const password = document.getElementById('password').value;
+
         const authRes = await fetch(AUTH_HOST + "/v1/accounts:signInWithPassword?key=" + API_KEY, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ email: email, password: password, returnSecureToken: true })
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email, password, returnSecureToken: true })
         });
         const authData = await authRes.json();
+        if (!authRes.ok) throw new Error(authData.error ? authData.error.message : "Taarifa si sahihi");
 
-        if (!authRes.ok) {
-          throw new Error(authData.error ? authData.error.message : "Barua pepe au nenosiri si sahihi.");
-        }
-
-        const uid = authData.localId;
-        const idToken = authData.idToken;
-
-        const dbRes = await fetch(DB_HOST + "/v1/projects/" + PROJECT_ID + "/databases/(default)/documents/users/" + uid, {
-          headers: { 'Authorization': 'Bearer ' + idToken }
+        const dbRes = await fetch(BASE_DB + "/users/" + authData.localId, {
+          headers: { 'Authorization': 'Bearer ' + authData.idToken }
         });
         const dbData = await dbRes.json();
 
         if (dbRes.ok && dbData.fields) {
           const f = dbData.fields;
-          localStorage.setItem('sda_user', JSON.stringify({
-            uid: uid,
+          const userObj = {
+            uid: authData.localId,
             email: email,
-            token: idToken,
+            token: authData.idToken,
             name: f.name ? f.name.stringValue : email,
             role: f.role ? f.role.stringValue : 'karani',
             district: f.district ? f.district.stringValue : 'ALL',
             church: f.church ? f.church.stringValue : 'ALL'
-          }));
-
-          showMessage("Umefanikiwa kuingia! Inafungua Dashboard...", false);
-          window.location.href = "dashboard.html";
+          };
+          localStorage.setItem('sda_user', JSON.stringify(userObj));
+          redirectByRole(userObj.role);
         } else {
-          showMessage("Akaunti imetambuliwa, lakini haina cheo kwenye Firestore (users/" + uid + ").", true);
+          throw new Error("Akaunti haina cheo kwenye Firestore.");
         }
       } catch (err) {
-        showMessage("Hitilafu: " + err.message, true);
+        box.textContent = "Hitilafu: " + err.message;
+        box.style.display = 'block';
       } finally {
-        loginBtn.disabled = false;
-        loginBtn.textContent = 'INGIA KWENYE MFUMO';
+        btn.disabled = false; btn.textContent = 'INGIA KWENYE MFUMO';
       }
     });
   </script>
