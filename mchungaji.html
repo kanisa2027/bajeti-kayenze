@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mchungaji wa Mtaa - Idhini ya Bajeti | SDA</title>
+  <style>
+    :root { --teal: #005570; --dark: #00384a; --gold: #C59B27; --bg: #F3F6F8; --card: #fff; --text: #1E293B; --border: #CBD5E1; }
+    body.dark-mode { --bg: #0F172A; --card: #1E293B; --text: #F1F5F9; --border: #334155; }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Arial, sans-serif; }
+    body { background: var(--bg); color: var(--text); top: 0 !important; }
+    .goog-te-banner-frame, .skiptranslate > iframe { display: none !important; }
+    header { background: linear-gradient(90deg, var(--teal), var(--dark)); color: #fff; padding: 14px 22px; display: flex; justify-content: space-between; align-items: center; border-bottom: 3px solid var(--gold); flex-wrap: wrap; gap: 10px; }
+    .container { max-width: 1380px; margin: 20px auto; padding: 0 15px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 18px; margin-bottom: 18px; }
+    select, input { padding: 8px; border: 1px solid var(--border); border-radius: 6px; background: var(--bg); color: var(--text); font-size: 13px; }
+    .btn { padding: 7px 12px; border: none; border-radius: 6px; font-weight: 600; cursor: pointer; color: #fff; font-size: 12px; text-decoration: none; display: inline-block; }
+    .btn-green { background: #15803D; } .btn-red { background: #B91C1C; } .btn-gold { background: #B48A1E; } .btn-teal { background: var(--teal); }
+    table { width: 100%; border-collapse: collapse; font-size: 12px; margin-top: 10px; }
+    th, td { border: 1px solid var(--border); padding: 7px; vertical-align: top; }
+    th { background: var(--teal); color: #fff; }
+  </style>
+</head>
+<body>
+  <header>
+    <div style="display:flex; align-items:center; gap:12px;">
+      <img src="logo.png" alt="Logo" style="width:46px; height:46px; background:#fff; border-radius:50%; padding:3px;">
+      <div>
+        <strong id="pastorTitle">OFISI YA MCHUNGAJI WA MTAA</strong>
+        <div style="font-size:12px; color:var(--gold);" id="pastorSub">Idhini na Ukaguzi wa Bajeti</div>
+      </div>
+    </div>
+    <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+      <div id="google_translate_element"></div>
+      <a href="dashboard.html" class="btn btn-gold">&#128202; Muhtasari & Chati</a>
+      <button class="btn btn-teal" onclick="toggleDarkMode()">&#9790;</button>
+      <button class="btn btn-red" onclick="logout()">Toka</button>
+    </div>
+  </header>
+
+  <div class="container">
+    <div class="card" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+      <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
+        <label><strong>Chagua Kanisa:</strong></label>
+        <select id="churchFilter" onchange="renderPastorTable()"></select>
+        <label><strong>Hali:</strong></label>
+        <select id="statusFilter" onchange="renderPastorTable()">
+          <option value="Inasubiri">Zinazosubiri Idhini</option>
+          <option value="Imeidhinishwa">Zilizoidhinishwa</option>
+          <option value="ALL">Zote</option>
+        </select>
+      </div>
+      <button class="btn btn-green" onclick="approveAllVisible()">&#9989; Idhinisha Zote Zilizochaguliwa</button>
+    </div>
+
+    <div class="card" style="overflow-x:auto;">
+      <h3>Bajeti Zilizowasilishwa na Makarani wa Makanisa</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Kanisa</th>
+            <th>Idara / Ofisi</th>
+            <th>Lengo</th>
+            <th>Hitaji</th>
+            <th>Gharama</th>
+            <th>Kiasi (TZS)</th>
+            <th>Chanzo</th>
+            <th>Hali</th>
+            <th>Uamuzi</th>
+          </tr>
+        </thead>
+        <tbody id="pastorBody"></tbody>
+      </table>
+    </div>
+  </div>
+  <script src="app.js"></script>
+  <script>
+    const user = checkAuth(['mchungaji']);
+    let budgets = [];
+
+    async function init() {
+      document.getElementById('pastorTitle').textContent = `MTAA WA ${user.district.toUpperCase()}`;
+      document.getElementById('pastorSub').textContent = `Mchungaji: ${user.name}`;
+      const districts = await fetchDistricts(user.token);
+      const sel = document.getElementById('churchFilter');
+      sel.innerHTML = '<option value="ALL">Makanisa Yote ya Mtaa</option>';
+      (districts[user.district] || []).forEach(c => sel.innerHTML += `<option value="${c}">${c}</option>`);
+      budgets = await fetchBudgets(user.token);
+      renderPastorTable();
+    }
+
+    async function setStatus(id, st) {
+      await fetch(BASE_DB + "/budgets/" + id + "?updateMask.fieldPaths=status", {
+        method: 'PATCH',
+        headers: { 'Authorization': 'Bearer ' + user.token, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ fields: { status: { stringValue: st } } })
+      });
+      const item = budgets.find(x => x.id === id);
+      if (item) item.status = st;
+      renderPastorTable();
+    }
+
+    async function approveAllVisible() {
+      const ch = document.getElementById('churchFilter').value;
+      const list = budgets.filter(b => b.district === user.district && (ch === 'ALL' || b.church === ch) && b.status === 'Inasubiri');
+      if (!list.length) return alert("Hakuna bajeti zinazosubiri idhini.");
+      if (!confirm(`Idhinisha vipengele vyote ${list.length}?`)) return;
+      for (const b of list) {
+        await setStatus(b.id, 'Imeidhinishwa');
+      }
+      alert("Zote zimeidhinishwa!");
+    }
+
+    function renderPastorTable() {
+      const ch = document.getElementById('churchFilter').value;
+      const st = document.getElementById('statusFilter').value;
+      const list = budgets.filter(b => b.district === user.district && (ch === 'ALL' || b.church === ch) && (st === 'ALL' || b.status === st));
+      const tbody = document.getElementById('pastorBody');
+      tbody.innerHTML = '';
+
+      list.forEach(b => {
+        const btns = b.status === 'Inasubiri'
+          ? `<button class="btn btn-green" onclick="setStatus('${b.id}','Imeidhinishwa')">Idhinisha</button> <button class="btn btn-red" onclick="setStatus('${b.id}','Imerudishwa')">Rudisha</button>`
+          : `<span>-</span>`;
+        tbody.innerHTML += `<tr>
+          <td><strong>${b.church}</strong></td>
+          <td>${b.dept}</td>
+          <td>${b.goal}</td>
+          <td>${b.need}</td>
+          <td>${b.costDesc}</td>
+          <td style="text-align:right;"><strong>${b.amount.toLocaleString()}</strong></td>
+          <td>${b.source}</td>
+          <td><strong>${b.status}</strong></td>
+          <td>${btns}</td>
+        </tr>`;
+      });
+
+      if (!list.length) {
+        tbody.innerHTML = `<tr><td colspan="9" style="text-align:center;padding:15px;">Hakuna rekodi hapa.</td></tr>`;
+      }
+    }
+
+    init();
+  </script>
+</body>
+</html>
