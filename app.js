@@ -1,17 +1,19 @@
-// app.js - Ubongo wa Mfumo & Muonekano wa Pamoja (Sidebar, Topbar, Firebase)
+// app.js - Ubongo wa Mfumo Wenye Kasi ya Juu (Batch Commit & Instant Cache)
 const API_KEY = "AIzaSyAJuGAzt-iO9czObVVs24OfWp3UPYMis6Y";
 const PROJECT_ID = "bajeti-ya-kanisa";
 const G_COM = String.fromCharCode(103,111,111,103,108,101,97,112,105,115,46,99,111,109);
 const AUTH_HOST = "https://identitytoolkit." + G_COM;
 const BASE_DB = "https://firestore." + G_COM + "/v1/projects/" + PROJECT_ID + "/databases/(default)/documents";
 
-function googleTranslateElementInit() {
-  new google.translate.TranslateElement({ pageLanguage: 'sw', includedLanguages: 'sw,en,fr', layout: google.translate.TranslateElement.InlineLayout.SIMPLE }, 'google_translate_element');
-}
-window.googleTranslateElementInit = googleTranslateElementInit;
-const gtS = document.createElement('script');
-gtS.src = "https://translate." + String.fromCharCode(103,111,111,103,108,101,46,99,111,109) + "/translate_a/element.js?cb=googleTranslateElementInit";
-document.body.appendChild(gtS);
+// Pakia Google Translate kwa kuchelewa kidogo (Lazy Load) ili isicheleweshe ukurasa
+setTimeout(() => {
+  window.googleTranslateElementInit = function() {
+    new google.translate.TranslateElement({ pageLanguage: 'sw', includedLanguages: 'sw,en,fr', layout: google.translate.TranslateElement.InlineLayout.SIMPLE }, 'google_translate_element');
+  };
+  const gtS = document.createElement('script');
+  gtS.src = "https://translate." + String.fromCharCode(103,111,111,103,108,101,46,99,111,109) + "/translate_a/element.js?cb=googleTranslateElementInit";
+  document.body.appendChild(gtS);
+}, 1200);
 
 const SDA_DEPARTMENTS = [
   { group: "OFISI ZA KANISA", items: ["01. Mchungaji", "02. Ofisi ya Mzee wa Kanisa", "03. Kiongozi wa Kanisa", "04. Mashemasi", "05. Mashemasi wa Kike", "06. Katibu / Karani wa Kanisa", "07. Mweka Hazina", "08. Mratibu wa Watu Wanaopendezwa"] },
@@ -19,7 +21,6 @@ const SDA_DEPARTMENTS = [
   { group: "HUDUMA NA VYAMA", items: ["26. Huduma kwa Jamii / Chama cha Dorkasi", "27. Shule ya Biblia", "28. Huduma za Wanaume (AMO / Adventist Men)"] },
   { group: "KAMATI NA MIKUTANO", items: ["29. Kamati ya Uteuzi", "30. Bodi ya Kanisa", "31. Kamati ya Fedha", "32. Baraza la Huduma Binafsi", "33. Kamati ya Shule", "34. Chama cha Nyumbani na Shule", "35. Mkutano Mkuu wa Kanisa (Business Meeting)"] }
 ];
-
 function checkAuth(allowedRoles = []) {
   const user = JSON.parse(localStorage.getItem('sda_user'));
   if (!user || !user.token) { window.location.href = "index.html"; return null; }
@@ -39,18 +40,14 @@ function redirectByRole(role) {
 function logout() { localStorage.removeItem('sda_user'); window.location.href = "index.html"; }
 function toggleDarkMode() { document.body.classList.toggle('dark-mode'); }
 
-// Vimistari vitatu (☰) vya kuficha/kufungua menyu kwenye PC na Simu
 function toggleSidebarMenu() {
   const sb = document.getElementById('appSidebar');
   if (window.innerWidth <= 768) sb.classList.toggle('mobile-open');
   else sb.classList.toggle('collapsed');
 }
 
-function toggleSubMenu(id) {
-  document.getElementById(id).classList.toggle('open');
-}
+function toggleSubMenu(id) { document.getElementById(id).classList.toggle('open'); }
 
-// Kujenga Menyu Kuu (Main Parts & Subparts) na Taarifa za Juu (Topbar)
 function buildShell(user, pageTitle, pageSubtitle) {
   const isIT = user.role === 'it';
   const isPastor = user.role === 'mchungaji' || isIT;
@@ -64,14 +61,13 @@ function buildShell(user, pageTitle, pageSubtitle) {
         <p>${user.district === 'ALL' ? 'MITAA YOTE (ADMIN)' : user.district}</p>
       </div>
       <ul class="menu-list">
-        <li class="menu-item">
-          <a href="dashboard.html" class="menu-btn" style="text-decoration:none;"><span>&#128202; Muhtasari & Uchambuzi</span></a>
-        </li>
+        <li class="menu-item"><a href="dashboard.html" class="menu-btn" style="text-decoration:none;"><span>&#128202; Muhtasari & Uchambuzi</span></a></li>
         ${isClerk ? `
         <li class="menu-item">
           <button class="menu-btn" onclick="toggleSubMenu('subKarani')"><span>&#128221; Ofisi ya Karani</span><span>&#9662;</span></button>
           <ul class="submenu open" id="subKarani">
             <li><a href="karani.html">• Andaa Lengo & Mahitaji</a></li>
+            <li><a href="karani.html#incomeCard">• Mapato & Kikokotoo 42%</a></li>
             <li><a href="karani.html#tableSection">• Jedwali, Confirm & Send</a></li>
           </ul>
         </li>` : ''}
@@ -150,9 +146,8 @@ function saveNavPhoto(e, uid) {
   };
   r.readAsDataURL(file);
 }
-
 async function fetchDistricts(token) {
-  const res = await fetch(BASE_DB + "/districts", { headers: { 'Authorization': 'Bearer ' + token } });
+  const res = await fetch(BASE_DB + "/districts?pageSize=200", { headers: { 'Authorization': 'Bearer ' + token } });
   const json = await res.json();
   const data = {};
   if (json.documents) {
@@ -162,11 +157,12 @@ async function fetchDistricts(token) {
       data[name] = arr.map(v => v.stringValue);
     });
   }
+  localStorage.setItem('cache_districts', JSON.stringify(data));
   return data;
 }
 
 async function fetchBudgets(token) {
-  const res = await fetch(BASE_DB + "/budgets", { headers: { 'Authorization': 'Bearer ' + token } });
+  const res = await fetch(BASE_DB + "/budgets?pageSize=500", { headers: { 'Authorization': 'Bearer ' + token } });
   const json = await res.json();
   const list = [];
   if (json.documents) {
@@ -174,16 +170,35 @@ async function fetchBudgets(token) {
       const id = doc.name.split('/').pop();
       const f = doc.fields || {};
       list.push({
-        id: id, district: f.district ? f.district.stringValue : "", church: f.church ? f.church.stringValue : "",
-        year: f.year ? f.year.stringValue : "2026", dept: f.dept ? f.dept.stringValue : "",
-        goal: f.goal ? f.goal.stringValue : "", need: f.need ? f.need.stringValue : "",
-        unit: f.unit ? f.unit.stringValue : "Idadi", qty: f.qty ? Number(f.qty.doubleValue || f.qty.integerValue || 1) : 1,
+        id: id,
+        district: f.district ? f.district.stringValue : "",
+        church: f.church ? f.church.stringValue : "",
+        year: f.year ? f.year.stringValue : "2026",
+        dept: f.dept ? f.dept.stringValue : "",
+        goal: f.goal ? f.goal.stringValue : "",
+        need: f.need ? f.need.stringValue : "",
+        unit: f.unit ? f.unit.stringValue : "Idadi",
+        qty: f.qty ? Number(f.qty.doubleValue || f.qty.integerValue || 1) : 1,
         unitPrice: f.unitPrice ? Number(f.unitPrice.doubleValue || f.unitPrice.integerValue || 0) : 0,
-        costDesc: f.costDesc ? f.costDesc.stringValue : "", amount: f.amount ? Number(f.amount.doubleValue || f.amount.integerValue || 0) : 0,
-        source: f.source ? f.source.stringValue : "Bajeti ya Kanisa", supervisor: f.supervisor ? f.supervisor.stringValue : "",
+        costDesc: f.costDesc ? f.costDesc.stringValue : "",
+        amount: f.amount ? Number(f.amount.doubleValue || f.amount.integerValue || 0) : 0,
+        source: f.source ? f.source.stringValue : "Bajeti ya Kanisa",
+        supervisor: f.supervisor ? f.supervisor.stringValue : "",
+        minuteRef: f.minuteRef ? f.minuteRef.stringValue : "",
+        pastorNote: f.pastorNote ? f.pastorNote.stringValue : "",
         status: f.status ? f.status.stringValue : "Rasimu"
       });
     });
   }
+  localStorage.setItem('cache_budgets', JSON.stringify(list));
   return list;
+}
+
+async function batchWriteBudgets(token, writesArray) {
+  if (!writesArray.length) return;
+  await fetch(BASE_DB + ":commit", {
+    method: 'POST',
+    headers: { 'Authorization': 'Bearer ' + token, 'Content-Type': 'application/json' },
+    body: JSON.stringify({ writes: writesArray })
+  });
 }
