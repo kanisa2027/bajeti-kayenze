@@ -24,11 +24,26 @@ const SDA_DEPARTMENTS = [
 function checkAuth(allowedRoles = []) {
   const user = JSON.parse(localStorage.getItem('sda_user'));
   if (!user || !user.token) { window.location.href = "index.html"; return null; }
+
+  // Angalia kama IT amezima mfumo kwa ajili ya matengenezo (Maintenance Mode)
+  if (user.role !== 'it') {
+    fetch(BASE_DB + "/districts/__system_settings__").then(r => r.json()).then(doc => {
+      if (doc.fields && doc.fields.maintenanceMode && doc.fields.maintenanceMode.booleanValue === true) {
+        alert("SAMAHANI: Mfumo umezimwa kwa muda na IT Admin kwa ajili ya matengenezo. Tafadhali jaribu tena baadaye.");
+        logout();
+      }
+      if (doc.fields && doc.fields.allowPastorDelete) {
+        localStorage.setItem('it_allow_pastor_delete', doc.fields.allowPastorDelete.booleanValue ? 'true' : 'false');
+      }
+    }).catch(() => {});
+  }
+
   if (allowedRoles.length > 0 && !allowedRoles.includes(user.role) && user.role !== 'it') {
     redirectByRole(user.role); return null;
   }
   return user;
 }
+
 
 function redirectByRole(role) {
   if (role === 'it') window.location.href = "it.html";
