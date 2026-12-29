@@ -66,11 +66,11 @@ function buildShell(user, pageTitle, pageSubtitle) {
         <li class="menu-item">
           <button class="menu-btn" onclick="toggleSubMenu('subKarani')"><span>&#128221; Ofisi ya Karani</span><span>&#9662;</span></button>
           <ul class="submenu open" id="subKarani">
-            <li><a href="karani.html">• Andaa Lengo & Mahitaji</a></li>
-            <li><a href="karani.html#incomeCard">• Mapato & Kikokotoo 42%</a></li>
-            <li><a href="karani.html#tableSection">• Jedwali, Confirm & Send</a></li>
+            <li><a href="karani.html">• Bajeti ya Kanisa</a></li>
+            <li><a href="karani-ofisi.html">• Washiriki, Vikao & Nyaraka</a></li>
           </ul>
         </li>` : ''}
+
         ${isPastor ? `
         <li class="menu-item">
           <button class="menu-btn" onclick="toggleSubMenu('subMchungaji')"><span>&#9989; Ofisi ya Mchungaji</span><span>&#9662;</span></button>
