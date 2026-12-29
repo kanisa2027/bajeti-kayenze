@@ -21,20 +21,22 @@
     .btn-clean:hover { opacity: 0.92; transform: translateY(-1px); }
     .btn-sm { padding: 5px 9px; font-size: 11px; border-radius: 6px; }
 
-    /* Word Ribbon ya Kisasa */
     .word-bar { background: rgba(0,85,112,0.08); border: 1px solid var(--border-color); border-bottom: none; padding: 7px; border-radius: 9px 9px 0 0; display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
     .word-bar button, .word-bar select { padding: 4px 8px; border: 1px solid var(--border-color); background: var(--bg-card); color: var(--text-main); border-radius: 5px; cursor: pointer; font-size: 12px; width: auto; }
     .word-area { min-height: 140px; border: 1px solid var(--border-color); border-radius: 0 0 9px 9px; padding: 13px; background: var(--bg-body); color: var(--text-main); font-size: 13.5px; outline: none; line-height: 1.6; }
-
-    /* Kitabu cha Bajeti A4 */
     .book-stage { background: #E2E8F0; padding: 20px; border-radius: 10px; margin-top: 15px; }
-    .a4-page { background: #FFFFFF; color: #1E293B; max-width: 210mm; min-height: 280mm; margin: 0 auto 20px; padding: 24mm 18mm; box-shadow: 0 10px 25px rgba(0,0,0,0.12); position: relative; }
-    .cover-front { background: linear-gradient(160deg, #00425A 0%, #005570 55%, #003344 100%); color: #FFFFFF; display: flex; flex-direction: column; justify-content: space-between; text-align: center; border: 8px solid #D4AF37; }
-    .cover-back { background: #F8FAFC; color: #1E293B; display: flex; flex-direction: column; justify-content: space-between; text-align: center; border: 8px solid #005570; }
-    .finance-emblem { display: inline-flex; align-items: center; gap: 10px; background: rgba(212,175,55,0.18); border: 1.5px solid #D4AF37; padding: 10px 22px; border-radius: 30px; color: #FDE68A; font-weight: 700; font-size: 13px; letter-spacing: 0.8px; }
-    .a4-page table { width: 100%; border-collapse: collapse; font-size: 11.5px; margin-top: 10px; }
-    .a4-page th, .a4-page td { border: 1px solid #94A3B8; padding: 6px 8px; color: #0F172A; }
-    .a4-page th { background: #005570; color: #FFFFFF; }
+    .a4-page { background: #FFFFFF; color: #04254E; max-width: 210mm; min-height: 285mm; margin: 0 auto 20px; padding: 20mm 16mm; box-shadow: 0 10px 25px rgba(0,0,0,0.14); position: relative; }
+    .cover-front, .cover-back { padding: 0 !important; display: flex; flex-direction: column; justify-content: space-between; text-align: center; overflow: hidden; border: 2px solid #04254E; }
+    .cover-wave-top { height: 55px; background: linear-gradient(135deg, #04254E 65%, #0A407A 100%); border-bottom: 6px solid #D4AF37; border-radius: 0 0 50% 50% / 0 0 26px 26px; }
+    .cover-wave-bottom { background: linear-gradient(135deg, #04254E 0%, #073366 100%); border-top: 6px solid #D4AF37; border-radius: 50% 50% 0 0 / 24px 24px 0 0; padding: 18px 25px 22px; color: #FFFFFF; }
+    .cover-header-row { display: flex; justify-content: space-between; align-items: center; padding: 0 26px; gap: 12px; }
+    .cover-church-box { flex: 1; border-left: 2.5px solid #D4AF37; border-right: 2.5px solid #D4AF37; padding: 6px 14px; }
+    .cover-banner-box { background: #04254E; border: 4px solid #D4AF37; border-radius: 22px; margin: 12px 28px; padding: 18px 14px; box-shadow: 0 8px 18px rgba(4,37,78,0.22); }
+    .cover-ribbon { background: #04254E; border-top: 3.5px solid #D4AF37; border-bottom: 3.5px solid #D4AF37; color: #FFFFFF; font-size: 30px; font-weight: 900; letter-spacing: 3px; padding: 7px 42px; display: inline-block; margin: 6px auto 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.18); }
+
+    .a4-page table { width: 100%; border-collapse: collapse; font-size: 11px; margin-top: 10px; }
+    .a4-page th, .a4-page td { border: 1px solid #94A3B8; padding: 5px 7px; color: #0F172A; }
+    .a4-page th { background: #04254E; color: #FFFFFF; }
 
     #toastMsg { position: fixed; bottom: 20px; right: 20px; background: #15803D; color: #fff; padding: 12px 20px; border-radius: 9px; font-weight: 600; font-size: 13.5px; box-shadow: 0 8px 20px rgba(0,0,0,0.2); display: none; z-index: 999; }
     @media print {
@@ -49,7 +51,6 @@
   <div id="toastMsg"></div>
   <div class="main-wrapper" id="mainWrapper">
     <main class="content">
-      <!-- KADI 4 ZA TAKWIMU ZA MTAA -->
       <div class="kpi-grid no-print">
         <div class="kpi"><h4>&#128176; Bajeti ya Mtaa (TZS)</h4><h2 id="kTotal" style="color:var(--sda-teal); margin-top:4px;">0</h2></div>
         <div class="kpi" style="border-top-color:#D97706;"><h4>&#9203; Zinasubiri Idhini</h4><h2 id="kWait" style="color:#D97706; margin-top:4px;">0</h2></div>
@@ -57,7 +58,6 @@
         <div class="kpi" style="border-top-color:#6D28D9;"><h4>&#128101; Washiriki Hai</h4><h2 id="kMem" style="color:#6D28D9; margin-top:4px;">0</h2></div>
       </div>
 
-      <!-- KICHUJIO CHA KANISA & VITUFE VYA URAMBAZAJI -->
       <div class="card no-print" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
         <div style="display:flex; gap:12px; align-items:center; flex-wrap:wrap;">
           <div class="f-group"><label>Kanisa la Mtaa:</label><select id="churchFilter" style="width:200px;" onchange="refreshCurrentView()"></select></div>
@@ -72,32 +72,19 @@
         </div>
       </div>
 
-      <!-- SEHEMU YA 0: DASHBOARD YENYE TAKWIMU MBALIMBALI & CHATI 2 -->
       <section id="view-dash" class="view-section active">
         <div class="charts">
-          <div class="card">
-            <h3>Ulinganisho wa Bajeti za Makanisa ya Mtaa (TZS)</h3>
-            <canvas id="barDistrictChart" height="190"></canvas>
-          </div>
-          <div class="card">
-            <h3>Mgawanyo wa Bajeti kwa Vyanzo vya Pato</h3>
-            <canvas id="donutSourceChart" height="190"></canvas>
-          </div>
+          <div class="card"><h3>Ulinganisho wa Bajeti za Makanisa ya Mtaa (TZS)</h3><canvas id="barDistrictChart" height="190"></canvas></div>
+          <div class="card"><h3>Mgawanyo wa Bajeti kwa Vyanzo vya Pato</h3><canvas id="donutSourceChart" height="190"></canvas></div>
         </div>
         <div class="card" style="overflow-x:auto;">
           <h3>Jedwali la Muhtasari wa Takwimu za Makanisa ya Mtaa</h3>
           <table>
-            <thead>
-              <tr>
-                <th>Jina la Kanisa</th><th>Washiriki Hai</th><th>Ubatizo</th>
-                <th>Jumla ya Bajeti (TZS)</th><th>Iliyoidhinishwa (TZS)</th><th>Asilimia Iliyoidhinishwa</th>
-              </tr>
-            </thead>
+            <thead><tr><th>Jina la Kanisa</th><th>Washiriki Hai</th><th>Ubatizo</th><th>Jumla ya Bajeti (TZS)</th><th>Iliyoidhinishwa (TZS)</th><th>Asilimia Iliyoidhinishwa</th></tr></thead>
             <tbody id="dashSummaryBody"></tbody>
           </table>
         </div>
       </section>
-      <!-- SEHEMU YA 1: UKAGUZI & IDHINI YA BAJETI (MPANGILIO MZURI KAMA KWA KARANI) -->
       <section id="view-budgets" class="view-section">
         <div class="card">
           <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
@@ -115,22 +102,15 @@
               <button class="btn-clean btn-blue" onclick="exportBudgetExcel()">&#128202; Excel</button>
             </div>
           </div>
-
           <div style="overflow-x:auto;">
             <table id="groupedBudgetTable">
-              <thead>
-                <tr>
-                  <th>NA.</th><th>KANISA & IDARA</th><th>MALENGO</th><th>MAHITAJI</th>
-                  <th>GHARAMA</th><th>FEDHA (TZS)</th><th>CHANZO</th><th>HALI</th><th>UAMUZI</th>
-                </tr>
-              </thead>
+              <thead><tr><th>NA.</th><th>KANISA & IDARA</th><th>MALENGO</th><th>MAHITAJI</th><th>GHARAMA</th><th>FEDHA (TZS)</th><th>CHANZO</th><th>HALI</th><th>UAMUZI</th></tr></thead>
               <tbody id="groupedBudgetBody"></tbody>
             </table>
           </div>
         </div>
       </section>
 
-      <!-- SEHEMU YA 2: KITABU CHA BAJETI A4 (KAVA LA JUU & NYUMA + ALAMA ZA FEDHA) -->
       <section id="view-book" class="view-section">
         <div class="card no-print">
           <h3>Tengeneza Kitabu Rasmi cha Bajeti (A4)</h3>
@@ -151,7 +131,6 @@
         </div>
         <div class="book-stage" id="bookPrintContainer"></div>
       </section>
-      <!-- SEHEMU YA 3: MATANGAZO YA KISASA & KUTUMA MAFAILI (PDF / WORD / EXCEL) -->
       <section id="view-circulars" class="view-section">
         <div class="card">
           <h3>Andika Tangazo / Waraka kwa Makanisa au Tuma Faili (PDF, Word, Excel)</h3>
@@ -173,19 +152,13 @@
             </div>
             <div id="circEditor" class="word-area" contenteditable="true">Wapendwa viongozi na washiriki wa mtaa wetu, nawasalimu katika jina la Bwana wetu Yesu Kristo...</div>
 
-            <div style="margin-top:14px;">
-              <button type="submit" class="btn-clean btn-teal">&#128228; Tuma Tangazo & Faili kwa Makanisa</button>
-            </div>
+            <div style="margin-top:14px;"><button type="submit" class="btn-clean btn-teal">&#128228; Tuma Tangazo & Faili kwa Makanisa</button></div>
           </form>
         </div>
 
-        <div class="card">
-          <h3>Matangazo na Mafaili Yaliyotumwa</h3>
-          <div id="circularsFeed"></div>
-        </div>
+        <div class="card"><h3>Matangazo na Mafaili Yaliyotumwa</h3><div id="circularsFeed"></div></div>
       </section>
 
-      <!-- SEHEMU YA 4: VIKAO, UHAMISHO & RATIBA YA KICHUNGAJI -->
       <section id="view-pastoral" class="view-section">
         <div class="card">
           <h3>Panga Ratiba ya Ziara, Darasa la Ubatizo & Meza ya Bwana</h3>
@@ -198,7 +171,6 @@
             <div class="f-group" style="display:flex; align-items:end;"><button type="submit" class="btn-clean btn-teal" style="width:100%; justify-content:center;">&#128190; Hifadhi</button></div>
           </form>
         </div>
-
         <div class="card" style="overflow-x:auto;">
           <h3>Muhtasari wa Vikao & Maombi ya Uhamisho wa Mtaa</h3>
           <table><thead><tr><th>Kanisa</th><th>Kumbukumbu</th><th>Maelezo</th><th>Tarehe</th></tr></thead><tbody id="clerkFeedBody"></tbody></table>
@@ -245,7 +217,6 @@
         chSel.innerHTML += `<option value="${c}">${c}</option>`;
         paSel.innerHTML += `<option value="${c}">${c}</option>`;
       });
-
       await loadData();
     }
 
@@ -282,14 +253,9 @@
     }
 
     function refreshCurrentView() {
-      renderDashboardCharts();
-      renderGroupedBudgets();
-      generateA4Book();
-      renderCirculars();
-      renderPastoralFeed();
+      renderDashboardCharts(); renderGroupedBudgets(); generateA4Book(); renderCirculars(); renderPastoralFeed();
     }
 
-    // DASHBOARD: Kadi 4 + Bar Chart + Donut Chart + Jedwali la Muhtasari
     function renderDashboardCharts() {
       const ch = document.getElementById('churchFilter').value;
       const yr = document.getElementById('yearFilter').value;
@@ -308,13 +274,13 @@
         if (barChartObj) barChartObj.destroy();
         barChartObj = new Chart(document.getElementById('barDistrictChart'), {
           type: 'bar',
-          data: { labels: districtChurches, datasets: [{ label: `Bajeti ${yr} (TZS)`, data: chTotals, backgroundColor: '#005570', borderRadius: 6 }] }
+          data: { labels: districtChurches, datasets: [{ label: `Bajeti ${yr} (TZS)`, data: chTotals, backgroundColor: '#04254E', borderRadius: 6 }] }
         });
 
         if (donutChartObj) donutChartObj.destroy();
         donutChartObj = new Chart(document.getElementById('donutSourceChart'), {
           type: 'doughnut',
-          data: { labels: Object.keys(srcMap), datasets: [{ data: Object.values(srcMap), backgroundColor: ['#005570', '#C59B27', '#15803D', '#0284C7'] }] }
+          data: { labels: Object.keys(srcMap), datasets: [{ data: Object.values(srcMap), backgroundColor: ['#04254E', '#D4AF37', '#15803D', '#0284C7'] }] }
         });
       }
 
@@ -416,46 +382,99 @@
       const scope = document.getElementById('bookScope').value;
       const selectedCh = document.getElementById('churchFilter').value;
       const yr = document.getElementById('yearFilter').value;
-      const union = document.getElementById('bkUnion').value;
-      const conf = document.getElementById('bkConf').value;
-
       const isSingle = (scope === 'SINGLE' && selectedCh !== 'ALL');
-      const titleText = isSingle ? `KANISA LA WAADVENTISTA WASABATO — ${selectedCh.toUpperCase()}` : `MTAA WA ${user.district.toUpperCase()} (MAKANISA YOTE)`;
+      const churchHeading = isSingle ? `KANISA LA ${selectedCh.toUpperCase()}` : `MTAA WA ${user.district.toUpperCase()}`;
       const items = districtBudgets.filter(b => b.year === yr && (!isSingle || b.church === selectedCh));
       const grand = items.reduce((s, b) => s + b.amount, 0);
 
       let html = `
         <div class="a4-page cover-front">
-          <div>
-            <img src="logo.png" alt="SDA Logo" style="width:105px; height:105px; background:#fff; border-radius:50%; padding:6px; border:3px solid #D4AF37; margin-bottom:14px;">
-            <h3 style="letter-spacing:1.2px; font-size:15px;">${union}</h3>
-            <p style="color:#FDE68A; font-weight:600; font-size:13.5px; margin-top:4px;">${conf}</p>
+          <div class="cover-wave-top"></div>
+          <div style="padding: 8px 15px 0;">
+            <h2 style="font-family: Georgia, serif; font-size: 23px; font-weight: 900; color: #04254E; line-height: 1.25;">KANISA LA WAADVENTISTA<br>WA SABATO</h2>
+            <div style="height: 3px; background: #D4AF37; width: 65%; margin: 8px auto 14px;"></div>
+            <div class="cover-header-row">
+              <div style="width: 95px; text-align: center;"><img src="logo.png" alt="SDA Logo" style="width: 82px; height: 82px; object-fit: contain;"></div>
+              <div class="cover-church-box">
+                <div style="font-size: 13px; font-weight: 800; color: #04254E;">JINA LA KANISA:</div>
+                <div style="height: 2px; background: #04254E; margin: 6px 0;"></div>
+                <div style="font-size: 17px; font-weight: 900; color: #04254E;">${churchHeading}</div>
+              </div>
+              <div style="width: 105px; text-align: center;">
+                <svg width="86" height="62" viewBox="0 0 100 72" xmlns="http://w3.org">
+                  <rect x="62" y="34" width="7" height="22" fill="#04254E"/><rect x="72" y="26" width="7" height="30" fill="#04254E"/><rect x="82" y="18" width="7" height="38" fill="#04254E"/>
+                  <path d="M52 44 Q72 28 92 10" stroke="#04254E" stroke-width="3.5" fill="none"/><polygon points="94,8 85,10 91,17" fill="#04254E"/>
+                  <ellipse cx="26" cy="24" rx="11" ry="4" fill="#D4AF37" stroke="#9A7B1C"/><path d="M15 24 v26 c0 3 22 3 22 0 v-26" fill="#E5C158" stroke="#9A7B1C"/>
+                  <ellipse cx="44" cy="36" rx="10" ry="3.5" fill="#D4AF37" stroke="#9A7B1C"/><path d="M34 36 v16 c0 2.5 20 2.5 20 0 v-16" fill="#E5C158" stroke="#9A7B1C"/>
+                  <path d="M22 54 Q45 48 56 58 Q68 48 92 54 L92 64 Q68 58 56 67 Q45 58 22 64 Z" fill="#FFFFFF" stroke="#04254E" stroke-width="2"/>
+                </svg>
+                <div style="font-size: 9.5px; font-weight: 900; color: #04254E; line-height: 1.1;">IDARA YA FEDHA</div>
+                <div style="font-size: 7.5px; font-weight: 700; color: #0A407A;">OFISI YA MWEKA HAZINA</div>
+              </div>
+            </div>
           </div>
           <div>
-            <div class="finance-emblem">&#128176; IDARA YA UWAKILI NA FEDHA YA KANISA &#128200;</div>
-            <h1 style="font-size:28px; margin:22px 0 10px; line-height:1.3;">KITABU RASMI CHA MAKADIRIO YA BAJETI</h1>
-            <h2 style="font-size:20px; color:#FDE68A;">${titleText}</h2>
-            <div style="margin:20px auto; width:140px; height:3px; background:#D4AF37;"></div>
-            <h2 style="font-size:24px;">MWAKA WA FEDHA ${yr}</h2>
+            <div class="cover-banner-box">
+              <div style="font-family: Georgia, serif; font-size: 32px; font-weight: 900; color: #FFFFFF; line-height: 1.15;">KITABU CHA BAJETI</div>
+              <div style="font-family: Georgia, serif; font-size: 36px; font-weight: 900; color: #FACC15; line-height: 1.15; margin-top: 4px;">YA KANISA</div>
+            </div>
+            <div class="cover-ribbon">MWAKA ${yr}</div>
+            <div style="font-family: Georgia, serif; font-size: 18px; font-weight: 900; color: #04254E; margin-top: 4px;">MAKADIRIO YA MAPATO NA MATUMIZI</div>
+            <div style="font-size: 13px; font-weight: 700; color: #B48A1E; margin-top: 4px;">JUMLA KUU: TZS ${grand.toLocaleString('en-US', { minimumFractionDigits: 2 })}</div>
           </div>
-          <div style="background:rgba(0,0,0,0.25); padding:15px; border-radius:8px; border:1px solid rgba(212,175,55,0.4);">
-            <p style="font-size:15px; font-weight:bold; color:#FDE68A;">JUMLA KUU YA BAJETI: TZS ${grand.toLocaleString('en-US', { minimumFractionDigits: 2 })}</p>
-            <p style="font-size:12px; margin-top:5px; opacity:0.9;">Kimeandaliwa kwa mujibu wa Kanuni ya Kanisa (Toleo la 21)</p>
+          <div style="padding: 0 20px;">
+            <svg width="100%" height="150" viewBox="0 0 600 175" xmlns="http://w3.org">
+              <defs>
+                <linearGradient id="skyWave" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#DBEAFE" stop-opacity="0.7"/><stop offset="100%" stop-color="#EFF6FF" stop-opacity="0.2"/></linearGradient>
+                <linearGradient id="barBlue" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#1D4ED8"/><stop offset="100%" stop-color="#04254E"/></linearGradient>
+              </defs>
+              <path d="M0 65 Q200 125 600 35 L600 175 L0 175 Z" fill="url(#skyWave)"/>
+              <rect x="255" y="105" width="24" height="45" rx="2" fill="url(#barBlue)"/><rect x="290" y="92" width="24" height="58" rx="2" fill="url(#barBlue)"/>
+              <rect x="325" y="78" width="24" height="72" rx="2" fill="url(#barBlue)"/><rect x="360" y="62" width="24" height="88" rx="2" fill="url(#barBlue)"/>
+              <rect x="395" y="46" width="24" height="104" rx="2" fill="url(#barBlue)"/><rect x="430" y="30" width="24" height="120" rx="2" fill="url(#barBlue)"/>
+              <rect x="465" y="16" width="24" height="134" rx="2" fill="url(#barBlue)"/>
+              <path d="M180 112 Q310 75 445 14" stroke="#D4AF37" stroke-width="6" fill="none"/><polygon points="458,8 434,8 446,26" fill="#D4AF37"/>
+              <path d="M35 125 L145 102 L255 122 L240 162 L145 148 L48 162 Z" fill="#1E293B"/>
+              <path d="M44 121 Q95 108 145 118 Q195 108 246 121 L234 155 Q190 144 145 153 Q100 144 54 155 Z" fill="#FEF9C3" stroke="#D97706" stroke-width="1.5"/>
+              <line x1="145" y1="118" x2="145" y2="153" stroke="#B45309" stroke-width="2"/><path d="M145 150 L156 168 L163 163 L150 148 Z" fill="#EAB308"/>
+              <rect x="315" y="102" width="38" height="50" rx="4" fill="#EAB308" stroke="#A16207" stroke-width="1.5"/><ellipse cx="334" cy="102" rx="19" ry="5" fill="#FDE047" stroke="#A16207" stroke-width="1.5"/>
+              <rect x="362" y="84" width="40" height="68" rx="4" fill="#EAB308" stroke="#A16207" stroke-width="1.5"/><ellipse cx="382" cy="84" rx="20" ry="5.5" fill="#FDE047" stroke="#A16207" stroke-width="1.5"/>
+              <polygon points="445,115 535,115 555,158 430,158" fill="#334155" stroke="#0F172A" stroke-width="2"/><polygon points="452,121 528,121 533,131 448,131" fill="#CBD5E1"/>
+              <rect x="448" y="136" width="14" height="6" fill="#EF4444"/><rect x="468" y="136" width="14" height="6" fill="#94A3B8"/><rect x="488" y="136" width="14" height="6" fill="#94A3B8"/><rect x="508" y="136" width="18" height="6" fill="#F59E0B"/>
+              <rect x="444" y="146" width="15" height="7" fill="#94A3B8"/><rect x="466" y="146" width="15" height="7" fill="#94A3B8"/><rect x="488" y="146" width="15" height="7" fill="#94A3B8"/><rect x="510" y="146" width="20" height="7" fill="#3B82F6"/>
+            </svg>
+          </div>
+          <div class="cover-wave-bottom">
+            <div style="display: flex; align-items: center; justify-content: center; gap: 12px;">
+              <div style="height: 2.5px; background: #D4AF37; width: 65px;"></div>
+              <span style="font-size: 18px; font-weight: 900; letter-spacing: 1px;">OFISI YA MWEKA HAZINA</span>
+              <div style="height: 2.5px; background: #D4AF37; width: 65px;"></div>
+            </div>
+            <p style="font-family: Georgia, serif; font-style: italic; font-size: 15px; color: #FDE68A; margin-top: 6px;">“Fedha zetu, ni kwa ajili ya huduma ya Mungu”</p>
           </div>
         </div>
       `;
-
       const chList = isSingle ? [selectedCh] : districtChurches;
       chList.forEach(ch => {
         const chItems = items.filter(b => b.church === ch);
         if (!chItems.length) return;
         const sum = chItems.reduce((s, b) => s + b.amount, 0);
-        const rows = chItems.map((b, i) => `<tr><td style="text-align:center;">${i+1}</td><td>${b.dept}</td><td>${b.goal}</td><td>${b.need}</td><td>${b.costDesc}</td><td style="text-align:right;">${b.amount.toLocaleString()}</td><td>${b.source}</td></tr>`).join('');
+        const rows = chItems.map((b, i) => `
+          <tr>
+            <td style="text-align:center;">${i + 1}</td>
+            <td>${b.dept}</td>
+            <td>${b.goal}</td>
+            <td>${b.need}</td>
+            <td>${b.costDesc}</td>
+            <td style="text-align:right;">${b.amount.toLocaleString()}</td>
+            <td>${b.source}</td>
+          </tr>`).join('');
+
         html += `
           <div class="a4-page">
-            <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:3px solid #005570; padding-bottom:8px; margin-bottom:12px;">
-              <div><h3 style="color:#005570;">KANISA LA ${ch.toUpperCase()}</h3><small>Makadirio ya Bajeti Mwaka ${yr}</small></div>
-              <strong style="color:#B48A1E;">&#128176; Idara ya Fedha</strong>
+            <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:3px solid #04254E; padding-bottom:8px; margin-bottom:12px;">
+              <div><h3 style="color:#04254E;">KANISA LA ${ch.toUpperCase()}</h3><small>Makadirio ya Mapato na Matumizi — Mwaka ${yr}</small></div>
+              <strong style="color:#B48A1E;">&#128176; Idara ya Fedha • SDA</strong>
             </div>
             <table>
               <thead><tr><th>Na.</th><th>Ofisi / Idara</th><th>Lengo</th><th>Hitaji</th><th>Gharama</th><th>Fedha (TZS)</th><th>Chanzo</th></tr></thead>
@@ -470,20 +489,23 @@
 
       html += `
         <div class="a4-page cover-back">
-          <div>
-            <div style="display:inline-block; background:#005570; color:#fff; padding:8px 18px; border-radius:20px; font-size:12px; font-weight:bold;">&#128274; WARAKA RASMI WA KIFEDHA WA KANISA</div>
-            <h2 style="color:#005570; margin-top:16px;">UTHIBITISHO NA SAINI ZA VIONGOZI (${yr})</h2>
+          <div class="cover-wave-top"></div>
+          <div style="padding: 20px;">
+            <div style="display:inline-block; background:#04254E; color:#fff; padding:8px 20px; border-radius:20px; font-size:12px; font-weight:bold; border:2px solid #D4AF37;">&#128274; WARAKA RASMI WA KIFEDHA WA KANISA</div>
+            <h2 style="color:#04254E; margin-top:16px;">UTHIBITISHO NA IDHINI YA BAJETI (${yr})</h2>
+            <p style="font-size:13px; margin-top:8px; color:#334155;">Kitabu hiki kimeandaliwa kwa kufuata taratibu za Kanuni ya Kanisa ya Waadventista Wasabato (Toleo la 21).</p>
           </div>
-          <div style="text-align:left; width:85%; margin:0 auto; line-height:2.6; font-size:13.5px;">
+          <div style="text-align:left; width:82%; margin:0 auto; line-height:2.6; font-size:13.5px; color:#04254E;">
             <p>1. <strong>Mchungaji wa Mtaa (${user.name}):</strong> _______________________ Tarehe: ____________</p>
             <p>2. <strong>Mwenyekiti wa Kamati ya Fedha:</strong> _______________________ Tarehe: ____________</p>
-            <p>3. <strong>Katibu / Karani wa Mtaa:</strong> _______________________ Tarehe: ____________</p>
-            <p>4. <strong>Mhuri Rasmi wa Kanisa / Mtaa:</strong></p>
+            <p>3. <strong>Mweka Hazina wa Kanisa / Mtaa:</strong> _______________________ Tarehe: ____________</p>
+            <p>4. <strong>Katibu / Karani wa Kanisa / Mtaa:</strong> _______________________ Tarehe: ____________</p>
+            <p>5. <strong>Mhuri Rasmi wa Kanisa / Mtaa:</strong></p>
           </div>
-          <div style="border-top:2px solid #D4AF37; padding-top:14px; font-size:12.5px; color:#475569;">
-            <img src="logo.png" alt="Logo" style="width:50px; height:50px; margin-bottom:6px;"><br>
-            <strong>KANISA LA WAADVENTISTA WASABATO — ${user.district.toUpperCase()}</strong><br>
-            Idara ya Uwakili na Fedha • P.O. Box 401, Pasiansi, Mwanza
+          <div class="cover-wave-bottom">
+            <img src="logo.png" alt="Logo" style="width:45px; height:45px; background:#fff; border-radius:50%; padding:3px; margin-bottom:5px;"><br>
+            <strong style="font-size:14px;">KANISA LA WAADVENTISTA WASABATO — ${user.district.toUpperCase()}</strong><br>
+            <small style="color:#FDE68A;">Idara ya Uwakili na Fedha • Ofisi ya Mweka Hazina</small>
           </div>
         </div>
       `;
@@ -543,10 +565,9 @@
     function printCircular(id) {
       const html = document.getElementById(id).innerHTML;
       const w = window.open('', '', 'width=800,height=600');
-      w.document.write(`<html><head><title>Waraka wa Mchungaji</title><style>body{font-family:Arial,sans-serif;padding:25px;}</style></head><body><h2 style="text-align:center;color:#005570;">KANISA LA WAADVENTISTA WASABATO — ${user.district.toUpperCase()}</h2><hr>${html}</body></html>`);
+      w.document.write(`<html><head><title>Waraka wa Mchungaji</title><style>body{font-family:Arial,sans-serif;padding:25px;}</style></head><body><h2 style="text-align:center;color:#04254E;">KANISA LA WAADVENTISTA WASABATO — ${user.district.toUpperCase()}</h2><hr>${html}</body></html>`);
       w.document.close(); w.print();
     }
-
     document.getElementById('pastoralActivityForm').addEventListener('submit', async (e) => {
       e.preventDefault();
       await fetch(`${BASE_DB}/budgets`, {
