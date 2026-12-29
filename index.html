@@ -7,16 +7,19 @@
   <style>
     :root { --sda-teal: #005570; --sda-teal-dark: #003d52; --sda-gold: #D4AF37; --bg-light: #F4F7F6; --text-dark: #1E293B; --text-muted: #64748B; }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Roboto, Arial, sans-serif; }
-    body { background-color: var(--bg-light); min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 15px; }
-    .login-wrapper { background: #fff; width: 100%; max-width: 920px; border-radius: 16px; box-shadow: 0 10px 30px rgba(0,0,0,0.08); overflow: hidden; display: flex; flex-direction: row; }
+    body { background-color: var(--bg-light); min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 15px; top: 0 !important; }
+    .goog-te-banner-frame, .skiptranslate > iframe { display: none !important; }
+    .login-wrapper { background: #fff; width: 100%; max-width: 920px; border-radius: 16px; box-shadow: 0 10px 30px rgba(0,0,0,0.08); overflow: hidden; display: flex; flex-direction: row; position: relative; }
+    .lang-corner { position: absolute; top: 15px; right: 15px; z-index: 10; }
     .brand-panel { background: linear-gradient(135deg, var(--sda-teal) 0%, var(--sda-teal-dark) 100%); color: #fff; flex: 1; padding: 45px 35px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; border-right: 4px solid var(--sda-gold); }
-    .church-icon { width: 85px; height: 85px; background: rgba(255,255,255,0.12); border: 2px solid var(--sda-gold); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 38px; color: var(--sda-gold); margin-bottom: 20px; }
+    .logo-box { width: 95px; height: 95px; background: #fff; border: 3px solid var(--sda-gold); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-bottom: 18px; overflow: hidden; padding: 6px; }
+    .logo-box img { width: 100%; height: 100%; object-fit: contain; }
     .brand-panel h1 { font-size: 20px; font-weight: 700; margin-bottom: 8px; line-height: 1.4; }
     .brand-panel .district { font-size: 15px; font-weight: 600; color: var(--sda-gold); margin-bottom: 4px; }
     .brand-panel .address { font-size: 13px; opacity: 0.85; margin-bottom: 25px; }
     .divider { width: 60px; height: 2px; background-color: var(--sda-gold); margin-bottom: 20px; }
     .system-name { font-size: 15px; opacity: 0.95; }
-    .form-panel { flex: 1.1; padding: 45px 40px; display: flex; flex-direction: column; justify-content: center; }
+    .form-panel { flex: 1.1; padding: 50px 40px 40px; display: flex; flex-direction: column; justify-content: center; }
     .form-header h2 { color: var(--text-dark); font-size: 22px; margin-bottom: 12px; }
     .role-badges { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 25px; }
     .badge { background-color: #E2E8F0; color: var(--sda-teal-dark); font-size: 12px; font-weight: 600; padding: 5px 12px; border-radius: 20px; }
@@ -37,8 +40,8 @@
     .footer-copy { text-align: center; margin-top: 30px; font-size: 12px; color: #94A3B8; }
     @media (max-width: 768px) {
       .login-wrapper { flex-direction: column; max-width: 440px; }
-      .brand-panel { padding: 30px 20px; border-right: none; border-bottom: 4px solid var(--sda-gold); }
-      .church-icon { width: 65px; height: 65px; font-size: 28px; margin-bottom: 12px; }
+      .brand-panel { padding: 35px 20px 25px; border-right: none; border-bottom: 4px solid var(--sda-gold); }
+      .logo-box { width: 75px; height: 75px; margin-bottom: 12px; }
       .brand-panel h1 { font-size: 17px; }
       .divider, .system-name { display: none; }
       .brand-panel .address { margin-bottom: 0; }
@@ -50,11 +53,14 @@
 </head>
 <body>
   <div class="login-wrapper">
+    <div class="lang-corner" id="google_translate_element"></div>
     <div class="brand-panel">
-      <img src="logo.png" alt="Nembo ya SDA" style="width: 90px; height: 90px; object-fit: contain; margin-bottom: 18px; background: #ffffff; padding: 8px; border-radius: 50%; border: 3px solid var(--sda-gold);">
+      <div class="logo-box">
+        <img src="./logo.png" alt="SDA Logo" onerror="this.style.display='none'; this.parentElement.innerHTML='<span style=\'font-size:38px;color:#005570;\'>&#9962;</span>';">
+      </div>
       <h1>KANISA LA WAADVENTISTA WASABATO</h1>
       <div class="district">USIMAMIZI WA MITAA NA MAKANISA</div>
-      <div class="address">Mwanza, Tanzania</div>
+      <div class="address">P.O. Box 401, Pasiansi, Mwanza</div>
       <div class="divider"></div>
       <div class="system-name">Mfumo wa Maandalizi na Usimamizi wa Bajeti</div>
     </div>
@@ -91,10 +97,15 @@
     </div>
   </div>
   <script>
+    function googleTranslateElementInit() {
+      new google.translate.TranslateElement({ pageLanguage: 'sw', includedLanguages: 'sw,en,fr', layout: google.translate.TranslateElement.InlineLayout.SIMPLE }, 'google_translate_element');
+    }
+    const gtScript = document.createElement('script');
+    gtScript.src = "https://translate." + String.fromCharCode(103,111,111,103,108,101,46,99,111,109) + "/translate_a/element.js?cb=googleTranslateElementInit";
+    document.body.appendChild(gtScript);
+
     const API_KEY = "AIzaSyAJuGAzt-iO9czObVVs24OfWp3UPYMis6Y";
     const PROJECT_ID = "bajeti-ya-kanisa";
-
-    // Tengeneza anwani kamili bila kukatwa
     const G_COM = String.fromCharCode(103,111,111,103,108,101,97,112,105,115,46,99,111,109);
     const AUTH_HOST = "https://identitytoolkit." + G_COM;
     const DB_HOST = "https://firestore." + G_COM;
