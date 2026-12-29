@@ -490,54 +490,77 @@
       const list = allDocs.filter(d => d.recordType === 'transfer' && d.church === ch && (!q || d.c1.toLowerCase().includes(q)));
       document.getElementById('transBody').innerHTML = list.map(d => `<tr><td><strong>${d.c1}</strong></td><td>${d.c2}</td><td>${d.c3}</td><td>${d.c4}</td><td>${d.c5}</td><td>${d.c6}</td><td class="no-print"><button class="btn btn-red" style="padding:2px 6px;font-size:10px;" onclick="deleteDoc('${d.id}')">Futa</button></td></tr>`).join('') || `<tr><td colspan="7" style="text-align:center;">Hakuna uhamisho bado.</td></tr>`;
     }
+    // 3. Muhtasari wa Kikao (Salama 100% bila hitilafu ya null)
     document.getElementById('minuteForm').addEventListener('submit', async (e) => {
       e.preventDefault();
       try {
         const agendaItems = [];
         let compiledHtml = '';
         document.querySelectorAll('.agenda-card').forEach((card, i) => {
-          const no = card.querySelector('.ag-no').value.trim();
-          const title = card.querySelector('.ag-title').value.trim();
-          const body = card.querySelector('.ag-body').innerHTML;
+          const no = (card.querySelector('.ag-no')?.value || '').trim();
+          const title = (card.querySelector('.ag-title')?.value || '').trim();
+          const body = card.querySelector('.ag-body')?.innerHTML || '';
           agendaItems.push(`${i + 1}. ${title}`);
           compiledHtml += `<div style="margin-bottom:12px;"><strong>AZIMIO Na. ${no} — ${title.toUpperCase()}</strong><div style="margin-top:4px;">${body}</div></div>`;
         });
 
-        const dateStr = `${document.getElementById('minDate').value} (${document.getElementById('minDay').value})`;
+        const getVal = (id) => (document.getElementById(id)?.value || '').trim();
+        const dateStr = `${getVal('minDate')} (${getVal('minDay')})`;
+
         const meta = JSON.stringify({
-          union: document.getElementById('minUnion').value,
-          conf: document.getElementById('minConf').value,
-          place: `${document.getElementById('minPlace').value} • Saa ${document.getElementById('minStartTime').value} - ${document.getElementById('minEndTime').value}`,
-          sec: document.getElementById('minSec').value,
-          quorum: document.getElementById('minQuorum').value,
-          scripture: document.getElementById('minScripture').value,
-          openPrayer: document.getElementById('minOpenPrayer').value,
-          closePrayer: document.getElementById('minClosePrayer').value,
+          union: getVal('minUnion'),
+          conf: getVal('minConf'),
+          place: `${getVal('minPlace')} • Saa ${getVal('minStartTime')} - ${getVal('minEndTime')}`,
+          sec: getVal('minSec'),
+          quorum: document.getElementById('quorumBadge')?.textContent || '',
+          scripture: getVal('minScripture'),
+          openPrayer: getVal('minOpenPrayer'),
+          closePrayer: getVal('minClosePrayer'),
           agendas: agendaItems.join(' • '),
           attendees: selectedAttendees
         });
 
         await saveClerkDoc('minute', {
-          c1: document.getElementById('minNo').value.trim(), c2: document.getElementById('minType').value,
-          c3: dateStr, c4: document.getElementById('minChair').value.trim(),
-          c5: meta, bodyHtml: compiledHtml
+          c1: getVal('minNo'),
+          c2: getVal('minType'),
+          c3: dateStr,
+          c4: getVal('minChair'),
+          c5: meta,
+          bodyHtml: compiledHtml
         });
-        selectedAttendees = []; renderAttendeeChips();
-        document.getElementById('agendasContainer').innerHTML = ''; addAgendaBlock();
-      } catch (err) { notify(err.message, true); }
+
+        e.target.reset();
+        selectedAttendees = [];
+        renderAttendeeChips();
+        document.getElementById('agendasContainer').innerHTML = '';
+        addAgendaBlock();
+      } catch (err) {
+        notify("Hitilafu: " + err.message, true);
+      }
     });
 
     function renderMinutes() {
       const ch = document.getElementById('churchSelect').value;
       const list = allDocs.filter(d => d.recordType === 'minute' && d.church === ch);
-      document.getElementById('minBody').innerHTML = list.map(d => `<tr><td><strong>${d.c1}</strong></td><td>${d.c2}</td><td>${d.c3}</td><td>${d.c4}</td><td class="no-print"><button class="btn btn-teal" style="padding:3px 8px;font-size:11px;" onclick="previewMinute('${d.id}')">Fungua Waraka (PDF)</button> <button class="btn btn-red" style="padding:3px 8px;font-size:11px;" onclick="deleteDoc('${d.id}')">Futa</button></td></tr>`).join('') || `<tr><td colspan="5" style="text-align:center;">Hakuna muhtasari bado.</td></tr>`;
+      document.getElementById('minBody').innerHTML = list.map(d => `
+        <tr>
+          <td><strong>${d.c1}</strong></td>
+          <td>${d.c2}</td>
+          <td>${d.c3}</td>
+          <td>${d.c4}</td>
+          <td class="no-print">
+            <button class="btn btn-teal" style="padding:3px 8px;font-size:11px;" onclick="previewMinute('${d.id}')">Fungua Waraka (PDF)</button>
+            <button class="btn btn-red" style="padding:3px 8px;font-size:11px;" onclick="deleteDoc('${d.id}')">Futa</button>
+          </td>
+        </tr>`).join('') || `<tr><td colspan="5" style="text-align:center;">Hakuna muhtasari bado.</td></tr>`;
       if (list.length) previewMinute(list[0].id);
     }
 
     function previewMinute(id) {
-      const d = allDocs.find(x => x.id === id); if (!d) return;
+      const d = allDocs.find(x => x.id === id);
+      if (!d) return;
       const m = JSON.parse(d.c5 || '{}');
-      const attRows = (m.attendees || []).map((a, i) => `<tr><td style="width:40px;text-align:center;">${i+1}</td><td>${a}</td></tr>`).join('') || `<tr><td colspan="2">Wajumbe waliohudhuria kikao</td></tr>`;
+      const attRows = (m.attendees || []).map((a, i) => `<tr><td style="width:40px;text-align:center;">${i + 1}</td><td>${a}</td></tr>`).join('') || `<tr><td colspan="2">Wajumbe waliohudhuria kikao</td></tr>`;
       document.getElementById('officialMinutePreview').innerHTML = `
         <div class="official-minute-doc">
           <div style="text-align:center; border-bottom:2px solid #005570; padding-bottom:10px; margin-bottom:12px;">
@@ -574,6 +597,7 @@
         </div>
       `;
     }
+
     document.getElementById('officerForm').addEventListener('submit', async (e) => {
       e.preventDefault();
       try {
