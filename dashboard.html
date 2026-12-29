@@ -7,36 +7,52 @@
   <script src="https://jsdelivr.net"></script>
   <script src="https://jsdelivr.net"></script>
   <style>
-    :root { --sda-teal: #005570; --sda-teal-dark: #003d52; --sda-gold: #D4AF37; --bg-body: #F1F5F9; --bg-card: #FFFFFF; --text-main: #1E293B; --text-muted: #64748B; --border-color: #E2E8F0; }
-    body.dark-mode { --bg-body: #0F172A; --bg-card: #1E293B; --text-main: #F8FAFC; --text-muted: #94A3B8; --border-color: #334155; }
+    :root {
+      --sda-teal: #005570;
+      --sda-teal-dark: #00384a;
+      --sda-gold: #D4AF37;
+      --bg-body: #F4F7F6;
+      --bg-card: #FFFFFF;
+      --text-main: #1E293B;
+      --text-muted: #64748B;
+      --border-color: #E2E8F0;
+    }
+    body.dark-mode {
+      --bg-body: #0B1120;
+      --bg-card: #1E293B;
+      --text-main: #F8FAFC;
+      --text-muted: #94A3B8;
+      --border-color: #334155;
+    }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Roboto, Arial, sans-serif; }
     body { background: var(--bg-body); color: var(--text-main); display: flex; min-height: 100vh; transition: 0.3s; }
-    .sidebar { width: 260px; background: var(--sda-teal-dark); color: #fff; display: flex; flex-direction: column; transition: 0.3s; flex-shrink: 0; }
-    .sidebar-brand { padding: 20px; text-align: center; border-bottom: 2px solid var(--sda-gold); }
-    .sidebar-brand h2 { font-size: 16px; color: var(--sda-gold); margin-top: 8px; }
-    .sidebar-brand p { font-size: 12px; opacity: 0.85; }
-    .menu-list { list-style: none; padding: 15px 10px; flex: 1; overflow-y: auto; }
-    .menu-item { margin-bottom: 5px; }
-    .menu-btn { width: 100%; background: none; border: none; color: #fff; padding: 12px 15px; text-align: left; font-size: 14px; font-weight: 600; border-radius: 8px; cursor: pointer; display: flex; justify-content: space-between; align-items: center; }
-    .menu-btn:hover, .menu-btn.active { background: var(--sda-teal); color: var(--sda-gold); }
-    .submenu { list-style: none; padding-left: 20px; display: none; margin-top: 4px; }
+    .sidebar { width: 270px; background: linear-gradient(180deg, var(--sda-teal) 0%, var(--sda-teal-dark) 100%); color: #fff; display: flex; flex-direction: column; flex-shrink: 0; transition: 0.3s; }
+    .sidebar-brand { padding: 22px 15px; text-align: center; border-bottom: 3px solid var(--sda-gold); }
+    .sda-logo { width: 54px; height: 54px; margin: 0 auto 8px; }
+    .sidebar-brand h2 { font-size: 14px; font-weight: 700; color: #fff; }
+    .sidebar-brand p { font-size: 12px; color: var(--sda-gold); font-weight: 600; margin-top: 3px; }
+    .menu-list { list-style: none; padding: 15px 12px; flex: 1; overflow-y: auto; }
+    .menu-item { margin-bottom: 6px; }
+    .menu-btn { width: 100%; background: none; border: none; color: #fff; padding: 11px 14px; text-align: left; font-size: 13.5px; font-weight: 600; border-radius: 8px; cursor: pointer; display: flex; justify-content: space-between; align-items: center; }
+    .menu-btn:hover, .menu-btn.active { background: rgba(255,255,255,0.14); color: var(--sda-gold); }
+    .submenu { list-style: none; padding-left: 18px; display: none; margin-top: 4px; }
     .submenu.open { display: block; }
-    .submenu li a { display: block; padding: 8px 12px; color: #CBD5E1; text-decoration: none; font-size: 13px; border-radius: 6px; cursor: pointer; }
-    .submenu li a:hover { color: #fff; background: rgba(255,255,255,0.1); }
+    .submenu li a { display: block; padding: 8px 12px; color: #E2E8F0; text-decoration: none; font-size: 12.5px; border-radius: 6px; cursor: pointer; }
+    .submenu li a:hover { color: var(--sda-gold); background: rgba(0,0,0,0.15); }
     .main-wrapper { flex: 1; display: flex; flex-direction: column; overflow-x: hidden; }
-    .topbar { background: var(--bg-card); padding: 12px 25px; border-bottom: 1px solid var(--border-color); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+    .topbar { background: var(--bg-card); padding: 12px 25px; border-bottom: 1px solid var(--border-color); display: flex; justify-content: space-between; align-items: center; gap: 10px; }
     .topbar-left { display: flex; align-items: center; gap: 12px; }
-    .mobile-menu-btn { display: none; background: none; border: none; font-size: 20px; color: var(--text-main); cursor: pointer; }
-    .topbar-right { display: flex; align-items: center; gap: 15px; }
-    .icon-btn { background: var(--bg-body); border: 1px solid var(--border-color); color: var(--text-main); width: 38px; height: 38px; border-radius: 50%; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 15px; }
-    .profile-box { position: relative; display: flex; align-items: center; gap: 8px; cursor: pointer; }
-    .avatar { width: 40px; height: 40px; border-radius: 50%; background: var(--sda-teal); color: #fff; display: flex; align-items: center; justify-content: center; font-weight: bold; border: 2px solid var(--sda-gold); object-fit: cover; }
-    .profile-dropdown { position: absolute; top: 50px; right: 0; background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 10px; width: 210px; box-shadow: 0 10px 25px rgba(0,0,0,0.15); display: none; z-index: 100; overflow: hidden; }
+    .mobile-menu-btn { display: none; background: none; border: none; font-size: 22px; color: var(--text-main); cursor: pointer; }
+    .topbar-right { display: flex; align-items: center; gap: 12px; }
+    .icon-btn { background: var(--bg-body); border: 1px solid var(--border-color); color: var(--text-main); width: 38px; height: 38px; border-radius: 50%; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 16px; }
+    .profile-box { position: relative; display: flex; align-items: center; gap: 10px; cursor: pointer; padding: 4px 8px; border-radius: 25px; border: 1px solid var(--border-color); }
+    .avatar { width: 36px; height: 36px; border-radius: 50%; background: var(--sda-teal); color: #fff; display: flex; align-items: center; justify-content: center; font-weight: bold; border: 2px solid var(--sda-gold); object-fit: cover; }
+    .profile-dropdown { position: absolute; top: 50px; right: 0; background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 10px; width: 220px; box-shadow: 0 10px 25px rgba(0,0,0,0.18); display: none; z-index: 100; overflow: hidden; }
     .profile-dropdown.show { display: block; }
     .profile-dropdown div, .profile-dropdown a { padding: 12px 15px; display: block; font-size: 13px; color: var(--text-main); text-decoration: none; border-bottom: 1px solid var(--border-color); cursor: pointer; }
     .profile-dropdown a:hover { background: var(--bg-body); }
-    .content { padding: 25px; max-width: 1300px; width: 100%; margin: 0 auto; }
-    .filter-bar { background: var(--bg-card); padding: 15px; border-radius: 12px; border: 1px solid var(--border-color); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 20px; }
+    .content { padding: 22px; max-width: 1350px; width: 100%; margin: 0 auto; }
+    .filter-bar { background: var(--bg-card); padding: 14px 18px; border-radius: 12px; border: 1px solid var(--border-color); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 20px; }
     .filter-group { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
     select, input { padding: 9px 12px; border: 1px solid var(--border-color); border-radius: 8px; background: var(--bg-body); color: var(--text-main); font-size: 13px; }
     .btn { padding: 9px 15px; border: none; border-radius: 8px; font-size: 13px; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; color: #fff; }
@@ -45,9 +61,9 @@
     .btn-success { background: #16A34A; }
     .btn-danger { background: #DC2626; }
     .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 15px; margin-bottom: 20px; }
-    .kpi-card { background: var(--bg-card); padding: 18px; border-radius: 12px; border: 1px solid var(--border-color); border-left: 4px solid var(--sda-teal); }
+    .kpi-card { background: var(--bg-card); padding: 18px; border-radius: 12px; border: 1px solid var(--border-color); border-top: 4px solid var(--sda-teal); }
     .kpi-card h4 { font-size: 12px; color: var(--text-muted); text-transform: uppercase; margin-bottom: 6px; }
-    .kpi-card .val { font-size: 20px; font-weight: 700; }
+    .kpi-card .val { font-size: 21px; font-weight: 700; }
     .charts-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px; margin-bottom: 20px; }
     .card-box { background: var(--bg-card); padding: 20px; border-radius: 12px; border: 1px solid var(--border-color); margin-bottom: 20px; }
     .card-box h3 { font-size: 16px; margin-bottom: 15px; color: var(--sda-teal); }
@@ -61,9 +77,10 @@
     .badge-approved { background: #DCFCE7; color: #15803D; }
     .badge-rejected { background: #FEE2E2; color: #B91C1C; }
     @media (max-width: 768px) {
-      .sidebar { position: fixed; left: -260px; top: 0; bottom: 0; z-index: 200; }
+      .sidebar { position: fixed; left: -270px; top: 0; bottom: 0; z-index: 200; }
       .sidebar.open { left: 0; }
       .mobile-menu-btn { display: block; }
+      .hide-mobile { display: none; }
     }
     @media print {
       .sidebar, .topbar, .filter-bar, .no-print { display: none !important; }
@@ -74,98 +91,112 @@
 <body>
   <aside class="sidebar" id="sidebar">
     <div class="sidebar-brand">
-      <div style="font-size:30px; color:var(--sda-gold);">&#9962;</div>
-      <h2>SDA BAJETI SYSTEM</h2>
+      <svg class="sda-logo" viewBox="0 0 100 100" fill="none">
+        <path d="M50 10C50 10 32 32 32 50C32 60 39 68 48 70V42H38V36H48V24H52V36H62V42H52V70C61 68 68 60 68 50C68 32 50 10 50 10Z" fill="#D4AF37"/>
+        <path d="M22 72C32 68 44 72 50 78C56 72 68 68 78 72V84C68 80 56 84 50 90C44 84 32 80 22 84V72Z" fill="#FFFFFF"/>
+      </svg>
+      <h2>KANISA LA WAADVENTISTA WASABATO</h2>
       <p id="sideDistrictName">Mtaa wa Kayenze</p>
     </div>
+
     <ul class="menu-list">
       <li class="menu-item">
         <button class="menu-btn active" onclick="showSection('overview')">
-          <span>&#128202; Muhtasari (Dashboard)</span>
+          <span data-i18n="menu_overview">&#128202; Muhtasari (Dashboard)</span>
         </button>
       </li>
       <li class="menu-item">
         <button class="menu-btn" onclick="toggleSub('sub1')">
-          <span>&#128176; Maandalizi ya Bajeti</span>
+          <span data-i18n="menu_prep">&#128176; Maandalizi ya Bajeti</span>
           <span>&#9662;</span>
         </button>
         <ul class="submenu open" id="sub1">
-          <li><a onclick="showSection('budget-form'); setType('Mapato')">• Mapato Tarajiwa</a></li>
-          <li><a onclick="showSection('budget-form'); setType('Matumizi')">• Matumizi ya Idara</a></li>
-          <li><a onclick="showSection('budget-form'); setType('Miradi')">• Miradi ya Maendeleo</a></li>
+          <li><a onclick="showSection('budget-form'); setType('Mapato')" data-i18n="sub_income">• Mapato Tarajiwa</a></li>
+          <li><a onclick="showSection('budget-form'); setType('Matumizi')" data-i18n="sub_expense">• Matumizi ya Idara</a></li>
+          <li><a onclick="showSection('budget-form'); setType('Miradi')" data-i18n="sub_projects">• Miradi ya Maendeleo</a></li>
         </ul>
       </li>
       <li class="menu-item">
         <button class="menu-btn" onclick="toggleSub('sub2')">
-          <span>&#9989; Idhini & Ukaguzi</span>
+          <span data-i18n="menu_approval">&#9989; Idhini & Ukaguzi</span>
           <span>&#9662;</span>
         </button>
         <ul class="submenu" id="sub2">
-          <li><a onclick="filterStatus('Inasubiri')">• Zinazosubiri Idhini</a></li>
-          <li><a onclick="filterStatus('Imeidhinishwa')">• Zilizoidhinishwa</a></li>
-          <li><a onclick="filterStatus('Imerudishwa')">• Zilizorudishwa</a></li>
+          <li><a onclick="filterStatus('Inasubiri')" data-i18n="sub_pending">• Zinazosubiri Idhini</a></li>
+          <li><a onclick="filterStatus('Imeidhinishwa')" data-i18n="sub_approved">• Zilizoidhinishwa</a></li>
+          <li><a onclick="filterStatus('Imerudishwa')" data-i18n="sub_rejected">• Zilizorudishwa</a></li>
         </ul>
       </li>
       <li class="menu-item">
         <button class="menu-btn" onclick="toggleSub('sub3')">
-          <span>&#128200; Ripoti & Uchambuzi</span>
+          <span data-i18n="menu_reports">&#128200; Ripoti & Uchambuzi</span>
           <span>&#9662;</span>
         </button>
         <ul class="submenu" id="sub3">
-          <li><a onclick="showSection('overview')">• Chati & Graphs</a></li>
-          <li><a onclick="window.print()">• Chapisha / Pakua PDF</a></li>
-          <li><a onclick="exportExcel()">• Pakua Excel (.xlsx)</a></li>
+          <li><a onclick="showSection('overview')" data-i18n="sub_charts">• Chati & Graphs</a></li>
+          <li><a onclick="window.print()" data-i18n="sub_pdf">• Chapisha / Pakua PDF</a></li>
+          <li><a onclick="exportExcel()" data-i18n="sub_excel">• Pakua Excel (.xlsx)</a></li>
         </ul>
       </li>
       <li class="menu-item" id="menu-it">
         <button class="menu-btn" onclick="toggleSub('sub4')">
-          <span>&#9881; Utawala (IT Admin)</span>
+          <span data-i18n="menu_admin">&#9881; Utawala (IT Admin)</span>
           <span>&#9662;</span>
         </button>
-        <ul class="submenu" id="sub4">
+        <ul class="submenu open" id="sub4">
           <li><a onclick="showSection('it-admin')">• Mitaa (50+) & Makanisa (15+)</a></li>
+          <li><a onclick="showSection('it-users')">• Sajili Wachungaji & Makarani</a></li>
         </ul>
       </li>
     </ul>
   </aside>
-
   <div class="main-wrapper">
     <header class="topbar">
       <div class="topbar-left">
         <button class="mobile-menu-btn" onclick="document.getElementById('sidebar').classList.toggle('open')">&#9776;</button>
         <div>
-          <strong id="headerChurchTitle">Kanisa la Waadventista Wasabato</strong>
-          <div style="font-size: 12px; color: var(--text-muted);" id="headerSubTitle">Mfumo wa Usimamizi wa Bajeti</div>
+          <strong id="headerChurchTitle">Mfumo wa Bajeti wa Kanisa</strong>
+          <div style="font-size: 12px; color: var(--text-muted);">P.O. Box 401, Pasiansi, Mwanza</div>
         </div>
       </div>
+
       <div class="topbar-right">
         <select id="langSelect" onchange="changeLanguage(this.value)">
-          <option value="sw">Swahili (SW)</option>
-          <option value="en">English (EN)</option>
+          <option value="sw">&#127481;&#127487; Swahili</option>
+          <option value="en">&#127468;&#127463; English</option>
         </select>
-        <button class="icon-btn" onclick="toggleDarkMode()" title="Badili Mchana / Usiku">&#9790;</button>
+
+        <button class="icon-btn" onclick="toggleDarkMode()" title="Mchana / Usiku" id="themeBtn">&#9790;</button>
+
         <div class="profile-box" onclick="document.getElementById('profileMenu').classList.toggle('show')">
-          <div id="userAvatar" class="avatar">IT</div>
-          <div class="profile-dropdown" id="profileMenu">
+          <img src="" id="userAvatarImg" class="avatar" style="display:none;" alt="Profile">
+          <div id="userAvatarText" class="avatar">IT</div>
+          <span class="hide-mobile" id="topUserName" style="font-size:13px; font-weight:600;">Admin</span>
+          <div class="profile-dropdown" id="profileMenu" onclick="event.stopPropagation()">
             <div style="background: rgba(0,85,112,0.08);">
               <strong id="profName">Mtumiaji</strong><br>
-              <small id="profRole" style="color: var(--sda-teal);">IT</small>
+              <small id="profRole" style="color: var(--sda-teal); font-weight:bold;">IT</small><br>
+              <small id="profEmail" style="color: var(--text-muted); font-size:11px;"></small>
             </div>
+            <label style="padding:12px 15px; display:block; font-size:13px; border-bottom:1px solid var(--border-color); cursor:pointer;">
+              &#128247; Pakia Picha Yako
+              <input type="file" accept="image/*" style="display:none;" onchange="uploadProfilePhoto(event)">
+            </label>
             <a onclick="logout()">&#128682; Toka (Logout)</a>
           </div>
         </div>
       </div>
     </header>
-        <main class="content">
+    <main class="content">
       <div class="filter-bar">
         <div class="filter-group">
-          <label><strong>Mtaa:</strong></label>
+          <label><strong data-i18n="lbl_district">Mtaa:</strong></label>
           <select id="districtFilter" onchange="loadChurchesForDistrict()"></select>
-          <label><strong>Kanisa:</strong></label>
+          <label><strong data-i18n="lbl_church">Kanisa:</strong></label>
           <select id="churchFilter" onchange="renderDashboard()"></select>
         </div>
         <div class="filter-group no-print">
-          <button class="btn btn-primary" onclick="showSection('budget-form')">+ Ongeza Bajeti</button>
+          <button class="btn btn-primary" onclick="showSection('budget-form')" data-i18n="btn_add">+ Ongeza Bajeti</button>
           <button class="btn btn-gold" onclick="window.print()">PDF</button>
           <button class="btn btn-success" onclick="exportExcel()">Excel</button>
         </div>
@@ -174,34 +205,33 @@
       <div id="sec-overview">
         <div class="kpi-grid">
           <div class="kpi-card">
-            <h4>Mapato Tarajiwa (TZS)</h4>
+            <h4 data-i18n="kpi_income">Mapato Tarajiwa (TZS)</h4>
             <div class="val" id="kpiIncome" style="color: #16A34A;">0</div>
           </div>
-          <div class="kpi-card" style="border-left-color: var(--sda-gold);">
-            <h4>Matumizi Yaliyopangwa (TZS)</h4>
+          <div class="kpi-card" style="border-top-color: var(--sda-gold);">
+            <h4 data-i18n="kpi_expense">Matumizi Yaliyopangwa (TZS)</h4>
             <div class="val" id="kpiExpense">0</div>
           </div>
-          <div class="kpi-card" style="border-left-color: #0284C7;">
-            <h4>Salio / Nakisi (Balance)</h4>
+          <div class="kpi-card" style="border-top-color: #0284C7;">
+            <h4 data-i18n="kpi_balance">Salio / Nakisi (Balance)</h4>
             <div class="val" id="kpiBalance">0</div>
           </div>
-          <div class="kpi-card" style="border-left-color: #9333EA;">
-            <h4>Bajeti Zilizoidhinishwa</h4>
+          <div class="kpi-card" style="border-top-color: #9333EA;">
+            <h4 data-i18n="kpi_approved">Bajeti Zilizoidhinishwa</h4>
             <div class="val" id="kpiApprovedCount">0</div>
           </div>
         </div>
         <div class="charts-grid no-print">
           <div class="card-box">
-            <h3>Mapato vs Matumizi kwa Makanisa</h3>
+            <h3 data-i18n="chart_bar">Mapato vs Matumizi kwa Makanisa</h3>
             <canvas id="barChart" height="180"></canvas>
           </div>
           <div class="card-box">
-            <h3>Mgawanyo wa Bajeti kwa Idara</h3>
+            <h3 data-i18n="chart_donut">Mgawanyo wa Bajeti kwa Idara</h3>
             <canvas id="donutChart" height="180"></canvas>
           </div>
         </div>
       </div>
-
       <div id="sec-budget-form" class="card-box no-print" style="display:none;">
         <h3>Andaa Kipengele cha Bajeti ya Kanisa</h3>
         <form id="addBudgetForm" style="display:grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap:12px;">
@@ -244,16 +274,33 @@
 
       <div id="sec-it-admin" class="card-box no-print" style="display:none;">
         <h3>Usajili wa Mitaa (50+) na Makanisa (15+ kwa Mtaa)</h3>
-        <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap:12px; margin-bottom:15px;">
-          <input type="text" id="newDistrictInput" placeholder="Jina la Mtaa Mpya (mfano: Mtaa wa Kayenze)">
+        <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap:12px;">
+          <input type="text" id="newDistrictInput" placeholder="Jina la Mtaa Mpya (mfano: Mtaa wa Pasiansi)">
           <button class="btn btn-primary" onclick="addNewDistrict()">+ Sajili Mtaa Mpya</button>
           <input type="text" id="newChurchInput" placeholder="Jina la Kanisa Jipya kwenye Mtaa uliochaguliwa">
           <button class="btn btn-gold" onclick="addNewChurch()">+ Ongeza Kanisa Kwenye Mtaa</button>
         </div>
       </div>
 
+      <div id="sec-it-users" class="card-box no-print" style="display:none;">
+        <h3>Sajili Akaunti Mpya ya Mchungaji au Karani wa Kanisa</h3>
+        <form id="createUserForm" style="display:grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap:12px;">
+          <input type="text" id="uName" placeholder="Jina Kamili (mfano: Mch. J. Mwita)" required>
+          <input type="email" id="uEmail" placeholder="Barua Pepe (Email)" required>
+          <input type="password" id="uPass" placeholder="Nenosiri (angalau herufi 6)" required>
+          <select id="uRole" required>
+            <option value="karani">Cheo: Karani wa Kanisa</option>
+            <option value="mchungaji">Cheo: Mchungaji wa Mtaa</option>
+            <option value="it">Cheo: IT Admin</option>
+          </select>
+          <select id="uDistrict" required></select>
+          <input type="text" id="uChurch" placeholder="Kanisa (andika ALL kwa Mchungaji)" required>
+          <button type="submit" class="btn btn-success">Sajili Mtumiaji Mpya</button>
+        </form>
+      </div>
+
       <div class="card-box">
-        <h3>Orodha ya Bajeti za Kanisa</h3>
+        <h3 data-i18n="table_title">Orodha ya Bajeti za Kanisa</h3>
         <div class="table-responsive">
           <table id="budgetTable">
             <thead>
@@ -274,14 +321,14 @@
     </main>
   </div>
   <script>
+    const API_KEY = "AIzaSyAJuGAzt-iO9czObVVs24OfWp3UPYMis6Y";
     const PROJECT_ID = "bajeti-ya-kanisa";
     const G_COM = String.fromCharCode(103,111,111,103,108,101,97,112,105,115,46,99,111,109);
+    const AUTH_HOST = "https://identitytoolkit." + G_COM;
     const BASE_DB = "https://firestore." + G_COM + "/v1/projects/" + PROJECT_ID + "/databases/(default)/documents";
 
     const savedUser = JSON.parse(localStorage.getItem('sda_user'));
-    if (!savedUser || !savedUser.token) {
-      window.location.href = "index.html";
-    }
+    if (!savedUser || !savedUser.token) window.location.href = "index.html";
 
     let currentRole = savedUser.role || 'karani';
     let statusFilter = 'ALL';
@@ -291,95 +338,144 @@
     let donutChartInstance = null;
 
     document.getElementById('profName').textContent = savedUser.name;
+    document.getElementById('topUserName').textContent = savedUser.name;
     document.getElementById('profRole').textContent = currentRole.toUpperCase();
-    document.getElementById('userAvatar').textContent = savedUser.name.substring(0,2).toUpperCase();
+    document.getElementById('profEmail').textContent = savedUser.email;
+    document.getElementById('userAvatarText').textContent = savedUser.name.substring(0,2).toUpperCase();
+
+    const savedPhoto = localStorage.getItem('sda_photo_' + savedUser.uid);
+    if (savedPhoto) {
+      document.getElementById('userAvatarImg').src = savedPhoto;
+      document.getElementById('userAvatarImg').style.display = 'block';
+      document.getElementById('userAvatarText').style.display = 'none';
+    }
+
+    function uploadProfilePhoto(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(ev) {
+        localStorage.setItem('sda_photo_' + savedUser.uid, ev.target.result);
+        document.getElementById('userAvatarImg').src = ev.target.result;
+        document.getElementById('userAvatarImg').style.display = 'block';
+        document.getElementById('userAvatarText').style.display = 'none';
+      };
+      reader.readAsDataURL(file);
+    }
+
     document.getElementById('menu-it').style.display = (currentRole === 'it') ? 'block' : 'none';
-    if (currentRole === 'it') document.getElementById('sec-it-admin').style.display = 'block';
+    if (currentRole === 'it') {
+      document.getElementById('sec-it-admin').style.display = 'block';
+      document.getElementById('sec-it-users').style.display = 'block';
+    }
 
     function toggleSub(id) { document.getElementById(id).classList.toggle('open'); }
     function showSection(sec) {
-      document.getElementById('sec-overview').style.display = (sec === 'overview') ? 'block' : 'none';
-      document.getElementById('sec-budget-form').style.display = (sec === 'budget-form') ? 'block' : 'none';
-      document.getElementById('sec-it-admin').style.display = (sec === 'it-admin') ? 'block' : 'none';
+      ['sec-overview', 'sec-budget-form', 'sec-it-admin', 'sec-it-users'].forEach(id => {
+        document.getElementById(id).style.display = (id === 'sec-' + sec) ? 'block' : 'none';
+      });
     }
     function setType(t) { document.getElementById('formType').value = t; }
     function filterStatus(st) { statusFilter = st; showSection('overview'); renderDashboard(); }
-    function toggleDarkMode() { document.body.classList.toggle('dark-mode'); }
+    function toggleDarkMode() {
+      document.body.classList.toggle('dark-mode');
+      document.getElementById('themeBtn').innerHTML = document.body.classList.contains('dark-mode') ? '&#9728;' : '&#9790;';
+    }
     function logout() { localStorage.removeItem('sda_user'); window.location.href = "index.html"; }
 
+    const dict = {
+      sw: {
+        menu_overview: "📊 Muhtasari (Dashboard)", menu_prep: "💰 Maandalizi ya Bajeti", sub_income: "• Mapato Tarajiwa",
+        sub_expense: "• Matumizi ya Idara", sub_projects: "• Miradi ya Maendeleo", menu_approval: "✅ Idhini & Ukaguzi",
+        sub_pending: "• Zinazosubiri Idhini", sub_approved: "• Zilizoidhinishwa", sub_rejected: "• Zilizorudishwa",
+        menu_reports: "📈 Ripoti & Uchambuzi", sub_charts: "• Chati & Graphs", sub_pdf: "• Chapisha / Pakua PDF",
+        sub_excel: "• Pakua Excel (.xlsx)", menu_admin: "⚙ Utawala (IT Admin)", lbl_district: "Mtaa:", lbl_church: "Kanisa:",
+        btn_add: "+ Ongeza Bajeti", kpi_income: "Mapato Tarajiwa (TZS)", kpi_expense: "Matumizi Yaliyopangwa (TZS)",
+        kpi_balance: "Salio / Nakisi (Balance)", kpi_approved: "Bajeti Zilizoidhinishwa",
+        chart_bar: "Mapato vs Matumizi kwa Makanisa", chart_donut: "Mgawanyo wa Bajeti kwa Idara", table_title: "Orodha ya Bajeti za Kanisa"
+      },
+      en: {
+        menu_overview: "📊 Overview (Dashboard)", menu_prep: "💰 Budget Preparation", sub_income: "• Expected Income",
+        sub_expense: "• Departmental Expenses", sub_projects: "• Development Projects", menu_approval: "✅ Approval & Review",
+        sub_pending: "• Pending Approval", sub_approved: "• Approved Budgets", sub_rejected: "• Returned / Rejected",
+        menu_reports: "📈 Reports & Analytics", sub_charts: "• Charts & Graphs", sub_pdf: "• Print / Download PDF",
+        sub_excel: "• Download Excel (.xlsx)", menu_admin: "⚙ Administration (IT)", lbl_district: "District:", lbl_church: "Church:",
+        btn_add: "+ Add Budget Item", kpi_income: "Expected Income (TZS)", kpi_expense: "Planned Expenses (TZS)",
+        kpi_balance: "Net Balance / Deficit", kpi_approved: "Approved Items",
+        chart_bar: "Income vs Expenses by Church", chart_donut: "Budget Share by Department", table_title: "Church Budget Line Items"
+      }
+    };
+
     function changeLanguage(lang) {
-      document.querySelector('h2').textContent = (lang === 'en') ? 'SDA BUDGET SYSTEM' : 'SDA BAJETI SYSTEM';
-      document.getElementById('headerChurchTitle').textContent = (lang === 'en') ? 'Seventh-day Adventist Church' : 'Kanisa la Waadventista Wasabato';
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[lang] && dict[lang][key]) el.textContent = dict[lang][key];
+      });
     }
 
     function exportExcel() {
       if (typeof XLSX !== 'undefined') {
         const wb = XLSX.utils.table_to_book(document.getElementById("budgetTable"), { sheet: "Bajeti_SDA" });
         XLSX.writeFile(wb, "Ripoti_Bajeti_SDA.xlsx");
-      } else {
-        window.print();
-      }
+      } else { window.print(); }
     }
     async function loadFirebaseData() {
-      try {
-        const distRes = await fetch(BASE_DB + "/districts", { headers: { 'Authorization': 'Bearer ' + savedUser.token } });
-        const distJson = await distRes.json();
-        districtsData = {};
+      const distRes = await fetch(BASE_DB + "/districts", { headers: { 'Authorization': 'Bearer ' + savedUser.token } });
+      const distJson = await distRes.json();
+      districtsData = {};
 
-        if (distJson.documents) {
-          distJson.documents.forEach(doc => {
-            const name = doc.name.split('/').pop();
-            const arr = (doc.fields && doc.fields.churches && doc.fields.churches.arrayValue && doc.fields.churches.arrayValue.values) || [];
-            districtsData[name] = arr.map(v => v.stringValue);
-          });
-        }
-
-        if (Object.keys(districtsData).length === 0) {
-          districtsData["Mtaa wa Kayenze"] = ["Kayenze Kati", "Pasiansi", "Kayenze Magharibi"];
-          await saveDistrictToFirestore("Mtaa wa Kayenze", districtsData["Mtaa wa Kayenze"]);
-        }
-
-        const distSel = document.getElementById('districtFilter');
-        distSel.innerHTML = '';
-        Object.keys(districtsData).forEach(d => {
-          if (currentRole === 'it' || savedUser.district === 'ALL' || savedUser.district === d) {
-            distSel.innerHTML += `<option value="${d}">${d}</option>`;
-          }
+      if (distJson.documents) {
+        distJson.documents.forEach(doc => {
+          const name = doc.name.split('/').pop();
+          const arr = (doc.fields && doc.fields.churches && doc.fields.churches.arrayValue && doc.fields.churches.arrayValue.values) || [];
+          districtsData[name] = arr.map(v => v.stringValue);
         });
-
-        const budRes = await fetch(BASE_DB + "/budgets", { headers: { 'Authorization': 'Bearer ' + savedUser.token } });
-        const budJson = await budRes.json();
-        budgets = [];
-
-        if (budJson.documents) {
-          budJson.documents.forEach(doc => {
-            const id = doc.name.split('/').pop();
-            const f = doc.fields || {};
-            budgets.push({
-              id: id,
-              district: f.district ? f.district.stringValue : "",
-              church: f.church ? f.church.stringValue : "",
-              type: f.type ? f.type.stringValue : "",
-              dept: f.dept ? f.dept.stringValue : "",
-              item: f.item ? f.item.stringValue : "",
-              amount: f.amount ? Number(f.amount.integerValue || f.amount.doubleValue || 0) : 0,
-              status: f.status ? f.status.stringValue : "Inasubiri"
-            });
-          });
-        }
-        loadChurchesForDistrict();
-      } catch (err) {
-        console.error(err);
       }
+
+      if (Object.keys(districtsData).length === 0) {
+        districtsData["Mtaa wa Kayenze"] = ["Kayenze Kati", "Pasiansi", "Kayenze Magharibi"];
+        await saveDistrictToFirestore("Mtaa wa Kayenze", districtsData["Mtaa wa Kayenze"]);
+      }
+
+      const distSel = document.getElementById('districtFilter');
+      const uDistSel = document.getElementById('uDistrict');
+      distSel.innerHTML = '';
+      uDistSel.innerHTML = '<option value="ALL">Mitaa Yote (IT)</option>';
+      Object.keys(districtsData).forEach(d => {
+        if (currentRole === 'it' || savedUser.district === 'ALL' || savedUser.district === d) {
+          distSel.innerHTML += `<option value="${d}">${d}</option>`;
+        }
+        uDistSel.innerHTML += `<option value="${d}">${d}</option>`;
+      });
+
+      const budRes = await fetch(BASE_DB + "/budgets", { headers: { 'Authorization': 'Bearer ' + savedUser.token } });
+      const budJson = await budRes.json();
+      budgets = [];
+
+      if (budJson.documents) {
+        budJson.documents.forEach(doc => {
+          const id = doc.name.split('/').pop();
+          const f = doc.fields || {};
+          budgets.push({
+            id: id,
+            district: f.district ? f.district.stringValue : "",
+            church: f.church ? f.church.stringValue : "",
+            type: f.type ? f.type.stringValue : "",
+            dept: f.dept ? f.dept.stringValue : "",
+            item: f.item ? f.item.stringValue : "",
+            amount: f.amount ? Number(f.amount.integerValue || f.amount.doubleValue || 0) : 0,
+            status: f.status ? f.status.stringValue : "Inasubiri"
+          });
+        });
+      }
+      loadChurchesForDistrict();
     }
 
     async function saveDistrictToFirestore(distName, churchesArr) {
       await fetch(BASE_DB + "/districts/" + encodeURIComponent(distName), {
         method: 'PATCH',
         headers: { 'Authorization': 'Bearer ' + savedUser.token, 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          fields: { churches: { arrayValue: { values: churchesArr.map(c => ({ stringValue: c })) } } }
-        })
+        body: JSON.stringify({ fields: { churches: { arrayValue: { values: churchesArr.map(c => ({ stringValue: c })) } } } })
       });
     }
 
@@ -400,32 +496,58 @@
       renderDashboard();
     }
 
+    document.getElementById('createUserForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const name = document.getElementById('uName').value.trim();
+      const email = document.getElementById('uEmail').value.trim();
+      const password = document.getElementById('uPass').value;
+      const role = document.getElementById('uRole').value;
+      const district = document.getElementById('uDistrict').value;
+      const church = document.getElementById('uChurch').value.trim();
+
+      try {
+        const signRes = await fetch(AUTH_HOST + "/v1/accounts:signUp?key=" + API_KEY, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email: email, password: password, returnSecureToken: true })
+        });
+        const signData = await signRes.json();
+        if (!signRes.ok) throw new Error(signData.error.message);
+
+        await fetch(BASE_DB + "/users/" + signData.localId, {
+          method: 'PATCH',
+          headers: { 'Authorization': 'Bearer ' + savedUser.token, 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            fields: {
+              name: { stringValue: name },
+              role: { stringValue: role },
+              district: { stringValue: district },
+              church: { stringValue: church }
+            }
+          })
+        });
+        e.target.reset();
+        alert(`Mtumiaji "${name}" (${role.toUpperCase()}) amesajiliwa kikamilifu!`);
+      } catch (err) {
+        alert("Hitilafu: " + err.message);
+      }
+    });
     document.getElementById('addBudgetForm').addEventListener('submit', async (e) => {
       e.preventDefault();
       const dist = document.getElementById('districtFilter').value;
       const entry = {
-        district: dist,
-        church: document.getElementById('formChurch').value,
-        type: document.getElementById('formType').value,
-        dept: document.getElementById('formDept').value,
-        item: document.getElementById('formItem').value,
-        amount: Number(document.getElementById('formAmount').value),
-        status: "Inasubiri"
+        district: dist, church: document.getElementById('formChurch').value, type: document.getElementById('formType').value,
+        dept: document.getElementById('formDept').value, item: document.getElementById('formItem').value,
+        amount: Number(document.getElementById('formAmount').value), status: "Inasubiri"
       };
-
       const res = await fetch(BASE_DB + "/budgets", {
         method: 'POST',
         headers: { 'Authorization': 'Bearer ' + savedUser.token, 'Content-Type': 'application/json' },
         body: JSON.stringify({
           fields: {
-            district: { stringValue: entry.district },
-            church: { stringValue: entry.church },
-            type: { stringValue: entry.type },
-            dept: { stringValue: entry.dept },
-            item: { stringValue: entry.item },
-            amount: { integerValue: entry.amount },
-            status: { stringValue: entry.status },
-            createdBy: { stringValue: savedUser.email }
+            district: { stringValue: entry.district }, church: { stringValue: entry.church }, type: { stringValue: entry.type },
+            dept: { stringValue: entry.dept }, item: { stringValue: entry.item }, amount: { integerValue: entry.amount },
+            status: { stringValue: entry.status }, createdBy: { stringValue: savedUser.email }
           }
         })
       });
@@ -433,7 +555,7 @@
       entry.id = data.name.split('/').pop();
       budgets.unshift(entry);
       e.target.reset();
-      alert("Bajeti imehifadhiwa kwenye Firebase!");
+      alert("Bajeti imehifadhiwa na kutumwa kwa Mchungaji!");
       showSection('overview');
       renderDashboard();
     });
