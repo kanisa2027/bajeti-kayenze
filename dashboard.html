@@ -4,31 +4,16 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Dashboard - Mfumo wa Bajeti | SDA</title>
-  <script src="https://jsdelivr.net"></script>
-  <script src="https://jsdelivr.net"></script>
   <style>
-    :root {
-      --sda-teal: #005570;
-      --sda-teal-dark: #00384a;
-      --sda-gold: #D4AF37;
-      --bg-body: #F4F7F6;
-      --bg-card: #FFFFFF;
-      --text-main: #1E293B;
-      --text-muted: #64748B;
-      --border-color: #E2E8F0;
-    }
-    body.dark-mode {
-      --bg-body: #0B1120;
-      --bg-card: #1E293B;
-      --text-main: #F8FAFC;
-      --text-muted: #94A3B8;
-      --border-color: #334155;
-    }
+    :root { --sda-teal: #005570; --sda-teal-dark: #00384a; --sda-gold: #D4AF37; --bg-body: #F4F7F6; --bg-card: #FFFFFF; --text-main: #1E293B; --text-muted: #64748B; --border-color: #E2E8F0; }
+    body.dark-mode { --bg-body: #0B1120; --bg-card: #1E293B; --text-main: #F8FAFC; --text-muted: #94A3B8; --border-color: #334155; }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Roboto, Arial, sans-serif; }
-    body { background: var(--bg-body); color: var(--text-main); display: flex; min-height: 100vh; transition: 0.3s; }
+    body { background: var(--bg-body); color: var(--text-main); display: flex; min-height: 100vh; transition: 0.3s; top: 0 !important; }
+    .goog-te-banner-frame, .skiptranslate > iframe { display: none !important; }
     .sidebar { width: 270px; background: linear-gradient(180deg, var(--sda-teal) 0%, var(--sda-teal-dark) 100%); color: #fff; display: flex; flex-direction: column; flex-shrink: 0; transition: 0.3s; }
     .sidebar-brand { padding: 22px 15px; text-align: center; border-bottom: 3px solid var(--sda-gold); }
-    .sda-logo { width: 54px; height: 54px; margin: 0 auto 8px; }
+    .logo-circle { width: 68px; height: 68px; background: #fff; border: 2px solid var(--sda-gold); border-radius: 50%; margin: 0 auto 10px; display: flex; align-items: center; justify-content: center; overflow: hidden; padding: 5px; }
+    .logo-circle img { width: 100%; height: 100%; object-fit: contain; }
     .sidebar-brand h2 { font-size: 14px; font-weight: 700; color: #fff; }
     .sidebar-brand p { font-size: 12px; color: var(--sda-gold); font-weight: 600; margin-top: 3px; }
     .menu-list { list-style: none; padding: 15px 12px; flex: 1; overflow-y: auto; }
@@ -40,12 +25,12 @@
     .submenu li a { display: block; padding: 8px 12px; color: #E2E8F0; text-decoration: none; font-size: 12.5px; border-radius: 6px; cursor: pointer; }
     .submenu li a:hover { color: var(--sda-gold); background: rgba(0,0,0,0.15); }
     .main-wrapper { flex: 1; display: flex; flex-direction: column; overflow-x: hidden; }
-    .topbar { background: var(--bg-card); padding: 12px 25px; border-bottom: 1px solid var(--border-color); display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    .topbar { background: var(--bg-card); padding: 12px 25px; border-bottom: 1px solid var(--border-color); display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
     .topbar-left { display: flex; align-items: center; gap: 12px; }
     .mobile-menu-btn { display: none; background: none; border: none; font-size: 22px; color: var(--text-main); cursor: pointer; }
     .topbar-right { display: flex; align-items: center; gap: 12px; }
     .icon-btn { background: var(--bg-body); border: 1px solid var(--border-color); color: var(--text-main); width: 38px; height: 38px; border-radius: 50%; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 16px; }
-    .profile-box { position: relative; display: flex; align-items: center; gap: 10px; cursor: pointer; padding: 4px 8px; border-radius: 25px; border: 1px solid var(--border-color); }
+    .profile-box { position: relative; display: flex; align-items: center; gap: 10px; cursor: pointer; padding: 4px 10px; border-radius: 25px; border: 1px solid var(--border-color); }
     .avatar { width: 36px; height: 36px; border-radius: 50%; background: var(--sda-teal); color: #fff; display: flex; align-items: center; justify-content: center; font-weight: bold; border: 2px solid var(--sda-gold); object-fit: cover; }
     .profile-dropdown { position: absolute; top: 50px; right: 0; background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 10px; width: 220px; box-shadow: 0 10px 25px rgba(0,0,0,0.18); display: none; z-index: 100; overflow: hidden; }
     .profile-dropdown.show { display: block; }
@@ -91,8 +76,9 @@
 <body>
   <aside class="sidebar" id="sidebar">
     <div class="sidebar-brand">
-      <img src="logo.png" alt="Nembo ya SDA" style="width: 65px; height: 65px; object-fit: contain; margin: 0 auto 10px; display: block; background: #ffffff; padding: 6px; border-radius: 50%; border: 2px solid var(--sda-gold);">
-
+      <div class="logo-circle">
+        <img src="./logo.png" alt="SDA Logo" onerror="this.style.display='none'; this.parentElement.innerHTML='<span style=\'font-size:30px;color:#005570;\'>&#9962;</span>';">
+      </div>
       <h2>KANISA LA WAADVENTISTA WASABATO</h2>
       <p id="sideDistrictName">Mtaa wa Kayenze</p>
     </div>
@@ -100,54 +86,55 @@
     <ul class="menu-list">
       <li class="menu-item">
         <button class="menu-btn active" onclick="showSection('overview')">
-          <span data-i18n="menu_overview">&#128202; Muhtasari (Dashboard)</span>
+          <span>&#128202; Muhtasari (Dashboard)</span>
         </button>
       </li>
       <li class="menu-item">
         <button class="menu-btn" onclick="toggleSub('sub1')">
-          <span data-i18n="menu_prep">&#128176; Maandalizi ya Bajeti</span>
+          <span>&#128176; Maandalizi ya Bajeti</span>
           <span>&#9662;</span>
         </button>
         <ul class="submenu open" id="sub1">
-          <li><a onclick="showSection('budget-form'); setType('Mapato')" data-i18n="sub_income">• Mapato Tarajiwa</a></li>
-          <li><a onclick="showSection('budget-form'); setType('Matumizi')" data-i18n="sub_expense">• Matumizi ya Idara</a></li>
-          <li><a onclick="showSection('budget-form'); setType('Miradi')" data-i18n="sub_projects">• Miradi ya Maendeleo</a></li>
+          <li><a onclick="showSection('budget-form'); setType('Mapato')">• Mapato Tarajiwa</a></li>
+          <li><a onclick="showSection('budget-form'); setType('Matumizi')">• Matumizi ya Idara</a></li>
+          <li><a onclick="showSection('budget-form'); setType('Miradi')">• Miradi ya Maendeleo</a></li>
         </ul>
       </li>
       <li class="menu-item">
         <button class="menu-btn" onclick="toggleSub('sub2')">
-          <span data-i18n="menu_approval">&#9989; Idhini & Ukaguzi</span>
+          <span>&#9989; Idhini & Ukaguzi</span>
           <span>&#9662;</span>
         </button>
         <ul class="submenu" id="sub2">
-          <li><a onclick="filterStatus('Inasubiri')" data-i18n="sub_pending">• Zinazosubiri Idhini</a></li>
-          <li><a onclick="filterStatus('Imeidhinishwa')" data-i18n="sub_approved">• Zilizoidhinishwa</a></li>
-          <li><a onclick="filterStatus('Imerudishwa')" data-i18n="sub_rejected">• Zilizorudishwa</a></li>
+          <li><a onclick="filterStatus('Inasubiri')">• Zinazosubiri Idhini</a></li>
+          <li><a onclick="filterStatus('Imeidhinishwa')">• Zilizoidhinishwa</a></li>
+          <li><a onclick="filterStatus('Imerudishwa')">• Zilizorudishwa</a></li>
         </ul>
       </li>
       <li class="menu-item">
         <button class="menu-btn" onclick="toggleSub('sub3')">
-          <span data-i18n="menu_reports">&#128200; Ripoti & Uchambuzi</span>
+          <span>&#128200; Ripoti & Uchambuzi</span>
           <span>&#9662;</span>
         </button>
         <ul class="submenu" id="sub3">
-          <li><a onclick="showSection('overview')" data-i18n="sub_charts">• Chati & Graphs</a></li>
-          <li><a onclick="window.print()" data-i18n="sub_pdf">• Chapisha / Pakua PDF</a></li>
-          <li><a onclick="exportExcel()" data-i18n="sub_excel">• Pakua Excel (.xlsx)</a></li>
+          <li><a onclick="showSection('overview')">• Chati & Graphs</a></li>
+          <li><a onclick="window.print()">• Chapisha / Pakua PDF</a></li>
+          <li><a onclick="exportExcel()">• Pakua Excel (.xlsx)</a></li>
         </ul>
       </li>
       <li class="menu-item" id="menu-it">
         <button class="menu-btn" onclick="toggleSub('sub4')">
-          <span data-i18n="menu_admin">&#9881; Utawala (IT Admin)</span>
+          <span>&#9881; Utawala (IT Admin)</span>
           <span>&#9662;</span>
         </button>
         <ul class="submenu open" id="sub4">
           <li><a onclick="showSection('it-admin')">• Mitaa (50+) & Makanisa (15+)</a></li>
-          <li><a onclick="showSection('it-users')">• Sajili Wachungaji & Makarani</a></li>
+          <li><a onclick="showSection('it-users')">• Usimamizi wa Watumiaji</a></li>
         </ul>
       </li>
     </ul>
   </aside>
+
   <div class="main-wrapper">
     <header class="topbar">
       <div class="topbar-left">
@@ -159,13 +146,8 @@
       </div>
 
       <div class="topbar-right">
-        <select id="langSelect" onchange="changeLanguage(this.value)">
-          <option value="sw">&#127481;&#127487; Swahili</option>
-          <option value="en">&#127468;&#127463; English</option>
-        </select>
-
+        <div id="google_translate_element"></div>
         <button class="icon-btn" onclick="toggleDarkMode()" title="Mchana / Usiku" id="themeBtn">&#9790;</button>
-
         <div class="profile-box" onclick="document.getElementById('profileMenu').classList.toggle('show')">
           <img src="" id="userAvatarImg" class="avatar" style="display:none;" alt="Profile">
           <div id="userAvatarText" class="avatar">IT</div>
@@ -188,13 +170,13 @@
     <main class="content">
       <div class="filter-bar">
         <div class="filter-group">
-          <label><strong data-i18n="lbl_district">Mtaa:</strong></label>
+          <label><strong>Mtaa:</strong></label>
           <select id="districtFilter" onchange="loadChurchesForDistrict()"></select>
-          <label><strong data-i18n="lbl_church">Kanisa:</strong></label>
+          <label><strong>Kanisa:</strong></label>
           <select id="churchFilter" onchange="renderDashboard()"></select>
         </div>
         <div class="filter-group no-print">
-          <button class="btn btn-primary" onclick="showSection('budget-form')" data-i18n="btn_add">+ Ongeza Bajeti</button>
+          <button class="btn btn-primary" onclick="showSection('budget-form')">+ Ongeza Bajeti</button>
           <button class="btn btn-gold" onclick="window.print()">PDF</button>
           <button class="btn btn-success" onclick="exportExcel()">Excel</button>
         </div>
@@ -203,33 +185,34 @@
       <div id="sec-overview">
         <div class="kpi-grid">
           <div class="kpi-card">
-            <h4 data-i18n="kpi_income">Mapato Tarajiwa (TZS)</h4>
+            <h4>Mapato Tarajiwa (TZS)</h4>
             <div class="val" id="kpiIncome" style="color: #16A34A;">0</div>
           </div>
           <div class="kpi-card" style="border-top-color: var(--sda-gold);">
-            <h4 data-i18n="kpi_expense">Matumizi Yaliyopangwa (TZS)</h4>
+            <h4>Matumizi Yaliyopangwa (TZS)</h4>
             <div class="val" id="kpiExpense">0</div>
           </div>
           <div class="kpi-card" style="border-top-color: #0284C7;">
-            <h4 data-i18n="kpi_balance">Salio / Nakisi (Balance)</h4>
+            <h4>Salio / Nakisi (Balance)</h4>
             <div class="val" id="kpiBalance">0</div>
           </div>
           <div class="kpi-card" style="border-top-color: #9333EA;">
-            <h4 data-i18n="kpi_approved">Bajeti Zilizoidhinishwa</h4>
+            <h4>Bajeti Zilizoidhinishwa</h4>
             <div class="val" id="kpiApprovedCount">0</div>
           </div>
         </div>
         <div class="charts-grid no-print">
           <div class="card-box">
-            <h3 data-i18n="chart_bar">Mapato vs Matumizi kwa Makanisa</h3>
+            <h3>Mapato vs Matumizi kwa Makanisa</h3>
             <canvas id="barChart" height="180"></canvas>
           </div>
           <div class="card-box">
-            <h3 data-i18n="chart_donut">Mgawanyo wa Bajeti kwa Idara</h3>
+            <h3>Mgawanyo wa Bajeti kwa Idara</h3>
             <canvas id="donutChart" height="180"></canvas>
           </div>
         </div>
       </div>
+
       <div id="sec-budget-form" class="card-box no-print" style="display:none;">
         <h3>Andaa Kipengele cha Bajeti ya Kanisa</h3>
         <form id="addBudgetForm" style="display:grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap:12px;">
@@ -269,23 +252,34 @@
           </div>
         </form>
       </div>
-
       <div id="sec-it-admin" class="card-box no-print" style="display:none;">
-        <h3>Usajili wa Mitaa (50+) na Makanisa (15+ kwa Mtaa)</h3>
-        <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap:12px;">
-          <input type="text" id="newDistrictInput" placeholder="Jina la Mtaa Mpya (mfano: Mtaa wa Pasiansi)">
+        <h3>Usimamizi wa Mitaa (50+) na Makanisa (15+ kwa Mtaa)</h3>
+        <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap:12px; margin-bottom:18px;">
+          <input type="text" id="newDistrictInput" placeholder="Jina la Mtaa Mpya">
           <button class="btn btn-primary" onclick="addNewDistrict()">+ Sajili Mtaa Mpya</button>
-          <input type="text" id="newChurchInput" placeholder="Jina la Kanisa Jipya kwenye Mtaa uliochaguliwa">
+          <input type="text" id="newChurchInput" placeholder="Jina la Kanisa Jipya kwenye Mtaa">
           <button class="btn btn-gold" onclick="addNewChurch()">+ Ongeza Kanisa Kwenye Mtaa</button>
+        </div>
+        <div class="table-responsive">
+          <table>
+            <thead>
+              <tr>
+                <th>Mtaa</th>
+                <th>Makanisa Yaliyosajiliwa</th>
+                <th>Vitendo (Mtaa / Makanisa)</th>
+              </tr>
+            </thead>
+            <tbody id="districtsTableBody"></tbody>
+          </table>
         </div>
       </div>
 
       <div id="sec-it-users" class="card-box no-print" style="display:none;">
-        <h3>Sajili Akaunti Mpya ya Mchungaji au Karani wa Kanisa</h3>
-        <form id="createUserForm" style="display:grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap:12px;">
-          <input type="text" id="uName" placeholder="Jina Kamili (mfano: Mch. J. Mwita)" required>
+        <h3>Sajili & Hariri Watumiaji Wote (Mchungaji, Karani, IT)</h3>
+        <form id="createUserForm" style="display:grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap:12px; margin-bottom:18px;">
+          <input type="text" id="uName" placeholder="Jina Kamili" required>
           <input type="email" id="uEmail" placeholder="Barua Pepe (Email)" required>
-          <input type="password" id="uPass" placeholder="Nenosiri (angalau herufi 6)" required>
+          <input type="password" id="uPass" placeholder="Nenosiri (herufi 6+)" required>
           <select id="uRole" required>
             <option value="karani">Cheo: Karani wa Kanisa</option>
             <option value="mchungaji">Cheo: Mchungaji wa Mtaa</option>
@@ -293,12 +287,26 @@
           </select>
           <select id="uDistrict" required></select>
           <input type="text" id="uChurch" placeholder="Kanisa (andika ALL kwa Mchungaji)" required>
-          <button type="submit" class="btn btn-success">Sajili Mtumiaji Mpya</button>
+          <button type="submit" class="btn btn-success">+ Sajili Mtumiaji</button>
         </form>
+        <div class="table-responsive">
+          <table>
+            <thead>
+              <tr>
+                <th>Jina</th>
+                <th>Cheo</th>
+                <th>Mtaa</th>
+                <th>Kanisa</th>
+                <th>Hariri</th>
+              </tr>
+            </thead>
+            <tbody id="usersTableBody"></tbody>
+          </table>
+        </div>
       </div>
 
       <div class="card-box">
-        <h3 data-i18n="table_title">Orodha ya Bajeti za Kanisa</h3>
+        <h3>Orodha ya Bajeti za Kanisa</h3>
         <div class="table-responsive">
           <table id="budgetTable">
             <thead>
@@ -319,6 +327,21 @@
     </main>
   </div>
   <script>
+    function googleTranslateElementInit() {
+      new google.translate.TranslateElement({ pageLanguage: 'sw', includedLanguages: 'sw,en,fr', layout: google.translate.TranslateElement.InlineLayout.SIMPLE }, 'google_translate_element');
+    }
+    const s1 = document.createElement('script');
+    s1.src = "https://translate." + String.fromCharCode(103,111,111,103,108,101,46,99,111,109) + "/translate_a/element.js?cb=googleTranslateElementInit";
+    document.body.appendChild(s1);
+
+    const s2 = document.createElement('script');
+    s2.src = "https://cdn." + String.fromCharCode(106,115,100,101,108,105,118,114,46,110,101,116) + "/npm/chart.js";
+    document.head.appendChild(s2);
+
+    const s3 = document.createElement('script');
+    s3.src = "https://cdn." + String.fromCharCode(106,115,100,101,108,105,118,114,46,110,101,116) + "/npm/xlsx/dist/xlsx.full.min.js";
+    document.head.appendChild(s3);
+
     const API_KEY = "AIzaSyAJuGAzt-iO9czObVVs24OfWp3UPYMis6Y";
     const PROJECT_ID = "bajeti-ya-kanisa";
     const G_COM = String.fromCharCode(103,111,111,103,108,101,97,112,105,115,46,99,111,109);
@@ -332,6 +355,7 @@
     let statusFilter = 'ALL';
     let districtsData = {};
     let budgets = [];
+    let allUsers = [];
     let barChartInstance = null;
     let donutChartInstance = null;
 
@@ -380,37 +404,6 @@
       document.getElementById('themeBtn').innerHTML = document.body.classList.contains('dark-mode') ? '&#9728;' : '&#9790;';
     }
     function logout() { localStorage.removeItem('sda_user'); window.location.href = "index.html"; }
-
-    const dict = {
-      sw: {
-        menu_overview: "📊 Muhtasari (Dashboard)", menu_prep: "💰 Maandalizi ya Bajeti", sub_income: "• Mapato Tarajiwa",
-        sub_expense: "• Matumizi ya Idara", sub_projects: "• Miradi ya Maendeleo", menu_approval: "✅ Idhini & Ukaguzi",
-        sub_pending: "• Zinazosubiri Idhini", sub_approved: "• Zilizoidhinishwa", sub_rejected: "• Zilizorudishwa",
-        menu_reports: "📈 Ripoti & Uchambuzi", sub_charts: "• Chati & Graphs", sub_pdf: "• Chapisha / Pakua PDF",
-        sub_excel: "• Pakua Excel (.xlsx)", menu_admin: "⚙ Utawala (IT Admin)", lbl_district: "Mtaa:", lbl_church: "Kanisa:",
-        btn_add: "+ Ongeza Bajeti", kpi_income: "Mapato Tarajiwa (TZS)", kpi_expense: "Matumizi Yaliyopangwa (TZS)",
-        kpi_balance: "Salio / Nakisi (Balance)", kpi_approved: "Bajeti Zilizoidhinishwa",
-        chart_bar: "Mapato vs Matumizi kwa Makanisa", chart_donut: "Mgawanyo wa Bajeti kwa Idara", table_title: "Orodha ya Bajeti za Kanisa"
-      },
-      en: {
-        menu_overview: "📊 Overview (Dashboard)", menu_prep: "💰 Budget Preparation", sub_income: "• Expected Income",
-        sub_expense: "• Departmental Expenses", sub_projects: "• Development Projects", menu_approval: "✅ Approval & Review",
-        sub_pending: "• Pending Approval", sub_approved: "• Approved Budgets", sub_rejected: "• Returned / Rejected",
-        menu_reports: "📈 Reports & Analytics", sub_charts: "• Charts & Graphs", sub_pdf: "• Print / Download PDF",
-        sub_excel: "• Download Excel (.xlsx)", menu_admin: "⚙ Administration (IT)", lbl_district: "District:", lbl_church: "Church:",
-        btn_add: "+ Add Budget Item", kpi_income: "Expected Income (TZS)", kpi_expense: "Planned Expenses (TZS)",
-        kpi_balance: "Net Balance / Deficit", kpi_approved: "Approved Items",
-        chart_bar: "Income vs Expenses by Church", chart_donut: "Budget Share by Department", table_title: "Church Budget Line Items"
-      }
-    };
-
-    function changeLanguage(lang) {
-      document.querySelectorAll('[data-i18n]').forEach(el => {
-        const key = el.getAttribute('data-i18n');
-        if (dict[lang] && dict[lang][key]) el.textContent = dict[lang][key];
-      });
-    }
-
     function exportExcel() {
       if (typeof XLSX !== 'undefined') {
         const wb = XLSX.utils.table_to_book(document.getElementById("budgetTable"), { sheet: "Bajeti_SDA" });
@@ -449,22 +442,33 @@
       const budRes = await fetch(BASE_DB + "/budgets", { headers: { 'Authorization': 'Bearer ' + savedUser.token } });
       const budJson = await budRes.json();
       budgets = [];
-
       if (budJson.documents) {
         budJson.documents.forEach(doc => {
           const id = doc.name.split('/').pop();
           const f = doc.fields || {};
           budgets.push({
-            id: id,
-            district: f.district ? f.district.stringValue : "",
-            church: f.church ? f.church.stringValue : "",
-            type: f.type ? f.type.stringValue : "",
-            dept: f.dept ? f.dept.stringValue : "",
-            item: f.item ? f.item.stringValue : "",
-            amount: f.amount ? Number(f.amount.integerValue || f.amount.doubleValue || 0) : 0,
-            status: f.status ? f.status.stringValue : "Inasubiri"
+            id: id, district: f.district ? f.district.stringValue : "", church: f.church ? f.church.stringValue : "",
+            type: f.type ? f.type.stringValue : "", dept: f.dept ? f.dept.stringValue : "", item: f.item ? f.item.stringValue : "",
+            amount: f.amount ? Number(f.amount.integerValue || f.amount.doubleValue || 0) : 0, status: f.status ? f.status.stringValue : "Inasubiri"
           });
         });
+      }
+
+      if (currentRole === 'it') {
+        const uRes = await fetch(BASE_DB + "/users", { headers: { 'Authorization': 'Bearer ' + savedUser.token } });
+        const uJson = await uRes.json();
+        allUsers = [];
+        if (uJson.documents) {
+          uJson.documents.forEach(doc => {
+            const uid = doc.name.split('/').pop();
+            const f = doc.fields || {};
+            allUsers.push({
+              uid: uid, name: f.name ? f.name.stringValue : "", role: f.role ? f.role.stringValue : "",
+              district: f.district ? f.district.stringValue : "", church: f.church ? f.church.stringValue : ""
+            });
+          });
+        }
+        renderAdminTables();
       }
       loadChurchesForDistrict();
     }
@@ -475,6 +479,59 @@
         headers: { 'Authorization': 'Bearer ' + savedUser.token, 'Content-Type': 'application/json' },
         body: JSON.stringify({ fields: { churches: { arrayValue: { values: churchesArr.map(c => ({ stringValue: c })) } } } })
       });
+    }
+
+    function renderAdminTables() {
+      const dBody = document.getElementById('districtsTableBody');
+      dBody.innerHTML = '';
+      Object.keys(districtsData).forEach(d => {
+        const chList = districtsData[d].map((c, idx) => `${c} <a style="color:#0284C7;cursor:pointer;" onclick="editChurch('${d}',${idx})">[Hariri]</a> <a style="color:#DC2626;cursor:pointer;" onclick="deleteChurch('${d}',${idx})">[x]</a>`).join(', ');
+        dBody.innerHTML += `<tr><td><strong>${d}</strong></td><td>${chList || 'Hakuna kanisa'}</td><td><button class="btn btn-danger" style="padding:4px 8px;font-size:11px;" onclick="deleteDistrict('${d}')">Futa Mtaa</button></td></tr>`;
+      });
+
+      const uBody = document.getElementById('usersTableBody');
+      uBody.innerHTML = '';
+      allUsers.forEach(u => {
+        uBody.innerHTML += `<tr><td>${u.name}</td><td><strong>${u.role.toUpperCase()}</strong></td><td>${u.district}</td><td>${u.church}</td><td><button class="btn btn-primary" style="padding:4px 8px;font-size:11px;" onclick="editUser('${u.uid}')">Hariri</button></td></tr>`;
+      });
+    }
+
+    async function editChurch(dist, idx) {
+      const oldName = districtsData[dist][idx];
+      const newName = prompt("Badili jina la kanisa:", oldName);
+      if (!newName || newName.trim() === oldName) return;
+      districtsData[dist][idx] = newName.trim();
+      await saveDistrictToFirestore(dist, districtsData[dist]);
+      loadFirebaseData();
+    }
+
+    async function deleteChurch(dist, idx) {
+      if (!confirm("Una uhakika unataka kufuta kanisa hili?")) return;
+      districtsData[dist].splice(idx, 1);
+      await saveDistrictToFirestore(dist, districtsData[dist]);
+      loadFirebaseData();
+    }
+
+    async function deleteDistrict(dist) {
+      if (!confirm(`Futa mtaa "${dist}" na makanisa yake?`)) return;
+      await fetch(BASE_DB + "/districts/" + encodeURIComponent(dist), { method: 'DELETE', headers: { 'Authorization': 'Bearer ' + savedUser.token } });
+      loadFirebaseData();
+    }
+
+    async function editUser(uid) {
+      const u = allUsers.find(x => x.uid === uid);
+      if (!u) return;
+      const newRole = prompt("Badili Cheo (it / mchungaji / karani):", u.role);
+      const newDist = prompt("Badili Mtaa (au ALL):", u.district);
+      const newChurch = prompt("Badili Kanisa (au ALL):", u.church);
+      if (!newRole || !newDist || !newChurch) return;
+      await fetch(BASE_DB + "/users/" + uid, {
+        method: 'PATCH',
+        headers: { 'Authorization': 'Bearer ' + savedUser.token, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ fields: { name: { stringValue: u.name }, role: { stringValue: newRole.trim() }, district: { stringValue: newDist.trim() }, church: { stringValue: newChurch.trim() } } })
+      });
+      alert("Taarifa za mtumiaji zimesasishwa!");
+      loadFirebaseData();
     }
 
     function loadChurchesForDistrict() {
@@ -493,7 +550,6 @@
       });
       renderDashboard();
     }
-
     document.getElementById('createUserForm').addEventListener('submit', async (e) => {
       e.preventDefault();
       const name = document.getElementById('uName').value.trim();
@@ -515,21 +571,14 @@
         await fetch(BASE_DB + "/users/" + signData.localId, {
           method: 'PATCH',
           headers: { 'Authorization': 'Bearer ' + savedUser.token, 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            fields: {
-              name: { stringValue: name },
-              role: { stringValue: role },
-              district: { stringValue: district },
-              church: { stringValue: church }
-            }
-          })
+          body: JSON.stringify({ fields: { name: { stringValue: name }, role: { stringValue: role }, district: { stringValue: district }, church: { stringValue: church } } })
         });
         e.target.reset();
-        alert(`Mtumiaji "${name}" (${role.toUpperCase()}) amesajiliwa kikamilifu!`);
-      } catch (err) {
-        alert("Hitilafu: " + err.message);
-      }
+        alert(`Mtumiaji "${name}" (${role.toUpperCase()}) amesajiliwa!`);
+        loadFirebaseData();
+      } catch (err) { alert("Hitilafu: " + err.message); }
     });
+
     document.getElementById('addBudgetForm').addEventListener('submit', async (e) => {
       e.preventDefault();
       const dist = document.getElementById('districtFilter').value;
