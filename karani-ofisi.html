@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ofisi ya Karani - Washiriki, Vikao & Nyaraka | SDA</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+    .tab-btn { padding: 9px 14px; border: 1px solid var(--border-color); background: var(--bg-card); color: var(--text-main); border-radius: 8px; font-weight: 600; cursor: pointer; font-size: 13px; }
+    .tab-btn.active { background: var(--sda-teal); color: #fff; border-color: var(--sda-teal); }
+    .tab-pane { display: none; }
+    .tab-pane.active { display: block; }
+    textarea { width: 100%; padding: 9px; border: 1px solid var(--border-color); border-radius: 6px; background: var(--bg-body); color: var(--text-main); font-size: 13px; }
+  </style>
+</head>
+<body>
+  <div class="main-wrapper" id="mainWrapper">
+    <main class="content">
+      <div class="card no-print" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+        <div style="display:flex; gap:10px; align-items:center;">
+          <label><strong>Kanisa Husika:</strong></label>
+          <select id="churchSelect" style="width:200px;" onchange="loadCurrentTab()"></select>
+        </div>
+        <button class="btn btn-gold" onclick="window.print()">&#128424; Chapisha / PDF</button>
+      </div>
+
+      <div class="tabs no-print">
+        <button class="tab-btn active" onclick="openTab('members', this)">&#128101; 1. Washiriki</button>
+        <button class="tab-btn" onclick="openTab('transfers', this)">&#128232; 2. Uhamisho</button>
+        <button class="tab-btn" onclick="openTab('minutes', this)">&#128221; 3. Vikao (Minutes)</button>
+        <button class="tab-btn" onclick="openTab('officers', this)">&#127894; 4. Viongozi</button>
+        <button class="tab-btn" onclick="openTab('events', this)">&#128197; 5. Watoto, Ndoa & Matukio</button>
+      </div>
+      <!-- 1. DAFTARI LA WASHIRIKI -->
+      <div id="tab-members" class="tab-pane active">
+        <div class="card no-print">
+          <h3>Sajili Mshiriki wa Kanisa (Online)</h3>
+          <form id="memberForm" style="display:grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap:10px;">
+            <input type="text" id="mName" placeholder="Jina Kamili la Mshiriki" required>
+            <select id="mGender"><option value="ME">Jinsia: Mwanaume</option><option value="KE">Jinsia: Mwanamke</option></select>
+            <input type="tel" id="mPhone" placeholder="Namba ya Simu">
+            <select id="mEntry"><option value="Ubatizo">Alivyoingia: Ubatizo</option><option value="Ukiri wa Imani">Ukiri wa Imani</option><option value="Uhamisho">Uhamisho</option></select>
+            <input type="date" id="mDate" title="Tarehe ya Ubatizo/Kujiunga" required>
+            <select id="mStatus"><option value="Hai">Hali: Hai (Active)</option><option value="Amehamia">Amehamia</option><option value="Karipio">Chini ya Karipio</option><option value="Amelala Mauti">Amelala Mauti</option></select>
+            <button type="submit" class="btn btn-teal">+ Hifadhi Mshiriki</button>
+          </form>
+        </div>
+        <div class="card" style="overflow-x:auto;">
+          <div style="display:flex; justify-content:space-between; margin-bottom:8px;">
+            <h3>Daftari la Washiriki (<span id="memCount">0</span>)</h3>
+            <input type="text" id="memSearch" placeholder="&#128269; Tafuta jina..." style="width:200px;" oninput="renderMembers()">
+          </div>
+          <table><thead><tr><th>Na.</th><th>Jina Kamili</th><th>Jinsia</th><th>Simu</th><th>Alivyoingia</th><th>Tarehe</th><th>Hali</th><th class="no-print">Futa</th></tr></thead><tbody id="memBody"></tbody></table>
+        </div>
+      </div>
+
+      <!-- 2. UHAMISHO WA WASHIRIKI -->
+      <div id="tab-transfers" class="tab-pane">
+        <div class="card no-print">
+          <h3>Andaa Barua / Kumbukumbu ya Uhamisho</h3>
+          <form id="transferForm" style="display:grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap:10px;">
+            <input type="text" id="tName" placeholder="Jina la Mshiriki" required>
+            <select id="tType"><option value="Kuhamia (Transfer Out)">Kuhamia (Kwenda Kanisa Jingine)</option><option value="Kuhamia Kwetu (Transfer In)">Kuhamia Kwetu (Kutoka Kanisa Jingine)</option></select>
+            <input type="text" id="tChurch" placeholder="Kanisa Anakokwenda / Anakotoka" required>
+            <input type="text" id="tMinute" placeholder="Namba ya Kikao cha Bodi" required>
+            <button type="submit" class="btn btn-teal">+ Hifadhi Uhamisho</button>
+          </form>
+        </div>
+        <div class="card" style="overflow-x:auto;">
+          <h3>Orodha ya Uhamisho</h3>
+          <table><thead><tr><th>Jina</th><th>Aina ya Uhamisho</th><th>Kanisa Husika</th><th>Kikao</th><th>Tarehe</th><th class="no-print">Futa</th></tr></thead><tbody id="transBody"></tbody></table>
+        </div>
+      </div>
+
+      <!-- 3. KUMBUKUMBU ZA VIKAO (MINUTES) -->
+      <div id="tab-minutes" class="tab-pane">
+        <div class="card no-print">
+          <h3>Andika Muhtasari wa Kikao (Minutes)</h3>
+          <form id="minuteForm" style="display:grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap:10px;">
+            <select id="minType"><option value="Bodi ya Kanisa">Bodi ya Kanisa</option><option value="Mkutano Mkuu (Business Meeting)">Mkutano Mkuu (Business Meeting)</option><option value="Kamati ya Fedha">Kamati ya Fedha</option></select>
+            <input type="text" id="minNo" placeholder="Namba ya Azimio (mfano: 2026/05)" required>
+            <input type="date" id="minDate" required>
+            <div style="grid-column: 1 / -1;"><textarea id="minText" rows="3" placeholder="Andika maazimio ya kikao hapa..." required></textarea></div>
+            <button type="submit" class="btn btn-teal">+ Hifadhi Muhtasari</button>
+          </form>
+        </div>
+        <div class="card" style="overflow-x:auto;">
+          <h3>Kumbukumbu za Vikao Vilivyopita</h3>
+          <table><thead><tr><th>Tarehe</th><th>Aina ya Kikao</th><th>Azimio Na.</th><th>Maelezo / Maazimio</th><th class="no-print">Futa</th></tr></thead><tbody id="minBody"></tbody></table>
+        </div>
+      </div>
+      <!-- 4. ORODHA YA VIONGOZI WA KANISA -->
+      <div id="tab-officers" class="tab-pane">
+        <div class="card no-print">
+          <h3>Sajili Kiongozi wa Kanisa (Mwaka Huu)</h3>
+          <form id="officerForm" style="display:grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap:10px;">
+            <select id="oRole" required></select>
+            <input type="text" id="oName" placeholder="Jina Kamili la Kiongozi" required>
+            <input type="tel" id="oPhone" placeholder="Namba ya Simu" required>
+            <input type="number" id="oYear" value="2026" required>
+            <button type="submit" class="btn btn-teal">+ Hifadhi Kiongozi</button>
+          </form>
+        </div>
+        <div class="card" style="overflow-x:auto;">
+          <h3>Orodha ya Viongozi wa Kanisa</h3>
+          <table><thead><tr><th>Ofisi / Idara</th><th>Jina la Kiongozi</th><th>Simu</th><th>Mwaka</th><th class="no-print">Futa</th></tr></thead><tbody id="offBody"></tbody></table>
+        </div>
+      </div>
+
+      <!-- 5. WATOTO, NDOA & KALENDA YA MATUKIO -->
+      <div id="tab-events" class="tab-pane">
+        <div class="card no-print">
+          <h3>Sajili Tukio (Kubarikiwa Mtoto, Ndoa, au Ratiba ya Sabato)</h3>
+          <form id="eventForm" style="display:grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap:10px;">
+            <select id="eType"><option value="Kubarikiwa Mtoto">Kubarikiwa Mtoto</option><option value="Ndoa Takatifu">Ndoa Takatifu</option><option value="Ratiba / Tangazo la Sabato">Ratiba / Tangazo la Sabato</option></select>
+            <input type="text" id="eTitle" placeholder="Jina la Mtoto / Maharusi / Tukio" required>
+            <input type="text" id="eDetails" placeholder="Wazazi / Mashahidi / Maelezo" required>
+            <input type="date" id="eDate" required>
+            <button type="submit" class="btn btn-teal">+ Hifadhi Kumbukumbu</button>
+          </form>
+        </div>
+        <div class="card" style="overflow-x:auto;">
+          <h3>Kumbukumbu za Watoto, Ndoa & Matukio</h3>
+          <table><thead><tr><th>Tarehe</th><th>Aina</th><th>Jina / Kichwa</th><th>Maelezo</th><th class="no-print">Futa</th></tr></thead><tbody id="evBody"></tbody></table>
+        </div>
+      </div>
+    </main>
+  </div>
+  <script src="app.js"></script>
+  <script>
+    const user = checkAuth(['karani']);
+    buildShell(user, "Kazi za Ofisi ya Karani", `Kanisa la ${user.church} • Daftari la Washiriki, Vikao & Nyaraka`);
+    let records = [];
+
+    async function init() {
+      const dists = await fetchDistricts(user.token);
+      const chSel = document.getElementById('churchSelect');
+      if (user.church && user.church !== 'ALL') {
+        chSel.innerHTML = `<option value="${user.church}">${user.church}</option>`;
+        chSel.disabled = true;
+      } else {
+        (dists[user.district] || Object.values(dists).flat()).forEach(c => chSel.innerHTML += `<option value="${c}">${c}</option>`);
+      }
+
+      const oSel = document.getElementById('oRole');
+      SDA_DEPARTMENTS.forEach(g => g.items.forEach(i => oSel.innerHTML += `<option value="${i}">${i}</option>`));
+      await fetchRecords();
+    }
+
+    function openTab(tabName, btn) {
+      document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById('tab-' + tabName).classList.add('active');
+      btn.classList.add('active');
+    }
+
+    async function fetchRecords() {
+      const res = await fetch(BASE_DB + "/clerk_records?pageSize=500", { headers: { 'Authorization': 'Bearer ' + user.token } });
+      const json = await res.json();
+      records = [];
+      if (json.documents) {
+        json.documents.forEach(doc => {
+          const id = doc.name.split('/').pop(), f = doc.fields || {};
+          records.push({
+            id, church: f.church?.stringValue || '', category: f.category?.stringValue || '',
+            col1: f.col1?.stringValue || '', col2: f.col2?.stringValue || '',
+            col3: f.col3?.stringValue || '', col4: f.col4?.stringValue || '',
+            col5: f.col5?.stringValue || '', col6: f.col6?.stringValue || ''
+          });
+        });
+      }
+      loadCurrentTab();
+    }
+
+    function loadCurrentTab() {
+      renderMembers(); renderTransfers(); renderMinutes(); renderOfficers(); renderEvents();
+    }
+
+    async function saveRecord(category, fieldsObj) {
+      const ch = document.getElementById('churchSelect').value;
+      await fetch(BASE_DB + "/clerk_records", {
+        method: 'POST', headers: { 'Authorization': 'Bearer ' + user.token, 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          fields: {
+            district: { stringValue: user.district }, church: { stringValue: ch }, category: { stringValue: category },
+            col1: { stringValue: fieldsObj.col1 || '' }, col2: { stringValue: fieldsObj.col2 || '' },
+            col3: { stringValue: fieldsObj.col3 || '' }, col4: { stringValue: fieldsObj.col4 || '' },
+            col5: { stringValue: fieldsObj.col5 || '' }, col6: { stringValue: fieldsObj.col6 || '' }
+          }
+        })
+      });
+      await fetchRecords();
+    }
+
+    async function delRec(id) {
+      if (!confirm("Futa kumbukumbu hii?")) return;
+      await fetch(BASE_DB + "/clerk_records/" + id, { method: 'DELETE', headers: { 'Authorization': 'Bearer ' + user.token } });
+      records = records.filter(r => r.id !== id);
+      loadCurrentTab();
+    }
+
+    // 1. Washiriki
+    document.getElementById('memberForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      await saveRecord('member', {
+        col1: document.getElementById('mName').value.trim(), col2: document.getElementById('mGender').value,
+        col3: document.getElementById('mPhone').value.trim(), col4: document.getElementById('mEntry').value,
+        col5: document.getElementById('mDate').value, col6: document.getElementById('mStatus').value
+      });
+      e.target.reset();
+    });
+    function renderMembers() {
+      const ch = document.getElementById('churchSelect').value, q = document.getElementById('memSearch').value.toLowerCase();
+      const list = records.filter(r => r.church === ch && r.category === 'member' && (!q || r.col1.toLowerCase().includes(q)));
+      document.getElementById('memCount').textContent = list.length;
+      document.getElementById('memBody').innerHTML = list.map((r, i) => `<tr><td>${i+1}</td><td><strong>${r.col1}</strong></td><td>${r.col2}</td><td>${r.col3}</td><td>${r.col4}</td><td>${r.col5}</td><td><strong>${r.col6}</strong></td><td class="no-print"><button class="btn btn-red" style="padding:2px 6px;" onclick="delRec('${r.id}')">X</button></td></tr>`).join('') || `<tr><td colspan="8" style="text-align:center;">Hakuna mshiriki bado.</td></tr>`;
+    }
+
+    // 2. Uhamisho
+    document.getElementById('transferForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      await saveRecord('transfer', {
+        col1: document.getElementById('tName').value.trim(), col2: document.getElementById('tType').value,
+        col3: document.getElementById('tChurch').value.trim(), col4: document.getElementById('tMinute').value.trim(),
+        col5: new Date().toISOString().split('T')[0]
+      });
+      e.target.reset();
+    });
+    function renderTransfers() {
+      const ch = document.getElementById('churchSelect').value;
+      const list = records.filter(r => r.church === ch && r.category === 'transfer');
+      document.getElementById('transBody').innerHTML = list.map(r => `<tr><td><strong>${r.col1}</strong></td><td>${r.col2}</td><td>${r.col3}</td><td>${r.col4}</td><td>${r.col5}</td><td class="no-print"><button class="btn btn-red" style="padding:2px 6px;" onclick="delRec('${r.id}')">X</button></td></tr>`).join('') || `<tr><td colspan="6" style="text-align:center;">Hakuna uhamisho bado.</td></tr>`;
+    }
+
+    // 3. Vikao
+    document.getElementById('minuteForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      await saveRecord('minute', {
+        col1: document.getElementById('minDate').value, col2: document.getElementById('minType').value,
+        col3: document.getElementById('minNo').value.trim(), col4: document.getElementById('minText').value.trim()
+      });
+      e.target.reset();
+    });
+    function renderMinutes() {
+      const ch = document.getElementById('churchSelect').value;
+      const list = records.filter(r => r.church === ch && r.category === 'minute');
+      document.getElementById('minBody').innerHTML = list.map(r => `<tr><td>${r.col1}</td><td><strong>${r.col2}</strong></td><td>${r.col3}</td><td>${r.col4}</td><td class="no-print"><button class="btn btn-red" style="padding:2px 6px;" onclick="delRec('${r.id}')">X</button></td></tr>`).join('') || `<tr><td colspan="5" style="text-align:center;">Hakuna muhtasari bado.</td></tr>`;
+    }
+
+    // 4. Viongozi
+    document.getElementById('officerForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      await saveRecord('officer', {
+        col1: document.getElementById('oRole').value, col2: document.getElementById('oName').value.trim(),
+        col3: document.getElementById('oPhone').value.trim(), col4: document.getElementById('oYear').value
+      });
+      e.target.reset();
+    });
+    function renderOfficers() {
+      const ch = document.getElementById('churchSelect').value;
+      const list = records.filter(r => r.church === ch && r.category === 'officer');
+      document.getElementById('offBody').innerHTML = list.map(r => `<tr><td><strong>${r.col1}</strong></td><td>${r.col2}</td><td>${r.col3}</td><td>${r.col4}</td><td class="no-print"><button class="btn btn-red" style="padding:2px 6px;" onclick="delRec('${r.id}')">X</button></td></tr>`).join('') || `<tr><td colspan="5" style="text-align:center;">Hakuna kiongozi bado.</td></tr>`;
+    }
+
+    // 5. Watoto, Ndoa & Matukio
+    document.getElementById('eventForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      await saveRecord('event', {
+        col1: document.getElementById('eDate').value, col2: document.getElementById('eType').value,
+        col3: document.getElementById('eTitle').value.trim(), col4: document.getElementById('eDetails').value.trim()
+      });
+      e.target.reset();
+    });
+    function renderEvents() {
+      const ch = document.getElementById('churchSelect').value;
+      const list = records.filter(r => r.church === ch && r.category === 'event');
+      document.getElementById('evBody').innerHTML = list.map(r => `<tr><td>${r.col1}</td><td><strong>${r.col2}</strong></td><td>${r.col3}</td><td>${r.col4}</td><td class="no-print"><button class="btn btn-red" style="padding:2px 6px;" onclick="delRec('${r.id}')">X</button></td></tr>`).join('') || `<tr><td colspan="5" style="text-align:center;">Hakuna tukio bado.</td></tr>`;
+    }
+
+    init();
+  </script>
+</body>
+</html>
