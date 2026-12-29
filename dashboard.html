@@ -3,92 +3,53 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Dashboard & Uchambuzi - Bajeti ya Kanisa | SDA</title>
+  <title>Dashboard & Uchambuzi | SDA</title>
+  <link rel="stylesheet" href="style.css">
   <script src="https://jsdelivr.net"></script>
-  <style>
-    :root { --teal: #005570; --dark: #00384a; --gold: #C59B27; --bg: #F3F6F8; --card: #fff; --text: #1E293B; --border: #CBD5E1; }
-    body.dark-mode { --bg: #0F172A; --card: #1E293B; --text: #F1F5F9; --border: #334155; }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Arial, sans-serif; }
-    body { background: var(--bg); color: var(--text); top: 0 !important; }
-    .goog-te-banner-frame, .skiptranslate > iframe { display: none !important; }
-    header { background: linear-gradient(90deg, var(--teal), var(--dark)); color: #fff; padding: 14px 22px; display: flex; justify-content: space-between; align-items: center; border-bottom: 3px solid var(--gold); flex-wrap: wrap; gap: 10px; }
-    .container { max-width: 1380px; margin: 20px auto; padding: 0 15px; }
-    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; margin-bottom: 18px; }
-    .kpi { background: var(--card); border: 1px solid var(--border); border-top: 4px solid var(--teal); border-radius: 10px; padding: 16px; }
-    .charts { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 18px; margin-bottom: 18px; }
-    .card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 18px; margin-bottom: 18px; }
-    select { padding: 8px; border-radius: 6px; border: 1px solid var(--border); background: var(--bg); color: var(--text); }
-    .btn { padding: 8px 13px; border: none; border-radius: 6px; font-weight: 600; cursor: pointer; color: #fff; text-decoration: none; font-size: 12.5px; }
-    table { width: 100%; border-collapse: collapse; font-size: 12.5px; margin-top: 10px; }
-    th, td { border: 1px solid var(--border); padding: 8px; }
-    th { background: var(--teal); color: #fff; }
-  </style>
 </head>
 <body>
-  <header>
-    <div style="display:flex; align-items:center; gap:12px;">
-      <img src="logo.png" alt="Logo" style="width:46px; height:46px; background:#fff; border-radius:50%; padding:3px;">
-      <div>
-        <strong>MUHTASARI MKUU NA UCHAMBUZI WA BAJETI</strong>
-        <div style="font-size:12px; color:var(--gold);" id="userInfo">Kanisa la Waadventista Wasabato</div>
+  <div class="main-wrapper" id="mainWrapper">
+    <main class="content">
+      <div class="card" style="display:flex; gap:12px; align-items:center; flex-wrap:wrap;">
+        <div style="width:220px;"><label><strong>Mtaa:</strong></label><select id="distFilter" onchange="loadChurches()"></select></div>
+        <div style="width:220px;"><label><strong>Kanisa:</strong></label><select id="chFilter" onchange="renderAnalysis()"></select></div>
       </div>
-    </div>
-    <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
-      <div id="google_translate_element"></div>
-      <button class="btn" style="background:#0369A1;" onclick="redirectByRole(user.role)">&#8592; Ofisi Yangu</button>
-      <button class="btn" style="background:#B48A1E;" onclick="toggleDarkMode()">&#9790;</button>
-      <button class="btn" style="background:#B91C1C;" onclick="logout()">Toka</button>
-    </div>
-  </header>
 
-  <div class="container">
-    <div class="card" style="display:flex; gap:12px; align-items:center; flex-wrap:wrap;">
-      <label><strong>Mtaa:</strong></label>
-      <select id="distFilter" onchange="loadChurches()"></select>
-      <label><strong>Kanisa:</strong></label>
-      <select id="chFilter" onchange="renderAnalysis()"></select>
-    </div>
+      <div class="kpi-grid">
+        <div class="kpi"><h4>Jumla Kuu ya Bajeti</h4><h2 id="kTotal" style="color:var(--sda-teal); margin-top:6px;">0</h2></div>
+        <div class="kpi" style="border-top-color:#15803D;"><h4>Bajeti ya Kanisa</h4><h2 id="kChurch" style="color:#15803D; margin-top:6px;">0</h2></div>
+        <div class="kpi" style="border-top-color:var(--sda-gold);"><h4>Michango ya Washiriki</h4><h2 id="kMembers" style="color:#B48A1E; margin-top:6px;">0</h2></div>
+        <div class="kpi" style="border-top-color:#6D28D9;"><h4>Zilizoidhinishwa</h4><h2 id="kApp" style="color:#6D28D9; margin-top:6px;">0</h2></div>
+      </div>
 
-    <div class="kpi-grid">
-      <div class="kpi"><h4>Jumla Kuu ya Bajeti</h4><h2 id="kTotal" style="color:var(--teal); margin-top:6px;">0</h2></div>
-      <div class="kpi" style="border-top-color:#15803D;"><h4>Bajeti ya Kanisa</h4><h2 id="kChurch" style="color:#15803D; margin-top:6px;">0</h2></div>
-      <div class="kpi" style="border-top-color:var(--gold);"><h4>Michango ya Washiriki</h4><h2 id="kMembers" style="color:#B48A1E; margin-top:6px;">0</h2></div>
-      <div class="kpi" style="border-top-color:#6D28D9;"><h4>Zilizoidhinishwa</h4><h2 id="kApp" style="color:#6D28D9; margin-top:6px;">0</h2></div>
-    </div>
+      <div class="charts">
+        <div class="card"><h3>Mgawanyo kwa Ofisi / Idara (TZS)</h3><canvas id="barChart" height="180"></canvas></div>
+        <div class="card"><h3>Mgawanyo kwa Vyanzo vya Pato</h3><canvas id="donutChart" height="180"></canvas></div>
+      </div>
 
-    <div class="charts">
-      <div class="card"><h3>Mgawanyo kwa Ofisi / Idara (TZS)</h3><canvas id="barChart" height="180"></canvas></div>
-      <div class="card"><h3>Mgawanyo kwa Vyanzo vya Pato</h3><canvas id="donutChart" height="180"></canvas></div>
-    </div>
-
-    <div class="card">
-      <h3>Uchambuzi wa Kina wa Idara (%)</h3>
-      <table>
-        <thead>
-          <tr>
-            <th>Jina la Ofisi / Idara</th>
-            <th>Idadi ya Mahitaji</th>
-            <th>Jumla ya Fedha (TZS)</th>
-            <th>Asilimia (%)</th>
-          </tr>
-        </thead>
-        <tbody id="analysisBody"></tbody>
-      </table>
-    </div>
+      <div class="card">
+        <h3>Uchambuzi wa Kina wa Idara (%)</h3>
+        <div style="overflow-x:auto;">
+          <table>
+            <thead><tr><th>Jina la Ofisi / Idara</th><th>Idadi ya Mahitaji</th><th>Jumla ya Fedha (TZS)</th><th>Asilimia (%)</th></tr></thead>
+            <tbody id="analysisBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </main>
   </div>
+
   <script src="app.js"></script>
   <script>
     const user = checkAuth();
+    buildShell(user, "Muhtasari Mkuu na Uchambuzi wa Bajeti", "Kanuni ya Kanisa (Toleo la 21) • P.O. Box 401, Pasiansi, Mwanza");
     let districts = {}, budgets = [], barC = null, donutC = null;
 
     async function init() {
-      document.getElementById('userInfo').textContent = `${user.name} (${user.role.toUpperCase()})`;
       districts = await fetchDistricts(user.token);
       const dSel = document.getElementById('distFilter');
       Object.keys(districts).forEach(d => {
-        if (user.role === 'it' || user.district === 'ALL' || user.district === d) {
-          dSel.innerHTML += `<option value="${d}">${d}</option>`;
-        }
+        if (user.role === 'it' || user.district === 'ALL' || user.district === d) dSel.innerHTML += `<option value="${d}">${d}</option>`;
       });
       budgets = await fetchBudgets(user.token);
       loadChurches();
@@ -98,11 +59,7 @@
       const d = document.getElementById('distFilter').value;
       const cSel = document.getElementById('chFilter');
       cSel.innerHTML = '<option value="ALL">Makanisa Yote</option>';
-      (districts[d] || []).forEach(c => {
-        if (user.church === 'ALL' || user.church === c) {
-          cSel.innerHTML += `<option value="${c}">${c}</option>`;
-        }
-      });
+      (districts[d] || []).forEach(c => { if (user.church === 'ALL' || user.church === c) cSel.innerHTML += `<option value="${c}">${c}</option>`; });
       renderAnalysis();
     }
 
@@ -114,13 +71,10 @@
       let total = 0, chSum = 0, memSum = 0, app = 0, deptMap = {}, srcMap = {};
       list.forEach(b => {
         total += b.amount;
-        if (b.source.toLowerCase().includes('bajeti ya kanisa')) chSum += b.amount;
-        else memSum += b.amount;
+        if (b.source.toLowerCase().includes('bajeti ya kanisa')) chSum += b.amount; else memSum += b.amount;
         if (b.status === 'Imeidhinishwa') app++;
-
         if (!deptMap[b.dept]) deptMap[b.dept] = { sum: 0, count: 0 };
-        deptMap[b.dept].sum += b.amount;
-        deptMap[b.dept].count++;
+        deptMap[b.dept].sum += b.amount; deptMap[b.dept].count++;
         srcMap[b.source] = (srcMap[b.source] || 0) + b.amount;
       });
 
@@ -129,38 +83,18 @@
       document.getElementById('kMembers').textContent = memSum.toLocaleString() + " TZS";
       document.getElementById('kApp').textContent = app;
 
-      const tbody = document.getElementById('analysisBody');
-      tbody.innerHTML = '';
+      const tbody = document.getElementById('analysisBody'); tbody.innerHTML = '';
       Object.keys(deptMap).sort().forEach(k => {
         const pct = total ? ((deptMap[k].sum / total) * 100).toFixed(1) : 0;
-        tbody.innerHTML += `<tr>
-          <td><strong>${k}</strong></td>
-          <td style="text-align:center;">${deptMap[k].count}</td>
-          <td style="text-align:right;">${deptMap[k].sum.toLocaleString()}</td>
-          <td style="text-align:center;"><strong>${pct}%</strong></td>
-        </tr>`;
+        tbody.innerHTML += `<tr><td><strong>${k}</strong></td><td style="text-align:center;">${deptMap[k].count}</td><td style="text-align:right;">${deptMap[k].sum.toLocaleString()}</td><td style="text-align:center;"><strong>${pct}%</strong></td></tr>`;
       });
 
       const palette = ['#005570', '#C59B27', '#2E7D32', '#0284C7', '#6D28D9', '#D97706', '#0D9488'];
       if (barC) barC.destroy();
-      barC = new Chart(document.getElementById('barChart'), {
-        type: 'bar',
-        data: {
-          labels: Object.keys(deptMap).map(x => x.slice(0, 18)),
-          datasets: [{ label: 'Bajeti (TZS)', data: Object.values(deptMap).map(v => v.sum), backgroundColor: '#005570', borderRadius: 5 }]
-        }
-      });
-
+      barC = new Chart(document.getElementById('barChart'), { type: 'bar', data: { labels: Object.keys(deptMap).map(x => x.slice(0,18)), datasets: [{ label: 'Bajeti (TZS)', data: Object.values(deptMap).map(v => v.sum), backgroundColor: '#005570', borderRadius: 5 }] } });
       if (donutC) donutC.destroy();
-      donutC = new Chart(document.getElementById('donutChart'), {
-        type: 'doughnut',
-        data: {
-          labels: Object.keys(srcMap),
-          datasets: [{ data: Object.values(srcMap), backgroundColor: palette }]
-        }
-      });
+      donutC = new Chart(document.getElementById('donutChart'), { type: 'doughnut', data: { labels: Object.keys(srcMap), datasets: [{ data: Object.values(srcMap), backgroundColor: palette }] } });
     }
-
     init();
   </script>
 </body>
