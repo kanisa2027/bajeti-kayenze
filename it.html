@@ -3,89 +3,73 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>IT Admin - Usimamizi wa Mfumo | SDA</title>
-  <style>
-    :root { --teal: #005570; --dark: #00384a; --gold: #C59B27; --bg: #F3F6F8; --card: #fff; --text: #1E293B; --border: #CBD5E1; }
-    body.dark-mode { --bg: #0F172A; --card: #1E293B; --text: #F1F5F9; --border: #334155; }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Arial, sans-serif; }
-    body { background: var(--bg); color: var(--text); top: 0 !important; }
-    .goog-te-banner-frame, .skiptranslate > iframe { display: none !important; }
-    header { background: linear-gradient(90deg, var(--teal), var(--dark)); color: #fff; padding: 14px 22px; display: flex; justify-content: space-between; align-items: center; border-bottom: 3px solid var(--gold); flex-wrap: wrap; gap: 10px; }
-    .container { max-width: 1300px; margin: 20px auto; padding: 0 15px; }
-    .card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 18px; margin-bottom: 18px; }
-    input, select { padding: 8px; border: 1px solid var(--border); border-radius: 6px; background: var(--bg); color: var(--text); font-size: 13px; width: 100%; }
-    .btn { padding: 8px 14px; border: none; border-radius: 6px; font-weight: 600; cursor: pointer; color: #fff; font-size: 12.5px; text-decoration: none; display: inline-block; }
-    .btn-teal { background: var(--teal); } .btn-green { background: #15803D; } .btn-gold { background: #B48A1E; } .btn-blue { background: #0369A1; } .btn-red { background: #B91C1C; }
-    table { width: 100%; border-collapse: collapse; font-size: 12.5px; margin-top: 10px; }
-    th, td { border: 1px solid var(--border); padding: 8px; }
-    th { background: var(--teal); color: #fff; }
-  </style>
+  <title>Utawala wa Mfumo (IT Admin) | SDA</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header>
-    <div style="display:flex; align-items:center; gap:12px;">
-      <img src="logo.png" alt="Logo" style="width:46px; height:46px; background:#fff; border-radius:50%; padding:3px;">
-      <div>
-        <strong>UTAWALA WA MFUMO (IT ADMIN)</strong>
-        <div style="font-size:12px; color:var(--gold);">Usajili wa Mitaa, Makanisa & Viongozi</div>
+  <div class="main-wrapper" id="mainWrapper">
+    <main class="content">
+      <div class="card">
+        <h3>1. Sajili & Hariri Mitaa (50+) na Makanisa (15+ kwa Mtaa)</h3>
+        <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap:10px; margin-bottom:12px;">
+          <input type="text" id="newDist" placeholder="Jina la Mtaa Mpya">
+          <button class="btn btn-teal" onclick="addDistrict()">+ Sajili Mtaa</button>
+          <select id="distSelect"></select>
+          <input type="text" id="newChurch" placeholder="Jina la Kanisa Jipya">
+          <button class="btn btn-gold" onclick="addChurch()">+ Ongeza Kanisa</button>
+        </div>
+        <div style="overflow-x:auto;">
+          <table>
+            <thead>
+              <tr>
+                <th>Mtaa</th>
+                <th>Makanisa Yaliyosajiliwa</th>
+                <th>Futa Mtaa</th>
+              </tr>
+            </thead>
+            <tbody id="distBody"></tbody>
+          </table>
+        </div>
       </div>
-    </div>
-    <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
-      <div id="google_translate_element"></div>
-      <a href="dashboard.html" class="btn btn-gold">&#128202; Dashboard Kuu</a>
-      <a href="karani.html" class="btn btn-teal">Ukurasa wa Karani</a>
-      <a href="mchungaji.html" class="btn btn-green">Ukurasa wa Mchungaji</a>
-      <button class="btn btn-blue" onclick="toggleDarkMode()">&#9790;</button>
-      <button class="btn btn-red" onclick="logout()">Toka</button>
-    </div>
-  </header>
 
-  <div class="container">
-    <div class="card">
-      <h3 style="color:var(--teal); margin-bottom:10px;">1. Sajili & Hariri Mitaa (50+) na Makanisa (15+ kwa Mtaa)</h3>
-      <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap:10px;">
-        <input type="text" id="newDist" placeholder="Jina la Mtaa Mpya">
-        <button class="btn btn-teal" onclick="addDistrict()">+ Sajili Mtaa</button>
-        <select id="distSelect"></select>
-        <input type="text" id="newChurch" placeholder="Jina la Kanisa Jipya">
-        <button class="btn btn-gold" onclick="addChurch()">+ Ongeza Kanisa</button>
+      <div class="card" id="usersSection">
+        <h3>2. Sajili Watumiaji Wote (Karani, Mchungaji, Mzee wa Kanisa, Mhazini, IT)</h3>
+        <form id="userForm" style="display:grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap:10px; margin-bottom:12px;">
+          <input type="text" id="uName" placeholder="Jina Kamili" required>
+          <input type="email" id="uEmail" placeholder="Barua Pepe (Email)" required>
+          <input type="password" id="uPass" placeholder="Nenosiri (herufi 6+)" required>
+          <select id="uRole" required>
+            <option value="karani">Cheo: Karani wa Kanisa</option>
+            <option value="mchungaji">Cheo: Mchungaji wa Mtaa</option>
+            <option value="mzee">Cheo: Mzee wa Kanisa</option>
+            <option value="mhazini">Cheo: Mhazini wa Kanisa</option>
+            <option value="it">Cheo: IT Admin</option>
+          </select>
+          <select id="uDistrict" required></select>
+          <input type="text" id="uChurch" placeholder="Jina la Kanisa (au ALL)" required>
+          <button type="submit" class="btn btn-green">+ Sajili Mtumiaji</button>
+        </form>
+        <div style="overflow-x:auto;">
+          <table>
+            <thead>
+              <tr>
+                <th>Jina</th>
+                <th>Cheo</th>
+                <th>Mtaa</th>
+                <th>Kanisa</th>
+                <th>Hariri</th>
+              </tr>
+            </thead>
+            <tbody id="usersBody"></tbody>
+          </table>
+        </div>
       </div>
-      <div style="overflow-x:auto;">
-        <table>
-          <thead><tr><th>Mtaa</th><th>Makanisa Yaliyosajiliwa</th><th>Futa Mtaa</th></tr></thead>
-          <tbody id="distBody"></tbody>
-        </table>
-      </div>
-    </div>
-
-    <div class="card">
-      <h3 style="color:var(--teal); margin-bottom:10px;">2. Sajili Watumiaji Wote (Karani, Mchungaji, Mzee wa Kanisa, Mhazini, IT)</h3>
-      <form id="userForm" style="display:grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap:10px;">
-        <input type="text" id="uName" placeholder="Jina Kamili" required>
-        <input type="email" id="uEmail" placeholder="Barua Pepe (Email)" required>
-        <input type="password" id="uPass" placeholder="Nenosiri (herufi 6+)" required>
-        <select id="uRole" required>
-          <option value="karani">Cheo: Karani wa Kanisa</option>
-          <option value="mchungaji">Cheo: Mchungaji wa Mtaa</option>
-          <option value="mzee">Cheo: Mzee wa Kanisa</option>
-          <option value="mhazini">Cheo: Mhazini wa Kanisa</option>
-          <option value="it">Cheo: IT Admin</option>
-        </select>
-        <select id="uDistrict" required></select>
-        <input type="text" id="uChurch" placeholder="Jina la Kanisa (au ALL)" required>
-        <button type="submit" class="btn btn-green">+ Sajili Mtumiaji</button>
-      </form>
-      <div style="overflow-x:auto;">
-        <table>
-          <thead><tr><th>Jina</th><th>Cheo</th><th>Mtaa</th><th>Kanisa</th><th>Hariri</th></tr></thead>
-          <tbody id="usersBody"></tbody>
-        </table>
-      </div>
-    </div>
+    </main>
   </div>
   <script src="app.js"></script>
   <script>
     const user = checkAuth(['it']);
+    buildShell(user, "Utawala wa Mfumo (IT Admin)", "Usimamizi wa Mitaa, Makanisa na Viongozi Wote");
     let districts = {};
     let users = [];
 
@@ -152,7 +136,7 @@
     }
 
     async function editChurch(d, idx) {
-      const n = prompt("Badili jina la kanisa:", districts[d][idx]);
+      const n = prompt("Badili jina:", districts[d][idx]);
       if (!n) return;
       districts[d][idx] = n.trim();
       await saveDist(d, districts[d]);
@@ -176,8 +160,8 @@
     async function editUser(uid) {
       const u = users.find(x => x.uid === uid);
       const role = prompt("Cheo (karani / mchungaji / mzee / mhazini / it):", u.role);
-      const dist = prompt("Mtaa (au ALL):", u.district);
-      const ch = prompt("Kanisa (au ALL):", u.church);
+      const dist = prompt("Mtaa:", u.district);
+      const ch = prompt("Kanisa:", u.church);
       if (!role || !dist || !ch) return;
       await fetch(BASE_DB + "/users/" + uid, {
         method: 'PATCH',
