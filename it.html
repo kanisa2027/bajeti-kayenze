@@ -3,63 +3,139 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Utawala wa Mfumo (IT Admin) | SDA</title>
+  <title>Utawala wa Mfumo (IT Super Admin) | SDA</title>
   <link rel="stylesheet" href="style.css">
+  <script src="https://jsdelivr.net" defer></script>
+  <style>
+    .admin-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-top: 10px; }
+    .f-box label { display: block; font-size: 11.5px; font-weight: 700; color: var(--text-muted); margin-bottom: 5px; text-transform: uppercase; }
+    .f-box input, .f-box select, .f-box textarea { width: 100%; padding: 10px 12px; border: 1.5px solid var(--border-color); border-radius: 8px; background: var(--bg-body); color: var(--text-main); font-size: 13px; }
+    .danger-zone { border: 2px solid #EF4444; background: rgba(239, 68, 68, 0.04); border-radius: 12px; padding: 18px; margin-bottom: 18px; }
+    .control-card { border-left: 5px solid var(--sda-teal); background: rgba(0,85,112,0.03); border-radius: 10px; padding: 15px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 12px; }
+    #toastMsg { position: fixed; bottom: 20px; right: 20px; background: #15803D; color: #fff; padding: 12px 20px; border-radius: 9px; font-weight: 600; font-size: 13.5px; box-shadow: 0 8px 20px rgba(0,0,0,0.2); display: none; z-index: 999; }
+  </style>
 </head>
 <body>
+  <div id="toastMsg"></div>
   <div class="main-wrapper" id="mainWrapper">
     <main class="content">
+      <!-- KADI 4 ZA TAKWIMU KUU ZA MFUMO -->
+      <div class="kpi-grid">
+        <div class="kpi"><h4>&#127758; Jumla ya Mitaa</h4><h2 id="kDists" style="color:var(--sda-teal); margin-top:4px;">0</h2></div>
+        <div class="kpi" style="border-top-color:#C59B27;"><h4>&#9962; Jumla ya Makanisa</h4><h2 id="kChurches" style="color:#C59B27; margin-top:4px;">0</h2></div>
+        <div class="kpi" style="border-top-color:#15803D;"><h4>&#128101; Watumiaji Waliosajiliwa</h4><h2 id="kUsers" style="color:#15803D; margin-top:4px;">0</h2></div>
+        <div class="kpi" style="border-top-color:#6D28D9;"><h4>&#128190; Rekodi Zote (Bajeti & Ofisi)</h4><h2 id="kRecords" style="color:#6D28D9; margin-top:4px;">0</h2></div>
+      </div>
+      <!-- 1. UDHIBITI WA MFUMO & USALAMA -->
       <div class="card">
-        <h3>1. Sajili & Hariri Mitaa (50+) na Makanisa (15+ kwa Mtaa)</h3>
-        <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap:10px; margin-bottom:12px;">
-          <input type="text" id="newDist" placeholder="Jina la Mtaa Mpya">
-          <button class="btn btn-teal" onclick="addDistrict()">+ Sajili Mtaa</button>
-          <select id="distSelect"></select>
-          <input type="text" id="newChurch" placeholder="Jina la Kanisa Jipya">
-          <button class="btn btn-gold" onclick="addChurch()">+ Ongeza Kanisa</button>
+        <h3>1. Udhibiti Mkuu wa Mfumo, Matengenezo & Nakala (Backup)</h3>
+
+        <div class="control-card">
+          <div>
+            <strong style="font-size:14.5px;">&#128679; Hali ya Matengenezo (Maintenance Mode)</strong>
+            <div style="font-size:12.5px; color:var(--text-muted);">Ikiwashwa, watumiaji wote (isipokuwa IT) watazuiwa kuingia wakati unafanya maboresho.</div>
+          </div>
+          <div style="display:flex; align-items:center; gap:10px;">
+            <span id="maintBadge" style="font-weight:bold; font-size:12px;">INAPAKIA...</span>
+            <button class="btn btn-gold" id="btnToggleMaint" onclick="toggleMaintenanceMode()">Badili Hali</button>
+          </div>
         </div>
+
+        <div class="control-card">
+          <div>
+            <strong style="font-size:14.5px;">&#128275; Ruhusa ya Mchungaji wa Mtaa Kufuta Taarifa za Makanisa</strong>
+            <div style="font-size:12.5px; color:var(--text-muted);">Ruhusu au zuia Wachungaji kufuta vipengele vilivyokosewa kwenye makanisa yao.</div>
+          </div>
+          <div style="display:flex; align-items:center; gap:10px;">
+            <span id="pastorDelBadge" style="font-weight:bold; font-size:12px;">INAPAKIA...</span>
+            <button class="btn btn-teal" onclick="togglePastorDelete()">Badili Ruhusa</button>
+          </div>
+        </div>
+
+        <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:10px;">
+          <button class="btn btn-blue" onclick="downloadFullBackup()">&#128229; Pakua Backup Kamili ya Mfumo (JSON)</button>
+        </div>
+      </div>
+
+      <!-- ENEO LA HATARI: KUFUTA DATA ZA MAJARIBIO (KANISA MOJA AU MFUMO MZIMA) -->
+      <div class="danger-zone">
+        <h3 style="color:#B91C1C; border-bottom:1px solid #FCA5A5; padding-bottom:8px; margin-bottom:12px;">&#9888; Kufuta Data za Majaribio (Kanisa Moja au Mfumo Mzima)</h3>
+        <div class="admin-grid">
+          <div class="f-box">
+            <label>Chagua Mtaa:</label>
+            <select id="purgeDistSelect" onchange="populatePurgeChurches()"></select>
+          </div>
+          <div class="f-box">
+            <label>Chagua Kanisa la Kufuta Data Zake:</label>
+            <select id="purgeChurchSelect"></select>
+          </div>
+          <div class="f-box" style="display:flex; align-items:end;">
+            <button class="btn btn-red" style="width:100%; justify-content:center;" onclick="purgeSingleChurchData()">&#128465; Futa Data za Kanisa Hili Tu</button>
+          </div>
+          <div class="f-box" style="display:flex; align-items:end;">
+            <button class="btn btn-red" style="width:100%; justify-content:center; background:#7F1D1D;" onclick="purgeEntireSystemData()">&#128165; FUTA DATA ZOTE ZA MFUMO MZIMA</button>
+          </div>
+        </div>
+      </div>
+      <!-- 2. SAJILI MITAA NA MAKANISA (MOJA MOJA AU KWA MKUPUO) -->
+      <div class="card">
+        <h3>2. Sajili & Hariri Mitaa (50+) na Makanisa (15+ kwa Mtaa)</h3>
+        <div class="admin-grid" style="margin-bottom:14px;">
+          <div class="f-box">
+            <label>Sajili Mtaa Mpya:</label>
+            <div style="display:flex; gap:6px;">
+              <input type="text" id="newDist" placeholder="Jina la Mtaa Mpya">
+              <button class="btn btn-teal" onclick="addDistrict()">+ Mtaa</button>
+            </div>
+          </div>
+          <div class="f-box">
+            <label>Chagua Mtaa wa Kuongeza Makanisa:</label>
+            <select id="distSelect"></select>
+          </div>
+          <div class="f-box">
+            <label>Ongeza Makanisa (Moja au Mengi kwa Mkupuo):</label>
+            <textarea id="bulkChurches" rows="2" placeholder="Andika kanisa moja au mengi ukitenganisha kwa koma (mfano: Kayenze, Ilemela, Kirumba)"></textarea>
+          </div>
+          <div class="f-box" style="display:flex; align-items:end;">
+            <button class="btn btn-gold" style="width:100%; justify-content:center;" onclick="addBulkChurches()">+ Hifadhi Makanisa</button>
+          </div>
+        </div>
+
         <div style="overflow-x:auto;">
           <table>
-            <thead>
-              <tr>
-                <th>Mtaa</th>
-                <th>Makanisa Yaliyosajiliwa</th>
-                <th>Futa Mtaa</th>
-              </tr>
-            </thead>
+            <thead><tr><th>Mtaa</th><th>Idadi</th><th>Makanisa Yaliyosajiliwa</th><th>Futa Mtaa</th></tr></thead>
             <tbody id="distBody"></tbody>
           </table>
         </div>
       </div>
 
+      <!-- 3. SAJILI & SIMAMIA WATUMIAJI WOTE -->
       <div class="card" id="usersSection">
-        <h3>2. Sajili Watumiaji Wote (Karani, Mchungaji, Mzee wa Kanisa, Mhazini, IT)</h3>
-        <form id="userForm" style="display:grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap:10px; margin-bottom:12px;">
-          <input type="text" id="uName" placeholder="Jina Kamili" required>
-          <input type="email" id="uEmail" placeholder="Barua Pepe (Email)" required>
-          <input type="password" id="uPass" placeholder="Nenosiri (herufi 6+)" required>
-          <select id="uRole" required>
-            <option value="karani">Cheo: Karani wa Kanisa</option>
-            <option value="mchungaji">Cheo: Mchungaji wa Mtaa</option>
-            <option value="mzee">Cheo: Mzee wa Kanisa</option>
-            <option value="mhazini">Cheo: Mhazini wa Kanisa</option>
-            <option value="it">Cheo: IT Admin</option>
-          </select>
-          <select id="uDistrict" required></select>
-          <input type="text" id="uChurch" placeholder="Jina la Kanisa (au ALL)" required>
-          <button type="submit" class="btn btn-green">+ Sajili Mtumiaji</button>
+        <h3>3. Sajili Watumiaji Wote (Karani, Mchungaji, Mzee, Mhazini, IT)</h3>
+        <form id="userForm" class="admin-grid" style="margin-bottom:14px;">
+          <div class="f-box"><label>Jina Kamili:</label><input type="text" id="uName" placeholder="Jina Kamili" required></div>
+          <div class="f-box"><label>Barua Pepe (Email):</label><input type="email" id="uEmail" placeholder="email@mfano.com" required></div>
+          <div class="f-box"><label>Nenosiri (Herufi 6+):</label><input type="password" id="uPass" placeholder="Nenosiri" required></div>
+          <div class="f-box"><label>Cheo:</label>
+            <select id="uRole" required>
+              <option value="karani">Karani wa Kanisa</option>
+              <option value="mchungaji">Mchungaji wa Mtaa</option>
+              <option value="mzee">Mzee wa Kanisa</option>
+              <option value="mhazini">Mweka Hazina (Mhazini)</option>
+              <option value="it">IT Admin</option>
+            </select>
+          </div>
+          <div class="f-box"><label>Mtaa:</label><select id="uDistrict" required></select></div>
+          <div class="f-box"><label>Kanisa (au ALL):</label><input type="text" id="uChurch" placeholder="Jina la Kanisa au ALL" required></div>
+          <div class="f-box" style="display:flex; align-items:end;"><button type="submit" class="btn btn-green" style="width:100%; justify-content:center;">+ Sajili Mtumiaji</button></div>
         </form>
+
+        <div style="margin-bottom:10px;">
+          <input type="text" id="userSearch" placeholder="&#128269; Tafuta mtumiaji kwa jina, cheo, mtaa, au kanisa..." style="max-width:360px;" oninput="renderUsersTable()">
+        </div>
         <div style="overflow-x:auto;">
           <table>
-            <thead>
-              <tr>
-                <th>Jina</th>
-                <th>Cheo</th>
-                <th>Mtaa</th>
-                <th>Kanisa</th>
-                <th>Hariri</th>
-              </tr>
-            </thead>
+            <thead><tr><th>Jina</th><th>Barua Pepe</th><th>Cheo</th><th>Mtaa</th><th>Kanisa</th><th>Vitendo</th></tr></thead>
             <tbody id="usersBody"></tbody>
           </table>
         </div>
@@ -69,55 +145,197 @@
   <script src="app.js"></script>
   <script>
     const user = checkAuth(['it']);
-    buildShell(user, "Utawala wa Mfumo (IT Admin)", "Usimamizi wa Mitaa, Makanisa na Viongozi Wote");
+    buildShell(user, "Utawala wa Mfumo (IT Super Admin)", "Udhibiti wa Mitaa, Makanisa, Usalama & Usafi wa Data");
     let districts = {};
     let users = [];
+    let allSystemDocs = [];
+    let sysSettings = { maintenanceMode: false, allowPastorDelete: false };
+
+    function notify(msg, isErr = false) {
+      const t = document.getElementById('toastMsg');
+      t.textContent = msg; t.style.background = isErr ? '#B91C1C' : '#15803D';
+      t.style.display = 'block'; setTimeout(() => t.style.display = 'none', 3500);
+    }
 
     async function init() {
+      await loadSystemSettings();
       districts = await fetchDistricts(user.token);
-      const dSel = document.getElementById('distSelect');
-      const uSel = document.getElementById('uDistrict');
-      dSel.innerHTML = '';
-      uSel.innerHTML = '<option value="ALL">Mitaa Yote (IT)</option>';
-      const dBody = document.getElementById('distBody');
-      dBody.innerHTML = '';
+      delete districts['__system_settings__']; // Tenga hati ya mipangilio isionekane kama mtaa
 
-      Object.keys(districts).forEach(d => {
-        dSel.innerHTML += `<option value="${d}">${d}</option>`;
-        uSel.innerHTML += `<option value="${d}">${d}</option>`;
-        const chLinks = districts[d].map((c, idx) => `${c} <a style="color:#0369A1;cursor:pointer;" onclick="editChurch('${d}',${idx})">[Hariri]</a> <a style="color:#B91C1C;cursor:pointer;" onclick="delChurch('${d}',${idx})">[x]</a>`).join(', ');
-        dBody.innerHTML += `<tr><td><strong>${d}</strong></td><td>${chLinks || 'Hakuna kanisa'}</td><td><button class="btn btn-red" onclick="delDist('${d}')">Futa</button></td></tr>`;
+      populateDistrictDropdowns();
+      await loadAllUsers();
+      await loadAllSystemRecords();
+      updateAdminKPIs();
+    }
+
+    async function loadSystemSettings() {
+      try {
+        const res = await fetch(`${BASE_DB}/districts/__system_settings__`, { headers: { 'Authorization': 'Bearer ' + user.token } });
+        const doc = await res.json();
+        if (doc.fields) {
+          sysSettings.maintenanceMode = doc.fields.maintenanceMode?.booleanValue || false;
+          sysSettings.allowPastorDelete = doc.fields.allowPastorDelete?.booleanValue || false;
+        }
+      } catch (e) {}
+      localStorage.setItem('it_allow_pastor_delete', sysSettings.allowPastorDelete ? 'true' : 'false');
+      renderSettingsBadges();
+    }
+
+    function renderSettingsBadges() {
+      const mBadge = document.getElementById('maintBadge');
+      mBadge.textContent = sysSettings.maintenanceMode ? "IMEZIMWA (MATENGENEZO)" : "INAFANYA KAZI (ONLINE)";
+      mBadge.style.color = sysSettings.maintenanceMode ? "#B91C1C" : "#15803D";
+
+      const pBadge = document.getElementById('pastorDelBadge');
+      pBadge.textContent = sysSettings.allowPastorDelete ? "IMERUHUSIWA" : "IMEZUIWA";
+      pBadge.style.color = sysSettings.allowPastorDelete ? "#15803D" : "#B91C1C";
+    }
+
+    async function saveSystemSettings() {
+      await fetch(`${BASE_DB}/districts/__system_settings__`, {
+        method: 'PATCH',
+        headers: { 'Authorization': 'Bearer ' + user.token, 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          fields: {
+            maintenanceMode: { booleanValue: sysSettings.maintenanceMode },
+            allowPastorDelete: { booleanValue: sysSettings.allowPastorDelete }
+          }
+        })
       });
+      localStorage.setItem('it_allow_pastor_delete', sysSettings.allowPastorDelete ? 'true' : 'false');
+      renderSettingsBadges();
+    }
 
-      const uRes = await fetch(BASE_DB + "/users", { headers: { 'Authorization': 'Bearer ' + user.token } });
-      const uJson = await uRes.json();
-      users = [];
-      const uBody = document.getElementById('usersBody');
-      uBody.innerHTML = '';
-      if (uJson.documents) {
-        uJson.documents.forEach(doc => {
-          const uid = doc.name.split('/').pop();
-          const f = doc.fields || {};
-          const u = {
-            uid,
-            name: f.name ? f.name.stringValue : '',
-            role: f.role ? f.role.stringValue : '',
-            district: f.district ? f.district.stringValue : '',
-            church: f.church ? f.church.stringValue : ''
-          };
-          users.push(u);
-          uBody.innerHTML += `<tr><td>${u.name}</td><td><strong>${u.role.toUpperCase()}</strong></td><td>${u.district}</td><td>${u.church}</td><td><button class="btn btn-teal" onclick="editUser('${uid}')">Hariri</button></td></tr>`;
+    async function toggleMaintenanceMode() {
+      const next = !sysSettings.maintenanceMode;
+      const msg = next
+        ? "Je, unataka KUZIMA MFUMO sasa kwa ajili ya matengenezo? Watumiaji wengine hawataweza kuingia."
+        : "Je, unataka KUFUNGUA MFUMO sasa ili watumiaji waendelee kufanya kazi?";
+      if (!confirm(msg)) return;
+      sysSettings.maintenanceMode = next;
+      await saveSystemSettings();
+      notify(next ? "Mfumo umezimwa kwa matengenezo!" : "Mfumo umefunguliwa Online!");
+    }
+
+    async function togglePastorDelete() {
+      sysSettings.allowPastorDelete = !sysSettings.allowPastorDelete;
+      await saveSystemSettings();
+      notify(sysSettings.allowPastorDelete ? "Wachungaji wameruhusiwa kufuta taarifa!" : "Ruhusa ya Wachungaji kufuta imezuiwa!");
+    }
+    async function loadAllSystemRecords() {
+      const res = await fetch(`${BASE_DB}/budgets?pageSize=1000`, { headers: { 'Authorization': 'Bearer ' + user.token } });
+      const json = await res.json();
+      allSystemDocs = [];
+      if (json.documents) {
+        json.documents.forEach(doc => {
+          const id = doc.name.split('/').pop(), f = doc.fields || {};
+          allSystemDocs.push({
+            id,
+            fullPath: `projects/${PROJECT_ID}/databases/(default)/documents/budgets/${id}`,
+            district: f.district?.stringValue || '',
+            church: f.church?.stringValue || '',
+            type: f.recordType?.stringValue || 'budget',
+            raw: f
+          });
         });
       }
     }
 
+    function updateAdminKPIs() {
+      const distNames = Object.keys(districts);
+      const totalCh = distNames.reduce((sum, d) => sum + (districts[d] || []).length, 0);
+      document.getElementById('kDists').textContent = distNames.length;
+      document.getElementById('kChurches').textContent = totalCh;
+      document.getElementById('kUsers').textContent = users.length;
+      document.getElementById('kRecords').textContent = allSystemDocs.length;
+    }
+
+    function populatePurgeChurches() {
+      const d = document.getElementById('purgeDistSelect').value;
+      const cSel = document.getElementById('purgeChurchSelect');
+      cSel.innerHTML = '';
+      (districts[d] || []).forEach(c => cSel.innerHTML += `<option value="${c}">${c}</option>`);
+    }
+
+    // Futa data zote za kanisa moja (Bajeti, Washiriki, Vikao, Viongozi)
+    async function purgeSingleChurchData() {
+      const ch = document.getElementById('purgeChurchSelect').value;
+      if (!ch) return notify("Chagua kanisa kwanza.", true);
+      const targetDocs = allSystemDocs.filter(doc => doc.church === ch);
+      if (!targetDocs.length) return notify(`Kanisa la ${ch} halina data zozote za kufuta.`, true);
+
+      if (!confirm(`ONYO KALI: Unakaribia kufuta rekodi ZOTE (${targetDocs.length}) za majaribio za Kanisa la ${ch}. Hatua hii hairudishwi nyuma. Endelea?`)) return;
+
+      const writes = targetDocs.map(d => ({ delete: d.fullPath }));
+      await batchWriteBudgets(user.token, writes);
+      notify(`Data zote (${targetDocs.length}) za Kanisa la ${ch} zimefutwa!`);
+      await loadAllSystemRecords();
+      updateAdminKPIs();
+    }
+
+    // Futa data ZOTE za mfumo mzima (Factory Reset ya Data za Majaribio)
+    async function purgeEntireSystemData() {
+      if (!allSystemDocs.length) return notify("Mfumo hauna data zozote za kufuta.", true);
+      const checkWord = prompt(`HATARI: Unakaribia kufuta rekodi ZOTE (${allSystemDocs.length}) kwenye MFUMO MZIMA (Bajeti, Washiriki, Vikao, Viongozi wa makanisa yote).\n\nAndika neno "FUTA ZOTE" kuthibitisha:`);
+      if (checkWord !== "FUTA ZOTE") return notify("Ufutaji umeghairiwa.", true);
+
+      // Futa kwa mafungu ya 400 (kikomo cha Firebase Batch Commit ni 500 kwa wakati mmoja)
+      for (let i = 0; i < allSystemDocs.length; i += 400) {
+        const chunk = allSystemDocs.slice(i, i + 400).map(d => ({ delete: d.fullPath }));
+        await batchWriteBudgets(user.token, chunk);
+      }
+
+      localStorage.removeItem('cache_budgets');
+      notify("MFUMO UMESAFISHWA! Data zote za majaribio zimefutwa.");
+      await loadAllSystemRecords();
+      updateAdminKPIs();
+    }
+
+    function downloadFullBackup() {
+      const backupObj = {
+        exportedAt: new Date().toISOString(),
+        districts: districts,
+        users: users,
+        records: allSystemDocs
+      };
+      const blob = new Blob([JSON.stringify(backupObj, null, 2)], { type: "application/json" });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `SDA_System_Backup_${new Date().toISOString().split('T')[0]}.json`;
+      a.click();
+      notify("Backup ya mfumo mzima imepakuliwa!");
+    }
+    function populateDistrictDropdowns() {
+      const dSel = document.getElementById('distSelect');
+      const uSel = document.getElementById('uDistrict');
+      const pSel = document.getElementById('purgeDistSelect');
+      const dBody = document.getElementById('distBody');
+
+      dSel.innerHTML = ''; pSel.innerHTML = '';
+      uSel.innerHTML = '<option value="ALL">Mitaa Yote (IT)</option>';
+      dBody.innerHTML = '';
+
+      Object.keys(districts).sort().forEach(d => {
+        dSel.innerHTML += `<option value="${d}">${d}</option>`;
+        uSel.innerHTML += `<option value="${d}">${d}</option>`;
+        pSel.innerHTML += `<option value="${d}">${d}</option>`;
+
+        const chArr = districts[d] || [];
+        const chLinks = chArr.map((c, idx) => `${c} <a style="color:#0369A1;cursor:pointer;" onclick="editChurch('${d}',${idx})">[&#9998;]</a> <a style="color:#B91C1C;cursor:pointer;" onclick="delChurch('${d}',${idx})">[x]</a>`).join(', ');
+        dBody.innerHTML += `<tr><td><strong>${d}</strong></td><td style="text-align:center;">${chArr.length}</td><td>${chLinks || 'Hakuna kanisa'}</td><td><button class="btn btn-red" style="padding:3px 8px;font-size:11px;" onclick="delDist('${d}')">Futa</button></td></tr>`;
+      });
+      populatePurgeChurches();
+    }
+
     async function saveDist(name, arr) {
-      await fetch(BASE_DB + "/districts/" + encodeURIComponent(name), {
+      await fetch(`${BASE_DB}/districts/${encodeURIComponent(name)}`, {
         method: 'PATCH',
         headers: { 'Authorization': 'Bearer ' + user.token, 'Content-Type': 'application/json' },
         body: JSON.stringify({ fields: { churches: { arrayValue: { values: arr.map(c => ({ stringValue: c })) } } } })
       });
-      init();
+      districts[name] = arr;
+      populateDistrictDropdowns();
+      updateAdminKPIs();
     }
 
     async function addDistrict() {
@@ -125,18 +343,22 @@
       if (!n) return;
       await saveDist(n, []);
       document.getElementById('newDist').value = '';
+      notify(`Mtaa wa ${n} umesajiliwa!`);
     }
 
-    async function addChurch() {
+    async function addBulkChurches() {
       const d = document.getElementById('distSelect').value;
-      const c = document.getElementById('newChurch').value.trim();
-      if (!c) return;
-      await saveDist(d, [...(districts[d] || []), c]);
-      document.getElementById('newChurch').value = '';
+      const raw = document.getElementById('bulkChurches').value.trim();
+      if (!d || !raw) return;
+      const newOnes = raw.split(',').map(x => x.trim()).filter(x => x.length > 0);
+      const merged = Array.from(new Set([...(districts[d] || []), ...newOnes]));
+      await saveDist(d, merged);
+      document.getElementById('bulkChurches').value = '';
+      notify(`Makanisa ${newOnes.length} yameongezwa kwenye Mtaa wa ${d}!`);
     }
 
     async function editChurch(d, idx) {
-      const n = prompt("Badili jina:", districts[d][idx]);
+      const n = prompt("Badili jina la kanisa:", districts[d][idx]);
       if (!n) return;
       districts[d][idx] = n.trim();
       await saveDist(d, districts[d]);
@@ -150,11 +372,47 @@
 
     async function delDist(d) {
       if (!confirm(`Futa mtaa "${d}"?`)) return;
-      await fetch(BASE_DB + "/districts/" + encodeURIComponent(d), {
-        method: 'DELETE',
-        headers: { 'Authorization': 'Bearer ' + user.token }
-      });
-      init();
+      await fetch(`${BASE_DB}/districts/${encodeURIComponent(d)}`, { method: 'DELETE', headers: { 'Authorization': 'Bearer ' + user.token } });
+      delete districts[d];
+      populateDistrictDropdowns();
+      updateAdminKPIs();
+    }
+    async function loadAllUsers() {
+      const uRes = await fetch(`${BASE_DB}/users?pageSize=500`, { headers: { 'Authorization': 'Bearer ' + user.token } });
+      const uJson = await uRes.json();
+      users = [];
+      if (uJson.documents) {
+        uJson.documents.forEach(doc => {
+          const uid = doc.name.split('/').pop(), f = doc.fields || {};
+          users.push({
+            uid,
+            name: f.name?.stringValue || '',
+            email: f.email?.stringValue || '',
+            role: f.role?.stringValue || '',
+            district: f.district?.stringValue || '',
+            church: f.church?.stringValue || ''
+          });
+        });
+      }
+      renderUsersTable();
+    }
+
+    function renderUsersTable() {
+      const q = document.getElementById('userSearch').value.toLowerCase();
+      const filtered = users.filter(u => !q || u.name.toLowerCase().includes(q) || u.role.toLowerCase().includes(q) || u.district.toLowerCase().includes(q) || u.church.toLowerCase().includes(q));
+      document.getElementById('usersBody').innerHTML = filtered.map(u => `
+        <tr>
+          <td><strong>${u.name}</strong></td>
+          <td>${u.email}</td>
+          <td><strong>${u.role.toUpperCase()}</strong></td>
+          <td>${u.district}</td>
+          <td>${u.church}</td>
+          <td style="display:flex; gap:5px; flex-wrap:wrap;">
+            <button class="btn btn-teal" style="padding:3px 7px;font-size:11px;" onclick="editUser('${u.uid}')">Hariri</button>
+            <button class="btn btn-gold" style="padding:3px 7px;font-size:11px;" onclick="sendPasswordReset('${u.email}')">Reset Pass</button>
+            <button class="btn btn-red" style="padding:3px 7px;font-size:11px;" onclick="deleteUserRecord('${u.uid}')">Futa</button>
+          </td>
+        </tr>`).join('') || `<tr><td colspan="6" style="text-align:center;">Hakuna mtumiaji aliyepatikana.</td></tr>`;
     }
 
     async function editUser(uid) {
@@ -163,12 +421,32 @@
       const dist = prompt("Mtaa:", u.district);
       const ch = prompt("Kanisa:", u.church);
       if (!role || !dist || !ch) return;
-      await fetch(BASE_DB + "/users/" + uid, {
+      await fetch(`${BASE_DB}/users/${uid}`, {
         method: 'PATCH',
         headers: { 'Authorization': 'Bearer ' + user.token, 'Content-Type': 'application/json' },
-        body: JSON.stringify({ fields: { name: { stringValue: u.name }, role: { stringValue: role.trim() }, district: { stringValue: dist.trim() }, church: { stringValue: ch.trim() } } })
+        body: JSON.stringify({ fields: { name: { stringValue: u.name }, email: { stringValue: u.email }, role: { stringValue: role.trim() }, district: { stringValue: dist.trim() }, church: { stringValue: ch.trim() } } })
       });
-      init();
+      notify("Taarifa za mtumiaji zimesasishwa!");
+      await loadAllUsers();
+    }
+
+    async function sendPasswordReset(email) {
+      if (!email) return notify("Mtumiaji hana barua pepe.", true);
+      if (!confirm(`Tuma kiungo cha kubadili nenosiri kwenda ${email}?`)) return;
+      const res = await fetch(`${AUTH_HOST}/v1/accounts:sendOobCode?key=${API_KEY}`, {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ requestType: "PASSWORD_RESET", email: email })
+      });
+      if (res.ok) notify(`Kiungo cha kubadili nenosiri kimetumwa kwenda ${email}!`);
+      else notify("Imeshindwa kutuma email.", true);
+    }
+
+    async function deleteUserRecord(uid) {
+      if (!confirm("Futa wasifu wa mtumiaji huyu kwenye mfumo?")) return;
+      await fetch(`${BASE_DB}/users/${uid}`, { method: 'DELETE', headers: { 'Authorization': 'Bearer ' + user.token } });
+      notify("Mtumiaji amefutwa!");
+      await loadAllUsers();
+      updateAdminKPIs();
     }
 
     document.getElementById('userForm').addEventListener('submit', async (e) => {
@@ -181,24 +459,23 @@
       const church = document.getElementById('uChurch').value.trim();
 
       try {
-        const res = await fetch(AUTH_HOST + "/v1/accounts:signUp?key=" + API_KEY, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
+        const res = await fetch(`${AUTH_HOST}/v1/accounts:signUp?key=${API_KEY}`, {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ email, password, returnSecureToken: true })
         });
         const data = await res.json();
         if (!res.ok) throw new Error(data.error.message);
 
-        await fetch(BASE_DB + "/users/" + data.localId, {
-          method: 'PATCH',
-          headers: { 'Authorization': 'Bearer ' + data.idToken, 'Content-Type': 'application/json' },
+        await fetch(`${BASE_DB}/users/${data.localId}`, {
+          method: 'PATCH', headers: { 'Authorization': 'Bearer ' + data.idToken, 'Content-Type': 'application/json' },
           body: JSON.stringify({ fields: { name: { stringValue: name }, email: { stringValue: email }, role: { stringValue: role }, district: { stringValue: district }, church: { stringValue: church } } })
         });
         e.target.reset();
-        alert(`Mtumiaji "${name}" (${role.toUpperCase()}) amesajiliwa!`);
-        init();
+        notify(`Mtumiaji "${name}" (${role.toUpperCase()}) amesajiliwa!`);
+        await loadAllUsers();
+        updateAdminKPIs();
       } catch (err) {
-        alert("Hitilafu: " + err.message);
+        notify("Hitilafu: " + err.message, true);
       }
     });
 
