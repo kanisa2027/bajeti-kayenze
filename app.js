@@ -71,13 +71,18 @@ function buildShell(user, pageTitle, pageSubtitle) {
           </ul>
         </li>` : ''}
 
-        ${isPastor ? `
+               ${isPastor ? `
         <li class="menu-item">
           <button class="menu-btn" onclick="toggleSubMenu('subMchungaji')"><span>&#9989; Ofisi ya Mchungaji</span><span>&#9662;</span></button>
           <ul class="submenu open" id="subMchungaji">
-            <li><a href="mchungaji.html">• Kagua & Idhinisha Bajeti</a></li>
+            <li><a href="mchungaji.html?view=dash">• Dashboard & Takwimu za Mtaa</a></li>
+            <li><a href="mchungaji.html?view=budgets">• Idhini ya Bajeti za Makanisa</a></li>
+            <li><a href="mchungaji.html?view=book">• Kitabu cha Bajeti A4 (Kava)</a></li>
+            <li><a href="mchungaji.html?view=circulars">• Matangazo & Tuma Mafaili</a></li>
+            <li><a href="mchungaji.html?view=pastoral">• Uchungaji, Vikao & Uhamisho</a></li>
           </ul>
         </li>` : ''}
+
         ${isIT ? `
         <li class="menu-item">
           <button class="menu-btn" onclick="toggleSubMenu('subIT')"><span>&#9881; Utawala (IT Admin)</span><span>&#9662;</span></button>
