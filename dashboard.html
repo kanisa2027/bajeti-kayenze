@@ -551,7 +551,7 @@
       });
       renderDashboard();
     }
-    document.getElementById('createUserForm').addEventListener('submit', async (e) => {
+     document.getElementById('createUserForm').addEventListener('submit', async (e) => {
       e.preventDefault();
       const name = document.getElementById('uName').value.trim();
       const email = document.getElementById('uEmail').value.trim();
@@ -561,6 +561,7 @@
       const church = document.getElementById('uChurch').value.trim();
 
       try {
+        // 1. Tengeneza akaunti kwenye Firebase Auth
         const signRes = await fetch(AUTH_HOST + "/v1/accounts:signUp?key=" + API_KEY, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
@@ -569,15 +570,35 @@
         const signData = await signRes.json();
         if (!signRes.ok) throw new Error(signData.error.message);
 
-        await fetch(BASE_DB + "/users/" + signData.localId, {
+        // 2. Tumia idToken ya mtumiaji huyo mpya kuandika cheo chake kwenye Firestore moja kwa moja
+        const newUid = signData.localId;
+        const newUserToken = signData.idToken;
+
+        const saveUserRes = await fetch(BASE_DB + "/users/" + newUid, {
           method: 'PATCH',
-          headers: { 'Authorization': 'Bearer ' + savedUser.token, 'Content-Type': 'application/json' },
-          body: JSON.stringify({ fields: { name: { stringValue: name }, role: { stringValue: role }, district: { stringValue: district }, church: { stringValue: church } } })
+          headers: {
+            'Authorization': 'Bearer ' + newUserToken,
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify({
+            fields: {
+              name: { stringValue: name },
+              email: { stringValue: email },
+              role: { stringValue: role },
+              district: { stringValue: district },
+              church: { stringValue: church }
+            }
+          })
         });
+
+        if (!saveUserRes.ok) throw new Error("Imeshindwa kuhifadhi cheo kwenye Firestore.");
+
         e.target.reset();
-        alert(`Mtumiaji "${name}" (${role.toUpperCase()}) amesajiliwa!`);
+        alert(`Hongera! "${name}" (${role.toUpperCase()}) amesajiliwa na anaweza kuingia (Login) sasa hivi!`);
         loadFirebaseData();
-      } catch (err) { alert("Hitilafu: " + err.message); }
+      } catch (err) {
+        alert("Hitilafu: " + err.message);
+      }
     });
 
     document.getElementById('addBudgetForm').addEventListener('submit', async (e) => {
