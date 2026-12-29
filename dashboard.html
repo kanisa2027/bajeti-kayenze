@@ -6,15 +6,32 @@
   <title>Mfumo wa Bajeti wa Kanisa | SDA</title>
   <link rel="manifest" href="./manifest.json">
   <meta name="theme-color" content="#005570">
+  <script src="https://jsdelivr.net"></script>
+  <script src="https://jsdelivr.net"></script>
   <style>
-    :root { --sda-teal: #005570; --sda-teal-dark: #00384a; --sda-gold: #D4AF37; --bg-body: #F4F7F6; --bg-card: #FFFFFF; --text-main: #1E293B; --text-muted: #64748B; --border-color: #CBD5E1; }
-    body.dark-mode { --bg-body: #0B1120; --bg-card: #1E293B; --text-main: #F8FAFC; --text-muted: #94A3B8; --border-color: #334155; }
+    :root {
+      --sda-teal: #005570;
+      --sda-teal-dark: #00384a;
+      --sda-gold: #C59B27;
+      --bg-body: #F3F6F8;
+      --bg-card: #FFFFFF;
+      --text-main: #1E293B;
+      --text-muted: #5B6B7C;
+      --border-color: #CBD5E1;
+    }
+    body.dark-mode {
+      --bg-body: #0F172A;
+      --bg-card: #1E293B;
+      --text-main: #F1F5F9;
+      --text-muted: #94A3B8;
+      --border-color: #334155;
+    }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Roboto, Arial, sans-serif; }
     body { background: var(--bg-body); color: var(--text-main); display: flex; min-height: 100vh; transition: 0.3s; top: 0 !important; }
     .goog-te-banner-frame, .skiptranslate > iframe { display: none !important; }
     .sidebar { width: 265px; background: linear-gradient(180deg, var(--sda-teal) 0%, var(--sda-teal-dark) 100%); color: #fff; display: flex; flex-direction: column; flex-shrink: 0; transition: 0.3s; }
     .sidebar-brand { padding: 20px 15px; text-align: center; border-bottom: 3px solid var(--sda-gold); }
-    .logo-circle { width: 65px; height: 65px; background: #fff; border: 2px solid var(--sda-gold); border-radius: 50%; margin: 0 auto 8px; display: flex; align-items: center; justify-content: center; overflow: hidden; padding: 4px; }
+    .logo-circle { width: 68px; height: 68px; background: #fff; border: 2px solid var(--sda-gold); border-radius: 50%; margin: 0 auto 8px; display: flex; align-items: center; justify-content: center; overflow: hidden; padding: 4px; }
     .logo-circle img { width: 100%; height: 100%; object-fit: contain; }
     .sidebar-brand h2 { font-size: 13.5px; font-weight: 700; color: #fff; }
     .sidebar-brand p { font-size: 12px; color: var(--sda-gold); font-weight: 600; margin-top: 3px; }
@@ -37,34 +54,41 @@
     .profile-dropdown { position: absolute; top: 48px; right: 0; background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 10px; width: 220px; box-shadow: 0 10px 25px rgba(0,0,0,0.18); display: none; z-index: 100; overflow: hidden; }
     .profile-dropdown.show { display: block; }
     .profile-dropdown div, .profile-dropdown a { padding: 11px 14px; display: block; font-size: 13px; color: var(--text-main); text-decoration: none; border-bottom: 1px solid var(--border-color); cursor: pointer; }
-    .content { padding: 20px; max-width: 1400px; width: 100%; margin: 0 auto; }
+    .content { padding: 20px; max-width: 1440px; width: 100%; margin: 0 auto; }
     .filter-bar { background: var(--bg-card); padding: 14px; border-radius: 10px; border: 1px solid var(--border-color); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 18px; }
     .filter-group { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
-    select, input { padding: 8px 11px; border: 1px solid var(--border-color); border-radius: 7px; background: var(--bg-body); color: var(--text-main); font-size: 13px; }
+    select, input { padding: 8px 10px; border: 1px solid var(--border-color); border-radius: 7px; background: var(--bg-body); color: var(--text-main); font-size: 12.5px; }
     .btn { padding: 8px 13px; border: none; border-radius: 7px; font-size: 12.5px; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 5px; color: #fff; }
     .btn-primary { background: var(--sda-teal); }
     .btn-gold { background: #B48A1E; }
-    .btn-success { background: #16A34A; }
-    .btn-info { background: #0284C7; }
-    .btn-danger { background: #DC2626; }
-    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; margin-bottom: 18px; }
+    .btn-success { background: #15803D; }
+    .btn-info { background: #0369A1; }
+    .btn-danger { background: #B91C1C; }
+    .btn-purple { background: #6D28D9; }
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; margin-bottom: 18px; }
     .kpi-card { background: var(--bg-card); padding: 16px; border-radius: 10px; border: 1px solid var(--border-color); border-top: 4px solid var(--sda-teal); }
     .kpi-card h4 { font-size: 11.5px; color: var(--text-muted); text-transform: uppercase; margin-bottom: 5px; }
     .kpi-card .val { font-size: 19px; font-weight: 700; }
+    .charts-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 18px; margin-bottom: 18px; }
     .card-box { background: var(--bg-card); padding: 18px; border-radius: 10px; border: 1px solid var(--border-color); margin-bottom: 18px; }
     .card-box h3 { font-size: 15.5px; margin-bottom: 14px; color: var(--sda-teal); border-bottom: 1px solid var(--border-color); padding-bottom: 8px; }
     body.dark-mode .card-box h3 { color: var(--sda-gold); }
+    .need-row { background: rgba(0,85,112,0.04); border: 1px solid var(--border-color); border-radius: 8px; padding: 12px; margin-bottom: 10px; display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap: 8px; align-items: end; }
     .table-responsive { overflow-x: auto; }
-    table.official-table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
-    table.official-table th, table.official-table td { border: 1px solid var(--border-color); padding: 8px 10px; vertical-align: top; }
-    table.official-table th { background: var(--sda-teal); color: #fff; font-weight: 700; text-align: center; font-size: 11.5px; }
-    tr.subtotal-row td { background: rgba(212, 175, 55, 0.16); font-weight: 700; }
-    tr.grandtotal-row td { background: var(--sda-teal-dark); color: #fff; font-weight: 700; font-size: 13.5px; }
-    .badge { padding: 3px 8px; border-radius: 12px; font-size: 10.5px; font-weight: 600; display: inline-block; }
+    table.official-table { width: 100%; border-collapse: collapse; font-size: 12px; margin-bottom: 12px; }
+    table.official-table th, table.official-table td { border: 1px solid var(--border-color); padding: 7px 9px; vertical-align: top; }
+    table.official-table th { background: var(--sda-teal); color: #fff; font-weight: 700; text-align: center; font-size: 11px; }
+    tr.goal-total-row td { background: rgba(2, 132, 199, 0.08); font-weight: 600; font-style: italic; }
+    tr.subtotal-row td { background: rgba(197, 155, 39, 0.18); font-weight: 700; }
+    tr.grandtotal-row td { background: var(--sda-teal-dark); color: #fff; font-weight: 700; font-size: 13px; }
+    .badge { padding: 3px 8px; border-radius: 12px; font-size: 10px; font-weight: 600; display: inline-block; }
+    .badge-draft { background: #E2E8F0; color: #334155; }
+    .badge-confirmed { background: #DBEAFE; color: #1D4ED8; }
     .badge-pending { background: #FEF3C7; color: #B45309; }
     .badge-approved { background: #DCFCE7; color: #15803D; }
     .badge-rejected { background: #FEE2E2; color: #B91C1C; }
-    .print-header { display: none; text-align: center; margin-bottom: 15px; border-bottom: 2px solid #000; padding-bottom: 10px; }
+    .print-header { display: none; text-align: center; margin-bottom: 16px; border-bottom: 2px solid #005570; padding-bottom: 12px; }
+    .summary-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; margin-top: 15px; }
     @media (max-width: 768px) {
       .sidebar { position: fixed; left: -265px; top: 0; bottom: 0; z-index: 200; }
       .sidebar.open { left: 0; }
@@ -74,7 +98,7 @@
     @media print {
       .sidebar, .topbar, .filter-bar, .no-print { display: none !important; }
       .main-wrapper, .content { width: 100%; padding: 0; margin: 0; }
-      .card-box { border: none; padding: 0; }
+      .card-box { border: none; padding: 0; box-shadow: none; }
       .print-header { display: block !important; }
       table.official-table th { background: #005570 !important; color: #fff !important; -webkit-print-color-adjust: exact; }
     }
@@ -93,7 +117,7 @@
     <ul class="menu-list">
       <li class="menu-item">
         <button class="menu-btn active" onclick="showSection('overview')">
-          <span>&#128202; Muhtasari & Jedwali Kuu</span>
+          <span>&#128202; Muhtasari, Chati & Jedwali</span>
         </button>
       </li>
       <li class="menu-item">
@@ -102,26 +126,28 @@
           <span>&#9662;</span>
         </button>
         <ul class="submenu open" id="sub1">
-          <li><a onclick="showSection('budget-form')">• Ingiza Hitaji & Vipengele</a></li>
+          <li><a onclick="showSection('budget-form')">• Ingiza Lengo & Mahitaji</a></li>
           <li><a onclick="addCustomDepartment()">• + Ongeza Ofisi / Idara Mpya</a></li>
-          <li><a onclick="showSection('overview')">• Hakiki (Live Preview)</a></li>
+          <li><a onclick="confirmAllDrafts()">• &#9989; Thibitisha (Confirm) Bajeti</a></li>
+          <li><a onclick="sendBudgetToPastor()">• &#128228; Tuma kwa Mchungaji (Send)</a></li>
         </ul>
       </li>
       <li class="menu-item">
         <button class="menu-btn" onclick="toggleSub('sub2')">
-          <span>&#9989; Idhini ya Mchungaji</span>
+          <span>&#9989; Uchujaji & Idhini</span>
           <span>&#9662;</span>
         </button>
         <ul class="submenu" id="sub2">
           <li><a onclick="filterStatus('ALL')">• Vipengele Vyote</a></li>
-          <li><a onclick="filterStatus('Inasubiri')">• Zinazosubiri Idhini</a></li>
-          <li><a onclick="filterStatus('Imeidhinishwa')">• Zilizoidhinishwa</a></li>
-          <li><a onclick="filterStatus('Imerudishwa')">• Zilizorudishwa</a></li>
+          <li><a onclick="filterStatus('Rasimu')">• Rasimu (Draft)</a></li>
+          <li><a onclick="filterStatus('Imethibitishwa')">• Zilizothibitishwa (Confirmed)</a></li>
+          <li><a onclick="filterStatus('Inasubiri')">• Zilizotumwa kwa Mchungaji</a></li>
+          <li><a onclick="filterStatus('Imeidhinishwa')">• Zilizoidhinishwa na Mchungaji</a></li>
         </ul>
       </li>
       <li class="menu-item">
         <button class="menu-btn" onclick="toggleSub('sub3')">
-          <span>&#128424; Pakua & Chapisha</span>
+          <span>&#128424; Ripoti & Uchambuzi</span>
           <span>&#9662;</span>
         </button>
         <ul class="submenu open" id="sub3">
@@ -142,13 +168,14 @@
       </li>
     </ul>
   </aside>
+
   <div class="main-wrapper">
     <header class="topbar">
       <div class="topbar-left">
         <button class="mobile-menu-btn" onclick="document.getElementById('sidebar').classList.toggle('open')">&#9776;</button>
         <div>
-          <strong id="headerChurchTitle">Mfumo wa Maandalizi ya Bajeti ya Kanisa</strong>
-          <div style="font-size: 11.5px; color: var(--text-muted);">Kanuni ya Kanisa (Toleo la 21) • P.O. Box 401, Pasiansi, Mwanza</div>
+          <strong id="headerChurchTitle">Mfumo wa Maandalizi na Uchambuzi wa Bajeti</strong>
+          <div style="font-size: 11.5px; color: var(--text-muted);" id="headerSubLocation">Mtaa wa Kayenze • P.O. Box 401, Pasiansi, Mwanza</div>
         </div>
       </div>
 
@@ -182,84 +209,90 @@
           <label><strong>Kanisa:</strong></label>
           <select id="churchFilter" onchange="renderDashboard()"></select>
           <label><strong>Mwaka:</strong></label>
-          <input type="number" id="yearFilter" value="2026" style="width:85px;" onchange="renderDashboard()">
+          <input type="number" id="yearFilter" value="2026" style="width:80px;" onchange="renderDashboard()">
         </div>
         <div class="filter-group">
-          <button class="btn btn-primary" onclick="showSection('budget-form')">+ Andaa Kipengele</button>
+          <button class="btn btn-primary" onclick="showSection('budget-form')">+ Andaa Bajeti</button>
+          <button class="btn btn-purple" onclick="confirmAllDrafts()">&#9989; Confirm</button>
+          <button class="btn btn-success" onclick="sendBudgetToPastor()">&#128228; Tuma kwa Mchungaji</button>
           <button class="btn btn-gold" onclick="window.print()">&#128424; Print / PDF</button>
-          <button class="btn btn-info" onclick="exportWord()">&#128196; Word</button>
-          <button class="btn btn-success" onclick="exportExcel()">&#128202; Excel</button>
+          <button class="btn btn-info" onclick="exportWord()">Word</button>
+          <button class="btn btn-primary" onclick="exportExcel()">Excel</button>
         </div>
       </div>
 
+      <!-- KADI ZA MUHTASARI & GRAPHS -->
       <div id="sec-overview" class="no-print">
         <div class="kpi-grid">
           <div class="kpi-card">
             <h4>Jumla Kuu ya Bajeti (TZS)</h4>
             <div class="val" id="kpiTotal" style="color: var(--sda-teal);">0</div>
           </div>
-          <div class="kpi-card" style="border-top-color: #16A34A;">
+          <div class="kpi-card" style="border-top-color: #15803D;">
             <h4>Chanzo: Bajeti ya Kanisa</h4>
-            <div class="val" id="kpiChurchBudget" style="color: #16A34A;">0</div>
+            <div class="val" id="kpiChurchBudget" style="color: #15803D;">0</div>
           </div>
           <div class="kpi-card" style="border-top-color: var(--sda-gold);">
             <h4>Chanzo: Washiriki / Idara</h4>
             <div class="val" id="kpiMembersBudget" style="color: #B48A1E;">0</div>
           </div>
-          <div class="kpi-card" style="border-top-color: #9333EA;">
+          <div class="kpi-card" style="border-top-color: #6D28D9;">
             <h4>Zilizoidhinishwa na Mchungaji</h4>
             <div class="val" id="kpiApprovedCount">0</div>
           </div>
         </div>
+
+        <div class="charts-grid">
+          <div class="card-box">
+            <h3>&#128202; Uchambuzi wa Bajeti kwa Ofisi / Idara (TZS)</h3>
+            <canvas id="deptBarChart" height="170"></canvas>
+          </div>
+          <div class="card-box">
+            <h3>&#128200; Mgawanyo kwa Vyanzo vya Mapato</h3>
+            <canvas id="sourceDonutChart" height="170"></canvas>
+          </div>
+        </div>
       </div>
+
+      <!-- FOMU YA KARANI: LENGO MOJA + MAHITAJI MENGI -->
       <div id="sec-budget-form" class="card-box no-print" style="display:none;">
-        <h3 id="formTitleHeader">Andaa Kipengele cha Bajeti (Kwa Mtiririko wa Ofisi / Idara)</h3>
-        <form id="addBudgetForm" style="display:grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap:12px;">
+        <h3 id="formTitleHeader">Andaa Bajeti: Lengo Moja na Mahitaji Mengi</h3>
+        <form id="addBudgetForm">
           <input type="hidden" id="editBudgetId" value="">
-          <div>
-            <label><strong>1. Kanisa Husika:</strong></label><br>
-            <select id="formChurch" style="width:100%;" required></select>
+          <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap:12px; margin-bottom:15px;">
+            <div>
+              <label><strong>1. Kanisa Husika:</strong></label><br>
+              <select id="formChurch" style="width:100%;" required></select>
+            </div>
+            <div>
+              <label><strong>2. Ofisi / Idara / Huduma:</strong> <a style="color:#0369A1;cursor:pointer;font-size:11px;" onclick="addCustomDepartment()">[+ Ongeza Mpya]</a></label><br>
+              <select id="formDept" style="width:100%;" required></select>
+            </div>
+            <div style="grid-column: 1 / -1;">
+              <label><strong>3. Lengo la Idara / Ofisi (Andika mara moja kwa mahitaji yote hapo chini):</strong></label><br>
+              <input type="text" id="formGoal" placeholder="Mfano: (a) Vikao na semina Januari hadi Desemba 2026" style="width:100%;" required>
+            </div>
           </div>
-          <div>
-            <label><strong>2. Ofisi / Idara / Huduma:</strong> <a style="color:#0284C7;cursor:pointer;font-size:11px;" onclick="addCustomDepartment()">[+ Ongeza Mpya]</a></label><br>
-            <select id="formDept" style="width:100%;" required></select>
+
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+            <strong>4. Orodha ya Mahitaji Chini ya Lengo Hili:</strong>
+            <button type="button" class="btn btn-info" id="btnAddMoreNeed" onclick="addNeedRow()">+ Ongeza Hitaji Jingine Kwenye Lengo Hili</button>
           </div>
-          <div>
-            <label><strong>3. Malengo ya Idara:</strong></label><br>
-            <input type="text" id="formGoal" placeholder="Mfano: (a) Vikao na semina Jan-Des" style="width:100%;" required>
-          </div>
-          <div>
-            <label><strong>4. Mahitaji ya Malengo:</strong></label><br>
-            <input type="text" id="formNeed" placeholder="Mfano: (i) Vikao vya Baraza la kanisa" style="width:100%;" required>
-          </div>
-          <div>
-            <label><strong>5. Gharama ya Mahitaji (Maelezo):</strong></label><br>
-            <input type="text" id="formCostDesc" placeholder="Mfano: Vikao 6 @ 50,000/=" style="width:100%;" required>
-          </div>
-          <div>
-            <label><strong>6. Fedha Idhinishwa (TZS):</strong></label><br>
-            <input type="number" id="formAmount" placeholder="Mfano: 300000" style="width:100%;" required>
-          </div>
-          <div>
-            <label><strong>7. Chanzo cha Pato:</strong></label><br>
-            <select id="formSource" style="width:100%;" required>
-              <option value="Bajeti ya Kanisa">Bajeti ya Kanisa</option>
-              <option value="Bajeti ya Kanisa (42%)">Bajeti ya Kanisa (42%)</option>
-              <option value="Washiriki wa Kanisa">Washiriki wa Kanisa</option>
-              <option value="Wanachama wa Idara">Wanachama wa Idara</option>
-              <option value="Wafadhili / Wengineo">Wafadhili / Wengineo</option>
-            </select>
-          </div>
-          <div>
-            <label><strong>8. Msimamizi:</strong></label><br>
-            <input type="text" id="formSupervisor" placeholder="Mfano: Mzee wa Kanisa / Katibu" style="width:100%;" required>
-          </div>
-          <div style="grid-column: 1 / -1; display:flex; gap:10px; justify-content:flex-end; margin-top:6px;">
-            <button type="button" class="btn btn-danger" onclick="cancelEdit()">Ghairi</button>
-            <button type="submit" class="btn btn-primary" id="saveBudgetBtn">&#128190; Hifadhi Kipengele Kwenye Bajeti</button>
+
+          <div id="needsContainer"></div>
+
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-top:14px; padding-top:12px; border-top:1px solid var(--border-color);">
+            <div style="font-size:15px; font-weight:700; color:var(--sda-teal);">
+              Jumla ya Lengo Hili: <span id="liveGoalTotal">0.00</span> TZS
+            </div>
+            <div style="display:flex; gap:10px;">
+              <button type="button" class="btn btn-danger" onclick="cancelEdit()">Ghairi</button>
+              <button type="submit" class="btn btn-primary" id="saveBudgetBtn">&#128190; Hifadhi Lengo & Mahitaji Yote</button>
+            </div>
           </div>
         </form>
       </div>
+      <!-- UTAWALA WA IT -->
       <div id="sec-it-admin" class="card-box no-print" style="display:none;">
         <h3>Usimamizi wa Mitaa (50+) na Makanisa (15+ kwa Mtaa)</h3>
         <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap:10px; margin-bottom:15px;">
@@ -270,9 +303,7 @@
         </div>
         <div class="table-responsive">
           <table class="official-table">
-            <thead>
-              <tr><th>Mtaa</th><th>Makanisa Yaliyosajiliwa</th><th>Vitendo</th></tr>
-            </thead>
+            <thead><tr><th>Mtaa</th><th>Makanisa Yaliyosajiliwa</th><th>Vitendo</th></tr></thead>
             <tbody id="districtsTableBody"></tbody>
           </table>
         </div>
@@ -295,43 +326,75 @@
         </form>
         <div class="table-responsive">
           <table class="official-table">
-            <thead>
-              <tr><th>Jina</th><th>Cheo</th><th>Mtaa</th><th>Kanisa</th><th>Hariri</th></tr>
-            </thead>
+            <thead><tr><th>Jina</th><th>Cheo</th><th>Mtaa</th><th>Kanisa</th><th>Hariri</th></tr></thead>
             <tbody id="usersTableBody"></tbody>
           </table>
         </div>
       </div>
+
+      <!-- WARAKA RASMI WA BAJETI (KWA AJILI YA KUCHAPISHA / PDF / WORD) -->
       <div class="card-box" id="printableArea">
         <div class="print-header">
-          <img src="logo.png" alt="Logo" style="width:65px; height:65px; object-fit:contain;">
-          <h2>KANISA LA WAADVENTISTA WASABATO</h2>
-          <h3 id="printDistrictChurch">MTAA WA KAYENZE</h3>
-          <p id="printYearTitle">MAKADIRIO YA BAJETI YA KANISA MWAKA 2026</p>
+          <img src="logo.png" alt="Nembo ya SDA" style="width:75px; height:75px; object-fit:contain; margin-bottom:6px;">
+          <h2 style="color:#005570; font-size:18px;">KANISA LA WAADVENTISTA WASABATO</h2>
+          <h3 id="printDistrictTitle" style="font-size:15px; margin-top:3px;">MTAA WA KAYENZE</h3>
+          <h2 id="printChurchTitle" style="font-size:17px; color:#00384a; margin-top:3px;">KANISA LA KAYENZE KATI</h2>
+          <p id="printYearTitle" style="font-weight:bold; margin-top:5px;">MAKADIRIO YA BAJETI YA KANISA MWAKA 2026</p>
         </div>
 
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;" class="no-print">
-          <h3>&#128203; Jedwali la Bajeti (Mtiririko wa Ofisi, Idara & Jumla Ndogo)</h3>
-          <button class="btn btn-primary" onclick="showSection('budget-form')">+ Ongeza Hitaji Jingine</button>
+        <!-- MUHTASARI WA JUU (TOP SUMMARY) -->
+        <div id="topPrintSummary" style="background:rgba(0,85,112,0.06); border:1px solid var(--border-color); border-radius:8px; padding:12px; margin-bottom:14px; font-size:12.5px;">
+          <strong>MUHTASARI WA JUMLA (KABLA YA MCHANGANUO):</strong>
+          <div id="topSummaryText" style="margin-top:5px; display:flex; flex-wrap:wrap; gap:18px;"></div>
+        </div>
+
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:12px;" class="no-print">
+          <h3>&#128203; Jedwali Kuu la Bajeti (Lengo -> Mahitaji -> Jumla Ndogo)</h3>
+          <div style="display:flex; gap:8px;">
+            <button class="btn btn-primary" onclick="showSection('budget-form')">+ Ongeza Lengo/Hitaji</button>
+            <button class="btn btn-purple" onclick="confirmAllDrafts()">&#9989; Thibitisha (Confirm)</button>
+            <button class="btn btn-success" onclick="sendBudgetToPastor()">&#128228; Tuma kwa Mchungaji</button>
+          </div>
         </div>
 
         <div class="table-responsive">
           <table class="official-table" id="budgetTable">
             <thead>
               <tr>
-                <th style="width:45px;">NA.</th>
-                <th style="width:160px;">JINA LA IDARA / OFISI</th>
-                <th style="width:180px;">MALENGO YA IDARA</th>
-                <th style="width:190px;">MAHITAJI YA MALENGO</th>
-                <th style="width:150px;">GHARAMA YA MAHITAJI</th>
-                <th style="width:125px;">FEDHA IDHINISHWA (TZS)</th>
-                <th style="width:130px;">CHANZO CHA PATO</th>
-                <th style="width:130px;">MSIMAMIZI</th>
-                <th class="no-print" style="width:135px;">HALI & VITENDO</th>
+                <th style="width:40px;">NA.</th>
+                <th style="width:150px;">JINA LA IDARA / OFISI</th>
+                <th style="width:165px;">MALENGO YA IDARA</th>
+                <th style="width:180px;">MAHITAJI YA MALENGO</th>
+                <th style="width:165px;">KIPIMO, IDADI & GHARAMA</th>
+                <th style="width:120px;">FEDHA IDHINISHWA (TZS)</th>
+                <th style="width:125px;">CHANZO CHA PATO</th>
+                <th style="width:120px;">MSIMAMIZI</th>
+                <th class="no-print" style="width:130px;">HALI & VITENDO</th>
               </tr>
             </thead>
             <tbody id="budgetTableBody"></tbody>
           </table>
+        </div>
+
+        <!-- MUHTASARI NA UCHAMBUZI WA KINA CHINI YA JEDWALI (BOTTOM ANALYSIS) -->
+        <div style="margin-top:24px; border-top:2px solid var(--sda-teal); padding-top:15px;">
+          <h3 style="color:var(--sda-teal); margin-bottom:10px;">&#128202; UCHAMBUZI WA KINA NA MUHTASARI WA BAJETI (BUDGET ANALYSIS)</h3>
+          <div class="summary-grid">
+            <div>
+              <h4 style="font-size:13px; margin-bottom:6px;">1. Uchambuzi kwa Kila Ofisi / Idara (%)</h4>
+              <table class="official-table" id="deptSummaryTable">
+                <thead><tr><th>Ofisi / Idara</th><th>Kiasi (TZS)</th><th>Asilimia (%)</th></tr></thead>
+                <tbody id="deptSummaryBody"></tbody>
+              </table>
+            </div>
+            <div>
+              <h4 style="font-size:13px; margin-bottom:6px;">2. Uchambuzi kwa Vyanzo vya Pato (%)</h4>
+              <table class="official-table" id="sourceSummaryTable">
+                <thead><tr><th>Chanzo cha Pato</th><th>Kiasi (TZS)</th><th>Asilimia (%)</th></tr></thead>
+                <tbody id="sourceSummaryBody"></tbody>
+              </table>
+            </div>
+          </div>
         </div>
 
         <div style="margin-top:35px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:20px; font-size:13px;">
@@ -349,10 +412,6 @@
     const s1 = document.createElement('script');
     s1.src = "https://translate." + String.fromCharCode(103,111,111,103,108,101,46,99,111,109) + "/translate_a/element.js?cb=googleTranslateElementInit";
     document.body.appendChild(s1);
-
-    const s3 = document.createElement('script');
-    s3.src = "https://cdn." + String.fromCharCode(106,115,100,101,108,105,118,114,46,110,101,116) + "/npm/xlsx/dist/xlsx.full.min.js";
-    document.head.appendChild(s3);
 
     const API_KEY = "AIzaSyAJuGAzt-iO9czObVVs24OfWp3UPYMis6Y";
     const PROJECT_ID = "bajeti-ya-kanisa";
@@ -390,32 +449,32 @@
         "34. Chama cha Nyumbani na Shule", "35. Mkutano Mkuu wa Kanisa (Business Meeting)"
       ]}
     ];
+
     let customDepts = JSON.parse(localStorage.getItem('sda_custom_depts') || '[]');
+    let barChartObj = null, donutChartObj = null;
 
     function populateDepartmentsDropdown() {
       const sel = document.getElementById('formDept');
       sel.innerHTML = '';
       defaultDepartments.forEach(grp => {
-        const optGroup = document.createElement('optgroup');
-        optGroup.label = grp.group;
+        const og = document.createElement('optgroup');
+        og.label = grp.group;
         grp.items.forEach(name => {
           const opt = document.createElement('option');
-          opt.value = name;
-          opt.textContent = name;
-          optGroup.appendChild(opt);
+          opt.value = name; opt.textContent = name;
+          og.appendChild(opt);
         });
-        sel.appendChild(optGroup);
+        sel.appendChild(og);
       });
       if (customDepts.length > 0) {
-        const cGroup = document.createElement('optgroup');
-        cGroup.label = "IDARA / OFISI ZA ZIADA ZA KANISA";
+        const cg = document.createElement('optgroup');
+        cg.label = "IDARA / OFISI ZA ZIADA";
         customDepts.forEach(name => {
           const opt = document.createElement('option');
-          opt.value = name;
-          opt.textContent = name;
-          cGroup.appendChild(opt);
+          opt.value = name; opt.textContent = name;
+          cg.appendChild(opt);
         });
-        sel.appendChild(cGroup);
+        sel.appendChild(cg);
       }
     }
 
@@ -427,9 +486,81 @@
       populateDepartmentsDropdown();
       document.getElementById('formDept').value = newDept.trim();
       showSection('budget-form');
-      alert(`Idara "${newDept.trim()}" imeongezwa!`);
+    }
+    function addNeedRow(prefill = {}) {
+      const container = document.getElementById('needsContainer');
+      const div = document.createElement('div');
+      div.className = 'need-row';
+      div.innerHTML = `
+        <div>
+          <label style="font-size:11px;"><strong>Hitaji la Lengo:</strong></label><br>
+          <input type="text" class="n-need" placeholder="Mfano: (i) Vikao vya Baraza" value="${prefill.need || ''}" style="width:100%;" required>
+        </div>
+        <div>
+          <label style="font-size:11px;"><strong>Kipimo / Kizio:</strong></label><br>
+          <select class="n-unit" style="width:100%;">
+            <option value="Idadi / Pcs">Idadi / Pcs</option>
+            <option value="Vikao">Vikao</option>
+            <option value="Watu">Watu</option>
+            <option value="Kg">Kg</option>
+            <option value="Lita (Lt)">Lita (Lt)</option>
+            <option value="Mita">Mita</option>
+            <option value="Mabunda">Mabunda</option>
+            <option value="Mifuko">Mifuko</option>
+            <option value="Safari">Safari</option>
+            <option value="Siku">Siku</option>
+            <option value="Boksi">Boksi</option>
+            <option value="Seti">Seti</option>
+            <option value="Tsh (Mkupuo)">Tsh (Mkupuo)</option>
+          </select>
+        </div>
+        <div>
+          <label style="font-size:11px;"><strong>Idadi / Kiasi:</strong></label><br>
+          <input type="number" step="any" class="n-qty" placeholder="Mfano: 6" value="${prefill.qty || 1}" oninput="calcNeedRows()" style="width:100%;" required>
+        </div>
+        <div>
+          <label style="font-size:11px;"><strong>Bei Kizio (TZS):</strong></label><br>
+          <input type="number" step="any" class="n-price" placeholder="Mfano: 50000" value="${prefill.unitPrice || ''}" oninput="calcNeedRows()" style="width:100%;" required>
+        </div>
+        <div>
+          <label style="font-size:11px;"><strong>Gharama (Auto TZS):</strong></label><br>
+          <input type="number" class="n-total" value="${prefill.amount || 0}" readonly style="width:100%; font-weight:bold; background:rgba(0,85,112,0.1);">
+        </div>
+        <div>
+          <label style="font-size:11px;"><strong>Chanzo cha Pato:</strong></label><br>
+          <select class="n-source" style="width:100%;">
+            <option value="Bajeti ya Kanisa">Bajeti ya Kanisa</option>
+            <option value="Bajeti ya Kanisa (42%)">Bajeti ya Kanisa (42%)</option>
+            <option value="Washiriki wa Kanisa">Washiriki wa Kanisa</option>
+            <option value="Wanachama wa Idara">Wanachama wa Idara</option>
+            <option value="Wafadhili / Wengineo">Wafadhili / Wengineo</option>
+          </select>
+        </div>
+        <div>
+          <label style="font-size:11px;"><strong>Msimamizi:</strong></label><br>
+          <input type="text" class="n-sup" placeholder="Mfano: Mzee wa Kanisa" value="${prefill.supervisor || ''}" style="width:100%;" required>
+        </div>
+        <div>
+          <button type="button" class="btn btn-danger" style="padding:8px 10px;" onclick="this.closest('.need-row').remove(); calcNeedRows();" title="Ondoa hitaji">&#10006;</button>
+        </div>
+      `;
+      container.appendChild(div);
+      if (prefill.unit) div.querySelector('.n-unit').value = prefill.unit;
+      if (prefill.source) div.querySelector('.n-source').value = prefill.source;
+      calcNeedRows();
     }
 
+    function calcNeedRows() {
+      let goalSum = 0;
+      document.querySelectorAll('.need-row').forEach(row => {
+        const q = Number(row.querySelector('.n-qty').value || 0);
+        const p = Number(row.querySelector('.n-price').value || 0);
+        const tot = q * p;
+        row.querySelector('.n-total').value = tot;
+        goalSum += tot;
+      });
+      document.getElementById('liveGoalTotal').textContent = goalSum.toLocaleString('en-US', { minimumFractionDigits: 2 });
+    }
     let currentRole = savedUser.role || 'karani';
     let statusFilter = 'ALL';
     let districtsData = {};
@@ -473,6 +604,9 @@
       ['sec-overview', 'sec-budget-form', 'sec-it-admin', 'sec-it-users'].forEach(id => {
         document.getElementById(id).style.display = (id === 'sec-' + sec) ? 'block' : 'none';
       });
+      if (sec === 'budget-form' && document.getElementById('needsContainer').children.length === 0) {
+        addNeedRow();
+      }
     }
     function filterStatus(st) { statusFilter = st; showSection('overview'); renderDashboard(); }
     function toggleDarkMode() {
@@ -492,12 +626,15 @@
       const dist = document.getElementById('districtFilter').value;
       const ch = document.getElementById('churchFilter').value;
       const yr = document.getElementById('yearFilter').value;
+      const topSum = document.getElementById('topPrintSummary').innerHTML;
       const tableHtml = document.getElementById('budgetTable').outerHTML;
-      const htmlContent = `<html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word'><head><meta charset='utf-8'><style>table{border-collapse:collapse;width:100%;} th,td{border:1px solid #000;padding:6px;font-family:Arial;font-size:11pt;} th{background:#005570;color:#fff;}</style></head><body><h2 style="text-align:center;">KANISA LA WAADVENTISTA WASABATO</h2><h3 style="text-align:center;">${dist.toUpperCase()} - ${ch === 'ALL' ? 'MAKANISA YOTE' : ch.toUpperCase()}</h3><p style="text-align:center;"><strong>MAKADIRIO YA BAJETI YA KANISA MWAKA ${yr}</strong></p>${tableHtml}<br><br><p>Katibu wa Kanisa: ___________________ &nbsp;&nbsp;&nbsp; Mchungaji wa Mtaa: ___________________</p></body></html>`;
+      const deptSum = document.getElementById('deptSummaryTable').outerHTML;
+      const srcSum = document.getElementById('sourceSummaryTable').outerHTML;
+      const htmlContent = `<html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word'><head><meta charset='utf-8'><style>table{border-collapse:collapse;width:100%;margin-bottom:12px;} th,td{border:1px solid #000;padding:5px;font-family:Arial;font-size:10.5pt;} th{background:#005570;color:#fff;}</style></head><body><h2 style="text-align:center;">KANISA LA WAADVENTISTA WASABATO</h2><h3 style="text-align:center;">${dist.toUpperCase()} — ${ch === 'ALL' ? 'MAKANISA YOTE' : 'KANISA LA ' + ch.toUpperCase()}</h3><p style="text-align:center;"><strong>MAKADIRIO YA BAJETI YA KANISA MWAKA ${yr}</strong></p>${topSum}<br>${tableHtml}<h3>UCHAMBUZI WA MUHTASARI</h3>${deptSum}<br>${srcSum}<br><p>Katibu wa Kanisa: ___________________ &nbsp;&nbsp; Mweka Hazina: ___________________ &nbsp;&nbsp; Mchungaji wa Mtaa: ___________________</p></body></html>`;
       const blob = new Blob(['\ufeff', htmlContent], { type: 'application/msword' });
       const link = document.createElement('a');
       link.href = URL.createObjectURL(blob);
-      link.download = `Bajeti_Kanisa_${yr}.doc`;
+      link.download = `Bajeti_${ch}_${yr}.doc`;
       link.click();
     }
     async function loadFirebaseData() {
@@ -545,11 +682,14 @@
             dept: f.dept ? f.dept.stringValue : "",
             goal: f.goal ? f.goal.stringValue : "",
             need: f.need ? f.need.stringValue : "",
+            unit: f.unit ? f.unit.stringValue : "Idadi",
+            qty: f.qty ? Number(f.qty.doubleValue || f.qty.integerValue || 1) : 1,
+            unitPrice: f.unitPrice ? Number(f.unitPrice.doubleValue || f.unitPrice.integerValue || 0) : 0,
             costDesc: f.costDesc ? f.costDesc.stringValue : "",
-            amount: f.amount ? Number(f.amount.integerValue || f.amount.doubleValue || 0) : 0,
+            amount: f.amount ? Number(f.amount.doubleValue || f.amount.integerValue || 0) : 0,
             source: f.source ? f.source.stringValue : "Bajeti ya Kanisa",
             supervisor: f.supervisor ? f.supervisor.stringValue : "",
-            status: f.status ? f.status.stringValue : "Inasubiri"
+            status: f.status ? f.status.stringValue : "Rasimu"
           });
         });
       }
@@ -572,6 +712,7 @@
       }
       loadChurchesForDistrict();
     }
+
     async function saveDistrictToFirestore(distName, churchesArr) {
       await fetch(BASE_DB + "/districts/" + encodeURIComponent(distName), {
         method: 'PATCH',
@@ -584,7 +725,7 @@
       const dBody = document.getElementById('districtsTableBody');
       dBody.innerHTML = '';
       Object.keys(districtsData).forEach(d => {
-        const chList = districtsData[d].map((c, idx) => `${c} <a style="color:#0284C7;cursor:pointer;" onclick="editChurch('${d}',${idx})">[Hariri]</a> <a style="color:#DC2626;cursor:pointer;" onclick="deleteChurch('${d}',${idx})">[x]</a>`).join(', ');
+        const chList = districtsData[d].map((c, idx) => `${c} <a style="color:#0369A1;cursor:pointer;" onclick="editChurch('${d}',${idx})">[Hariri]</a> <a style="color:#B91C1C;cursor:pointer;" onclick="deleteChurch('${d}',${idx})">[x]</a>`).join(', ');
         dBody.innerHTML += `<tr><td><strong>${d}</strong></td><td>${chList || 'Hakuna kanisa'}</td><td><button class="btn btn-danger" style="padding:4px 8px;font-size:11px;" onclick="deleteDistrict('${d}')">Futa Mtaa</button></td></tr>`;
       });
 
@@ -603,20 +744,17 @@
       await saveDistrictToFirestore(dist, districtsData[dist]);
       loadFirebaseData();
     }
-
     async function deleteChurch(dist, idx) {
       if (!confirm("Futa kanisa hili?")) return;
       districtsData[dist].splice(idx, 1);
       await saveDistrictToFirestore(dist, districtsData[dist]);
       loadFirebaseData();
     }
-
     async function deleteDistrict(dist) {
       if (!confirm(`Futa mtaa "${dist}"?`)) return;
       await fetch(BASE_DB + "/districts/" + encodeURIComponent(dist), { method: 'DELETE', headers: { 'Authorization': 'Bearer ' + savedUser.token } });
       loadFirebaseData();
     }
-
     async function editUser(uid) {
       const u = allUsers.find(x => x.uid === uid);
       if (!u) return;
@@ -632,7 +770,6 @@
       alert("Taarifa za mtumiaji zimesasishwa!");
       loadFirebaseData();
     }
-
     function loadChurchesForDistrict() {
       const dist = document.getElementById('districtFilter').value;
       document.getElementById('sideDistrictName').textContent = dist;
@@ -660,8 +797,7 @@
 
       try {
         const signRes = await fetch(AUTH_HOST + "/v1/accounts:signUp?key=" + API_KEY, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ email: email, password: password, returnSecureToken: true })
         });
         const signData = await signRes.json();
@@ -678,51 +814,68 @@
       } catch (err) { alert("Hitilafu: " + err.message); }
     });
 
+    // Kuhifadhi Lengo na Mahitaji Mengi Kwenye Firebase
     document.getElementById('addBudgetForm').addEventListener('submit', async (e) => {
       e.preventDefault();
       const editId = document.getElementById('editBudgetId').value;
       const dist = document.getElementById('districtFilter').value;
       const yr = document.getElementById('yearFilter').value;
-      const entry = {
-        district: dist, church: document.getElementById('formChurch').value, year: yr,
-        dept: document.getElementById('formDept').value, goal: document.getElementById('formGoal').value.trim(),
-        need: document.getElementById('formNeed').value.trim(), costDesc: document.getElementById('formCostDesc').value.trim(),
-        amount: Number(document.getElementById('formAmount').value), source: document.getElementById('formSource').value,
-        supervisor: document.getElementById('formSupervisor').value.trim(), status: "Inasubiri"
-      };
+      const church = document.getElementById('formChurch').value;
+      const dept = document.getElementById('formDept').value;
+      const goal = document.getElementById('formGoal').value.trim();
+      const rows = document.querySelectorAll('.need-row');
 
-      const payload = {
-        fields: {
-          district: { stringValue: entry.district }, church: { stringValue: entry.church }, year: { stringValue: entry.year },
-          dept: { stringValue: entry.dept }, goal: { stringValue: entry.goal }, need: { stringValue: entry.need },
-          costDesc: { stringValue: entry.costDesc }, amount: { integerValue: entry.amount }, source: { stringValue: entry.source },
-          supervisor: { stringValue: entry.supervisor }, status: { stringValue: entry.status }, createdBy: { stringValue: savedUser.email }
+      if (rows.length === 0) return alert("Ongeza angalau hitaji moja.");
+
+      for (const row of rows) {
+        const need = row.querySelector('.n-need').value.trim();
+        const unit = row.querySelector('.n-unit').value;
+        const qty = Number(row.querySelector('.n-qty').value);
+        const unitPrice = Number(row.querySelector('.n-price').value);
+        const amount = qty * unitPrice;
+        const source = row.querySelector('.n-source').value;
+        const supervisor = row.querySelector('.n-sup').value.trim();
+        const costDesc = `${qty} ${unit} @ ${unitPrice.toLocaleString()}/=`;
+
+        const entry = {
+          district: dist, church: church, year: yr, dept: dept, goal: goal,
+          need: need, unit: unit, qty: qty, unitPrice: unitPrice, costDesc: costDesc,
+          amount: amount, source: source, supervisor: supervisor, status: "Rasimu"
+        };
+
+        const payload = {
+          fields: {
+            district: { stringValue: dist }, church: { stringValue: church }, year: { stringValue: yr },
+            dept: { stringValue: dept }, goal: { stringValue: goal }, need: { stringValue: need },
+            unit: { stringValue: unit }, qty: { doubleValue: qty }, unitPrice: { doubleValue: unitPrice },
+            costDesc: { stringValue: costDesc }, amount: { doubleValue: amount }, source: { stringValue: source },
+            supervisor: { stringValue: supervisor }, status: { stringValue: "Rasimu" }, createdBy: { stringValue: savedUser.email }
+          }
+        };
+
+        if (editId) {
+          await fetch(BASE_DB + "/budgets/" + editId, {
+            method: 'PATCH', headers: { 'Authorization': 'Bearer ' + savedUser.token, 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          });
+          const idx = budgets.findIndex(b => b.id === editId);
+          if (idx > -1) budgets[idx] = { id: editId, ...entry };
+        } else {
+          const res = await fetch(BASE_DB + "/budgets", {
+            method: 'POST', headers: { 'Authorization': 'Bearer ' + savedUser.token, 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          });
+          const data = await res.json();
+          entry.id = data.name.split('/').pop();
+          budgets.push(entry);
         }
-      };
-
-      if (editId) {
-        await fetch(BASE_DB + "/budgets/" + editId, {
-          method: 'PATCH',
-          headers: { 'Authorization': 'Bearer ' + savedUser.token, 'Content-Type': 'application/json' },
-          body: JSON.stringify(payload)
-        });
-        const idx = budgets.findIndex(b => b.id === editId);
-        if (idx > -1) budgets[idx] = { id: editId, ...entry };
-        alert("Kipengele kimehaririwa kikamilifu!");
-      } else {
-        const res = await fetch(BASE_DB + "/budgets", {
-          method: 'POST',
-          headers: { 'Authorization': 'Bearer ' + savedUser.token, 'Content-Type': 'application/json' },
-          body: JSON.stringify(payload)
-        });
-        const data = await res.json();
-        entry.id = data.name.split('/').pop();
-        budgets.push(entry);
-        alert("Kipengele kimeongezwa! Endelea na hitaji lingine au idara nyingine.");
       }
+
+      alert(editId ? "Kipengele kimehaririwa!" : "Lengo na mahitaji yake yamehifadhiwa! Unaweza kuendelea na lengo/idara nyingine au kubofya Confirm.");
       cancelEdit();
       renderDashboard();
     });
+
     function editBudgetItem(id) {
       const b = budgets.find(x => x.id === id);
       if (!b) return;
@@ -730,19 +883,17 @@
       document.getElementById('formChurch').value = b.church;
       document.getElementById('formDept').value = b.dept;
       document.getElementById('formGoal').value = b.goal;
-      document.getElementById('formNeed').value = b.need;
-      document.getElementById('formCostDesc').value = b.costDesc;
-      document.getElementById('formAmount').value = b.amount;
-      document.getElementById('formSource').value = b.source;
-      document.getElementById('formSupervisor').value = b.supervisor;
-      document.getElementById('formTitleHeader').textContent = "Hariri Kipengele cha Bajeti";
-      document.getElementById('saveBudgetBtn').textContent = "Sasisha Kipengele";
+      document.getElementById('needsContainer').innerHTML = '';
+      document.getElementById('btnAddMoreNeed').style.display = 'none';
+      addNeedRow({ need: b.need, unit: b.unit, qty: b.qty, unitPrice: b.unitPrice, amount: b.amount, source: b.source, supervisor: b.supervisor });
+      document.getElementById('formTitleHeader').textContent = "Hariri Hitaji la Bajeti";
+      document.getElementById('saveBudgetBtn').textContent = "Sasisha Hitaji";
       showSection('budget-form');
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
     async function deleteBudgetItem(id) {
-      if (!confirm("Una uhakika unataka kufuta kipengele hiki?")) return;
+      if (!confirm("Futa hitaji hili?")) return;
       await fetch(BASE_DB + "/budgets/" + id, { method: 'DELETE', headers: { 'Authorization': 'Bearer ' + savedUser.token } });
       budgets = budgets.filter(b => b.id !== id);
       renderDashboard();
@@ -751,19 +902,52 @@
     function cancelEdit() {
       document.getElementById('addBudgetForm').reset();
       document.getElementById('editBudgetId').value = '';
-      document.getElementById('formTitleHeader').textContent = "Andaa Kipengele cha Bajeti (Kwa Mtiririko wa Ofisi / Idara)";
-      document.getElementById('saveBudgetBtn').innerHTML = "&#128190; Hifadhi Kipengele Kwenye Bajeti";
+      document.getElementById('needsContainer').innerHTML = '';
+      document.getElementById('btnAddMoreNeed').style.display = 'inline-flex';
+      document.getElementById('formTitleHeader').textContent = "Andaa Bajeti: Lengo Moja na Mahitaji Mengi";
+      document.getElementById('saveBudgetBtn').innerHTML = "&#128190; Hifadhi Lengo & Mahitaji Yote";
     }
 
-    async function updateBudgetStatus(id, newStatus) {
+    // CONFIRM: Inafunga Hariri (Edit)
+    async function confirmAllDrafts() {
+      const dist = document.getElementById('districtFilter').value;
+      const church = document.getElementById('churchFilter').value;
+      const yr = document.getElementById('yearFilter').value;
+      const drafts = budgets.filter(b => b.district === dist && b.year === yr && ((church === 'ALL') || (b.church === church)) && b.status === 'Rasimu');
+      if (drafts.length === 0) return alert("Hakuna vipengele vya Rasimu (Draft) vya kuthibitisha.");
+      if (!confirm(`Unathibitisha vipengele ${drafts.length}? Ukithibitisha, vitufe vya Hariri vitafungwa.`)) return;
+
+      for (const b of drafts) {
+        await updateBudgetStatus(b.id, 'Imethibitishwa', false);
+      }
+      alert("Bajeti imethibitishwa (Confirmed) na vitufe vya kuhariri vimefungwa! Sasa unaweza kubofya 'Tuma kwa Mchungaji'.");
+      renderDashboard();
+    }
+
+    // SEND: Tuma kwa Mchungaji wa Mtaa
+    async function sendBudgetToPastor() {
+      const dist = document.getElementById('districtFilter').value;
+      const church = document.getElementById('churchFilter').value;
+      const yr = document.getElementById('yearFilter').value;
+      const ready = budgets.filter(b => b.district === dist && b.year === yr && ((church === 'ALL') || (b.church === church)) && (b.status === 'Imethibitishwa' || b.status === 'Rasimu'));
+      if (ready.length === 0) return alert("Hakuna bajeti mpya ya kutuma kwa Mchungaji.");
+      if (!confirm(`Tuma vipengele ${ready.length} vya bajeti kwa Mchungaji wa ${dist}?`)) return;
+
+      for (const b of ready) {
+        await updateBudgetStatus(b.id, 'Inasubiri', false);
+      }
+      alert("Bajeti imetumwa kikamilifu kwa Mchungaji wa Mtaa kwa ajili ya Idhini!");
+      renderDashboard();
+    }
+
+    async function updateBudgetStatus(id, newStatus, refresh = true) {
       await fetch(BASE_DB + "/budgets/" + id + "?updateMask.fieldPaths=status", {
-        method: 'PATCH',
-        headers: { 'Authorization': 'Bearer ' + savedUser.token, 'Content-Type': 'application/json' },
+        method: 'PATCH', headers: { 'Authorization': 'Bearer ' + savedUser.token, 'Content-Type': 'application/json' },
         body: JSON.stringify({ fields: { status: { stringValue: newStatus } } })
       });
       const item = budgets.find(b => b.id === id);
       if (item) item.status = newStatus;
-      renderDashboard();
+      if (refresh) renderDashboard();
     }
 
     async function addNewDistrict() {
@@ -785,19 +969,21 @@
       alert(`Kanisa "${chName}" limeongezwa!`);
       loadFirebaseData();
     }
-
     function renderDashboard() {
       const dist = document.getElementById('districtFilter').value;
       const church = document.getElementById('churchFilter').value;
       const yr = document.getElementById('yearFilter').value;
 
-      document.getElementById('printDistrictChurch').textContent = `${dist.toUpperCase()} — ${church === 'ALL' ? 'MAKANISA YOTE' : 'KANISA LA ' + church.toUpperCase()}`;
+      document.getElementById('headerSubLocation').textContent = `${dist} • ${church === 'ALL' ? 'Makanisa Yote' : 'Kanisa la ' + church}`;
+      document.getElementById('printDistrictTitle').textContent = dist.toUpperCase();
+      document.getElementById('printChurchTitle').textContent = (church === 'ALL') ? 'MUHTASARI WA MAKANISA YOTE YA MTAA' : `KANISA LA ${church.toUpperCase()}`;
       document.getElementById('printYearTitle').textContent = `MAKADIRIO YA BAJETI YA KANISA MWAKA ${yr}`;
 
       const filtered = budgets.filter(b => b.district === dist && b.year === yr && ((church === 'ALL') || (b.church === church)) && ((statusFilter === 'ALL') || (b.status === statusFilter)));
 
       let grandTotal = 0, churchSourceTotal = 0, membersSourceTotal = 0, approvedCount = 0;
-      const groupedByDept = {};
+      const deptMap = {};
+      const sourceTotals = {};
 
       filtered.forEach(b => {
         grandTotal += b.amount;
@@ -805,49 +991,70 @@
         else membersSourceTotal += b.amount;
         if (b.status === 'Imeidhinishwa') approvedCount++;
 
-        if (!groupedByDept[b.dept]) groupedByDept[b.dept] = [];
-        groupedByDept[b.dept].push(b);
+        sourceTotals[b.source] = (sourceTotals[b.source] || 0) + b.amount;
+        if (!deptMap[b.dept]) deptMap[b.dept] = { total: 0, goals: {} };
+        deptMap[b.dept].total += b.amount;
+        if (!deptMap[b.dept].goals[b.goal]) deptMap[b.dept].goals[b.goal] = [];
+        deptMap[b.dept].goals[b.goal].push(b);
       });
 
       const tbody = document.getElementById('budgetTableBody');
       tbody.innerHTML = '';
       let deptCounter = 1;
 
-      Object.keys(groupedByDept).sort().forEach(deptName => {
-        const items = groupedByDept[deptName];
-        let deptSubtotal = 0;
+      Object.keys(deptMap).sort().forEach(deptName => {
+        const deptObj = deptMap[deptName];
+        let isFirstRowOfDept = true;
 
-        items.forEach((b, index) => {
-          deptSubtotal += b.amount;
-          let badgeClass = b.status === 'Imeidhinishwa' ? 'badge-approved' : (b.status === 'Imerudishwa' ? 'badge-rejected' : 'badge-pending');
+        Object.keys(deptObj.goals).forEach(goalName => {
+          const items = deptObj.goals[goalName];
+          let goalSubtotal = 0;
 
-          let btns = `<button class="btn btn-info" style="padding:3px 7px;font-size:10.5px;" onclick="editBudgetItem('${b.id}')">Hariri</button> `;
-          if (b.status !== 'Imeidhinishwa' || currentRole === 'it') {
-            btns += `<button class="btn btn-danger" style="padding:3px 7px;font-size:10.5px;" onclick="deleteBudgetItem('${b.id}')">Futa</button> `;
-          }
-          if ((currentRole === 'mchungaji' || currentRole === 'it') && b.status === 'Inasubiri') {
-            btns += `<br><button class="btn btn-success" style="padding:3px 7px;font-size:10.5px;margin-top:3px;" onclick="updateBudgetStatus('${b.id}', 'Imeidhinishwa')">Idhinisha</button> <button class="btn btn-gold" style="padding:3px 7px;font-size:10.5px;margin-top:3px;" onclick="updateBudgetStatus('${b.id}', 'Imerudishwa')">Rudisha</button>`;
-          }
+          items.forEach((b, gIdx) => {
+            goalSubtotal += b.amount;
+            let badgeClass = b.status === 'Imeidhinishwa' ? 'badge-approved' : (b.status === 'Imerudishwa' ? 'badge-rejected' : (b.status === 'Imethibitishwa' ? 'badge-confirmed' : (b.status === 'Inasubiri' ? 'badge-pending' : 'badge-draft')));
 
+            // Vitufe: Karani akisha-Confirm, Hariri inatoka (isipokuwa IT)
+            let btns = '';
+            if (b.status === 'Rasimu' || b.status === 'Imerudishwa' || currentRole === 'it') {
+              btns += `<button class="btn btn-info" style="padding:3px 6px;font-size:10px;" onclick="editBudgetItem('${b.id}')">Hariri</button> `;
+              btns += `<button class="btn btn-danger" style="padding:3px 6px;font-size:10px;" onclick="deleteBudgetItem('${b.id}')">Futa</button> `;
+            }
+            if ((currentRole === 'mchungaji' || currentRole === 'it') && b.status === 'Inasubiri') {
+              btns += `<br><button class="btn btn-success" style="padding:3px 6px;font-size:10px;margin-top:3px;" onclick="updateBudgetStatus('${b.id}', 'Imeidhinishwa')">Idhinisha</button> <button class="btn btn-gold" style="padding:3px 6px;font-size:10px;margin-top:3px;" onclick="updateBudgetStatus('${b.id}', 'Imerudishwa')">Rudisha</button>`;
+            }
+
+            tbody.innerHTML += `
+              <tr>
+                <td style="text-align:center;">${isFirstRowOfDept ? '<strong>' + deptCounter + '</strong>' : ''}</td>
+                <td>${isFirstRowOfDept ? '<strong>' + deptName + '</strong><br><small style="color:var(--text-muted);">(' + b.church + ')</small>' : ''}</td>
+                <td>${gIdx === 0 ? '<strong>' + goalName + '</strong>' : ''}</td>
+                <td>${b.need}</td>
+                <td>${b.costDesc}</td>
+                <td style="text-align:right;"><strong>${b.amount.toLocaleString('en-US', {minimumFractionDigits: 2})}</strong></td>
+                <td>${b.source}</td>
+                <td>${b.supervisor}</td>
+                <td class="no-print"><span class="badge ${badgeClass}">${b.status}</span><div style="margin-top:3px;">${btns}</div></td>
+              </tr>
+            `;
+            isFirstRowOfDept = false;
+          });
+
+          // JUMLA YA LENGO HUSIKA
           tbody.innerHTML += `
-            <tr>
-              <td style="text-align:center;">${index === 0 ? '<strong>' + deptCounter + '</strong>' : ''}</td>
-              <td>${index === 0 ? '<strong>' + deptName + '</strong><br><small style="color:var(--text-muted);">(' + b.church + ')</small>' : ''}</td>
-              <td>${b.goal}</td>
-              <td>${b.need}</td>
-              <td>${b.costDesc}</td>
-              <td style="text-align:right;"><strong>${b.amount.toLocaleString('en-US', {minimumFractionDigits: 2})}</strong></td>
-              <td>${b.source}</td>
-              <td>${b.supervisor}</td>
-              <td class="no-print"><span class="badge ${badgeClass}">${b.status}</span><br><div style="margin-top:4px;">${btns}</div></td>
+            <tr class="goal-total-row">
+              <td colspan="5" style="text-align:right;">Jumla kwa lengo: ${goalName}</td>
+              <td style="text-align:right;">${goalSubtotal.toLocaleString('en-US', {minimumFractionDigits: 2})}</td>
+              <td colspan="3"></td>
             </tr>
           `;
         });
 
+        // JUMLA NDOGO YA OFISI / IDARA
         tbody.innerHTML += `
           <tr class="subtotal-row">
             <td colspan="5" style="text-align:right;">JUMLA NDOGO: ${deptName.toUpperCase()}</td>
-            <td style="text-align:right;">${deptSubtotal.toLocaleString('en-US', {minimumFractionDigits: 2})}</td>
+            <td style="text-align:right;">${deptObj.total.toLocaleString('en-US', {minimumFractionDigits: 2})}</td>
             <td colspan="3"></td>
           </tr>
         `;
@@ -863,13 +1070,62 @@
           </tr>
         `;
       } else {
-        tbody.innerHTML = `<tr><td colspan="9" style="text-align:center; padding:20px;">Hakuna vipengele vya bajeti vilivyoingizwa bado. Bofya "+ Andaa Kipengele" kuanza.</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="9" style="text-align:center; padding:20px;">Hakuna vipengele vya bajeti vilivyoingizwa. Bofya "+ Andaa Bajeti" kuanza.</td></tr>`;
       }
 
+      // KPI Cards & Muhtasari wa Juu
       document.getElementById('kpiTotal').textContent = grandTotal.toLocaleString();
       document.getElementById('kpiChurchBudget').textContent = churchSourceTotal.toLocaleString();
       document.getElementById('kpiMembersBudget').textContent = membersSourceTotal.toLocaleString();
       document.getElementById('kpiApprovedCount').textContent = approvedCount;
+
+      document.getElementById('topSummaryText').innerHTML = `
+        <span>&#9679; <strong>Jumla Kuu:</strong> TZS ${grandTotal.toLocaleString('en-US', {minimumFractionDigits: 2})}</span>
+        <span>&#9679; <strong>Ofisi/Idara Zilizopangwa:</strong> ${Object.keys(deptMap).length}</span>
+        <span>&#9679; <strong>Jumla ya Mahitaji:</strong> ${filtered.length}</span>
+        <span>&#9679; <strong>Zilizoidhinishwa:</strong> ${approvedCount}</span>
+      `;
+
+      // Jedwali la Uchambuzi wa Chini (Idara & Vyanzo vya Pato)
+      const deptSumBody = document.getElementById('deptSummaryBody');
+      deptSumBody.innerHTML = '';
+      Object.keys(deptMap).sort().forEach(d => {
+        const amt = deptMap[d].total;
+        const pct = grandTotal > 0 ? ((amt / grandTotal) * 100).toFixed(1) : 0;
+        deptSumBody.innerHTML += `<tr><td>${d}</td><td style="text-align:right;">${amt.toLocaleString('en-US', {minimumFractionDigits: 2})}</td><td style="text-align:center;"><strong>${pct}%</strong></td></tr>`;
+      });
+
+      const srcSumBody = document.getElementById('sourceSummaryBody');
+      srcSumBody.innerHTML = '';
+      Object.keys(sourceTotals).forEach(s => {
+        const amt = sourceTotals[s];
+        const pct = grandTotal > 0 ? ((amt / grandTotal) * 100).toFixed(1) : 0;
+        srcSumBody.innerHTML += `<tr><td>${s}</td><td style="text-align:right;">${amt.toLocaleString('en-US', {minimumFractionDigits: 2})}</td><td style="text-align:center;"><strong>${pct}%</strong></td></tr>`;
+      });
+
+      // Chati za Rangi Tulivu (Graphs)
+      if (typeof Chart !== 'undefined') {
+        const palette = ['#005570', '#C59B27', '#2E7D32', '#0284C7', '#6D28D9', '#D97706', '#0D9488', '#4F46E5'];
+        const ctxBar = document.getElementById('deptBarChart').getContext('2d');
+        if (barChartObj) barChartObj.destroy();
+        barChartObj = new Chart(ctxBar, {
+          type: 'bar',
+          data: {
+            labels: Object.keys(deptMap).map(k => k.substring(0, 18)),
+            datasets: [{ label: 'Bajeti ya Idara (TZS)', data: Object.values(deptMap).map(v => v.total), backgroundColor: '#005570', borderRadius: 5 }]
+          }
+        });
+
+        const ctxDonut = document.getElementById('sourceDonutChart').getContext('2d');
+        if (donutChartObj) donutChartObj.destroy();
+        donutChartObj = new Chart(ctxDonut, {
+          type: 'doughnut',
+          data: {
+            labels: Object.keys(sourceTotals),
+            datasets: [{ data: Object.values(sourceTotals), backgroundColor: palette }]
+          }
+        });
+      }
     }
 
     loadFirebaseData();
