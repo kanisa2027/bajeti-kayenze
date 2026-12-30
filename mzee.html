@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ofisi ya Mzee wa Kanisa - Mimbari, Barua & Uangalizi | SDA</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+    .tab-btn { padding: 10px 15px; border: 1px solid var(--border-color); background: var(--bg-card); color: var(--text-main); border-radius: 9px; font-weight: 600; cursor: pointer; font-size: 13px; transition: 0.2s; }
+    .tab-btn.active { background: var(--sda-teal); color: #fff; border-color: var(--sda-teal); }
+    .tab-pane { display: none; }
+    .tab-pane.active { display: block; }
+    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(205px, 1fr)); gap: 13px; }
+    .f-box label { display: block; font-size: 11.5px; font-weight: 700; color: var(--text-muted); margin-bottom: 4px; text-transform: uppercase; }
+    .f-box input, .f-box select, .f-box textarea { width: 100%; padding: 9px 12px; border: 1.5px solid var(--border-color); border-radius: 8px; background: var(--bg-body); color: var(--text-main); font-size: 13px; }
+    #toastMsg { position: fixed; bottom: 20px; right: 20px; background: #15803D; color: #fff; padding: 12px 20px; border-radius: 8px; font-weight: 600; font-size: 13.5px; box-shadow: 0 8px 20px rgba(0,0,0,0.2); display: none; z-index: 999; }
+    @media print { .no-print { display: none !important; } }
+  </style>
+</head>
+<body>
+  <div id="toastMsg"></div>
+  <div class="main-wrapper" id="mainWrapper">
+    <main class="content">
+      <div class="kpi-grid no-print">
+        <div class="kpi"><h4>&#128101; Washiriki Hai</h4><h2 id="eMem" style="color:var(--sda-teal); margin-top:4px;">0</h2></div>
+        <div class="kpi" style="border-top-color:#C59B27;"><h4>&#128176; Bajeti ya Kanisa</h4><h2 id="eBud" style="color:#C59B27; margin-top:4px;">0 TZS</h2></div>
+        <div class="kpi" style="border-top-color:#0284C7;"><h4>&#9993; Barua za Kanisa</h4><h2 id="eLetters" style="color:#0284C7; margin-top:4px;">0</h2></div>
+        <div class="kpi" style="border-top-color:#6D28D9;"><h4>&#128226; Waraka wa Mchungaji</h4><h2 id="eCirc" style="color:#6D28D9; margin-top:4px;">0</h2></div>
+      </div>
+
+      <div class="card no-print" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+        <div style="display:flex; gap:10px; align-items:center;">
+          <label><strong>Kanisa:</strong></label>
+          <select id="churchSelect" style="width:200px;" onchange="renderElderViews()"></select>
+        </div>
+        <button class="btn btn-gold" onclick="window.print()">&#128424; Chapisha Ratiba / Ripoti (PDF)</button>
+      </div>
+
+      <div class="tabs no-print">
+        <button class="tab-btn active" onclick="openETab('pulpit', this)">&#128197; 1. Mimbari, Zamu & Matangazo</button>
+        <button class="tab-btn" onclick="openETab('letters', this)">&#9993; 2. Barua za Kanisa (Ngazi ya 1)</button>
+        <button class="tab-btn" onclick="openETab('budget', this)">&#128202; 3. Bajeti & Vikao vya Baraza</button>
+        <button class="tab-btn" onclick="openETab('circulars', this)">&#128226; 4. Maagizo ya Mchungaji</button>
+      </div>
+      <!-- 1. RATIBA YA MIMBARI, ZAMU ZA WAZEE & MATANGAZO KWENDA INBOX YA KARANI -->
+      <div id="etab-pulpit" class="tab-pane active">
+        <div class="card no-print">
+          <h3>Panga Ratiba ya Mimbari, Zamu za Wazee au Tuma Tangazo kwa Karani</h3>
+          <form id="elderPlanForm" class="form-grid">
+            <div class="f-box"><label>Aina ya Huduma / Tangazo:</label>
+              <select id="epType">
+                <option value="Ratiba ya Mhubiri wa Sabato">Ratiba ya Mhubiri wa Sabato</option>
+                <option value="Zamu ya Mzee wa Kanisa">Zamu ya Mzee wa Kanisa</option>
+                <option value="Ziara ya Wagonjwa & Washiriki">Ziara ya Wagonjwa & Washiriki</option>
+                <option value="Tangazo la Ofisi ya Wazee">Tangazo Rasmi la Ofisi ya Wazee</option>
+              </select>
+            </div>
+            <div class="f-box"><label>Tarehe:</label><input type="date" id="epDate" required></div>
+            <div class="f-box"><label>Mhusika / Kichwa:</label><input type="text" id="epPerson" placeholder="Jina la Mhubiri / Kichwa cha Tangazo" required></div>
+            <div class="f-box"><label>Maelezo Kamili:</label><input type="text" id="epNotes" placeholder="Maelezo ya huduma au tangazo" required></div>
+            <div class="f-box" style="display:flex; align-items:end;"><button type="submit" class="btn btn-teal" style="width:100%; justify-content:center;">&#128228; Hifadhi & Tuma kwa Karani</button></div>
+          </form>
+        </div>
+        <div class="card" style="overflow-x:auto;">
+          <h3>Ratiba Rasmi na Matangazo ya Ofisi ya Mzee wa Kanisa</h3>
+          <table><thead><tr><th>Tarehe</th><th>Aina</th><th>Mhusika / Kichwa</th><th>Maelezo</th><th class="no-print">Futa</th></tr></thead><tbody id="epBody"></tbody></table>
+        </div>
+      </div>
+
+      <!-- 2. BARUA ZA KANISA (UTHIBITISHO WA NGAZI YA KWANZA KABLA YA MCHUNGAJI) -->
+      <div id="etab-letters" class="tab-pane">
+        <div class="card" style="overflow-x:auto;">
+          <h3>&#9993; Barua Rasmi Zilizoandaliwa na Karani (Uthibitisho wa Mzee Kiongozi)</h3>
+          <table>
+            <thead><tr><th>Tarehe</th><th>Kumb. Na.</th><th>Kwenda Kwa</th><th>Kichwa (YAH)</th><th>Hali</th><th class="no-print">Soma & Weka Maoni</th></tr></thead>
+            <tbody id="eLettersBody"></tbody>
+          </table>
+          <div id="eLetterPreview" style="margin-top:14px;"></div>
+        </div>
+      </div>
+      <!-- 3. BAJETI & MUHTASARI WA VIKAO -->
+      <div id="etab-budget" class="tab-pane">
+        <div class="card" style="overflow-x:auto;">
+          <h3>Muhtasari wa Bajeti ya Kanisa</h3>
+          <table><thead><tr><th>Ofisi / Idara</th><th>Lengo</th><th>Hitaji</th><th>Kiasi (TZS)</th><th>Hali</th></tr></thead><tbody id="eBudBody"></tbody></table>
+        </div>
+        <div class="card" style="overflow-x:auto;">
+          <h3>Kumbukumbu za Vikao vya Baraza la Kanisa</h3>
+          <table><thead><tr><th>Kikao Na.</th><th>Aina</th><th>Tarehe</th><th>Mwenyekiti</th><th class="no-print">Soma</th></tr></thead><tbody id="eMinBody"></tbody></table>
+          <div id="eMinPreview" style="margin-top:12px;"></div>
+        </div>
+      </div>
+
+      <!-- 4. WARAKA WA MCHUNGAJI -->
+      <div id="etab-circulars" class="tab-pane">
+        <div class="card">
+          <h3>Matangazo na Maagizo Kutoka Ofisi ya Mchungaji wa Mtaa</h3>
+          <div id="eCircFeed"></div>
+        </div>
+      </div>
+    </main>
+  </div>
+  <script src="app.js"></script>
+  <script>
+    const user = checkAuth(['mzee']);
+    buildShell(user, "Ofisi ya Mzee wa Kanisa", `Kanisa la ${user.church} • Uongozi wa Kiroho, Barua & Baraza`);
+    let allDocs = [], allBudgets = [];
+
+    function notify(msg) {
+      const t = document.getElementById('toastMsg');
+      t.textContent = msg; t.style.display = 'block';
+      setTimeout(() => { t.style.display = 'none'; }, 3500);
+    }
+
+    function openETab(name, btn) {
+      document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById('etab-' + name).classList.add('active');
+      btn.classList.add('active');
+    }
+
+    async function init() {
+      const dists = await fetchDistricts(user.token);
+      const chSel = document.getElementById('churchSelect');
+      if (user.church && user.church !== 'ALL') {
+        chSel.innerHTML = `<option value="${user.church}">${user.church}</option>`;
+        chSel.disabled = true;
+      } else {
+        (dists[user.district] || Object.values(dists).flat()).forEach(c => chSel.innerHTML += `<option value="${c}">${c}</option>`);
+      }
+      await loadElderData();
+    }
+
+    async function loadElderData() {
+      const res = await fetch(`${BASE_DB}/budgets?pageSize=500`, { headers: { 'Authorization': 'Bearer ' + user.token } });
+      if (res.status === 401) { alert("Muda wa kikao umeisha. Ingia tena."); logout(); return; }
+      const json = await res.json();
+      allDocs = []; allBudgets = [];
+      if (json.documents) {
+        json.documents.forEach(doc => {
+          const id = doc.name.split('/').pop(), f = doc.fields || {};
+          if (f.recordType) {
+            allDocs.push({ id, recordType: f.recordType.stringValue, district: f.district?.stringValue || '', church: f.church?.stringValue || '', c1: f.c1?.stringValue || '', c2: f.c2?.stringValue || '', c3: f.c3?.stringValue || '', c4: f.c4?.stringValue || '', c5: f.c5?.stringValue || '', c6: f.c6?.stringValue || '', bodyHtml: f.bodyHtml?.stringValue || '' });
+          } else if (f.dept) {
+            allBudgets.push({ id, church: f.church?.stringValue || '', dept: f.dept?.stringValue || '', goal: f.goal?.stringValue || '', need: f.need?.stringValue || '', amount: Number(f.amount?.doubleValue || f.amount?.integerValue || 0), status: f.status?.stringValue || '' });
+          }
+        });
+      }
+      renderElderViews();
+    }
+    function renderElderViews() {
+      const ch = document.getElementById('churchSelect').value;
+      const mems = allDocs.filter(d => d.recordType === 'member' && d.church === ch && d.c6 === 'Hai');
+      const buds = allBudgets.filter(b => b.church === ch);
+      const mins = allDocs.filter(d => d.recordType === 'minute' && d.church === ch);
+      const circs = allDocs.filter(d => d.recordType === 'pastor_circular' && d.district === user.district);
+      const plans = allDocs.filter(d => d.recordType === 'elder_plan' && d.church === ch);
+      const letters = allDocs.filter(d => d.recordType === 'official_letter' && d.church === ch);
+
+      document.getElementById('eMem').textContent = mems.length;
+      document.getElementById('eBud').textContent = buds.reduce((s, b) => s + b.amount, 0).toLocaleString() + " TZS";
+      document.getElementById('eLetters').textContent = letters.length;
+      document.getElementById('eCirc').textContent = circs.length;
+
+      document.getElementById('epBody').innerHTML = plans.map(p => `<tr><td>${p.c1}</td><td><strong>${p.c2}</strong></td><td>${p.c3}</td><td>${p.c4}</td><td class="no-print"><button class="btn btn-red" style="padding:2px 6px;" onclick="delElderDoc('${p.id}')">X</button></td></tr>`).join('') || `<tr><td colspan="5" style="text-align:center;">Hakuna ratiba bado.</td></tr>`;
+
+      document.getElementById('eLettersBody').innerHTML = letters.map(l => `
+        <tr>
+          <td>${l.c5}</td><td><strong>${l.c1}</strong></td><td>${l.c2}</td><td>${l.c3}</td><td><strong>${l.c6}</strong></td>
+          <td class="no-print">
+            <button class="btn btn-teal" style="padding:2px 7px;font-size:11px;" onclick="readElderLetter('${l.id}')">&#128065; Soma</button>
+            <button class="btn btn-green" style="padding:2px 7px;font-size:11px;" onclick="endorseByElder('${l.id}')">&#9989; Weka Maoni (Ngazi 1)</button>
+          </td>
+        </tr>`).join('') || `<tr><td colspan="6" style="text-align:center;">Hakuna barua iliyoandaliwa bado.</td></tr>`;
+
+      document.getElementById('eBudBody').innerHTML = buds.map(b => `<tr><td>${b.dept}</td><td>${b.goal}</td><td>${b.need}</td><td style="text-align:right;">${b.amount.toLocaleString()}</td><td><strong>${b.status}</strong></td></tr>`).join('') || `<tr><td colspan="5" style="text-align:center;">Hakuna bajeti bado.</td></tr>`;
+      document.getElementById('eMinBody').innerHTML = mins.map(m => `<tr><td><strong>${m.c1}</strong></td><td>${m.c2}</td><td>${m.c3}</td><td>${m.c4}</td><td class="no-print"><button class="btn btn-teal" style="padding:2px 7px;font-size:11px;" onclick="document.getElementById('eMinPreview').innerHTML=allDocs.find(x=>x.id=='${m.id}').bodyHtml">Soma</button></td></tr>`).join('') || `<tr><td colspan="5" style="text-align:center;">Hakuna muhtasari bado.</td></tr>`;
+      document.getElementById('eCircFeed').innerHTML = circs.map(c => `<div style="border-left:4px solid var(--sda-gold);padding:12px;margin-bottom:10px;background:var(--bg-body);border-radius:6px;"><strong>${c.c1}</strong> (${c.c3})<div style="margin-top:6px;">${c.bodyHtml}</div></div>`).join('') || `<p>Hakuna tangazo jipya kutoka kwa Mchungaji.</p>`;
+    }
+
+    function readElderLetter(id) {
+      const d = allDocs.find(x => x.id === id); if (!d) return;
+      const cleanHtml = (d.bodyHtml || '').replace(/<!--META:.*?-->/, '');
+      document.getElementById('eLetterPreview').innerHTML = `<div style="border:1.5px solid var(--sda-teal);border-radius:8px;padding:15px;background:var(--bg-body);"><h4 style="color:var(--sda-teal);margin-bottom:6px;">BARUA: ${d.c1} — YAH: ${d.c3}</h4><div>${cleanHtml}</div></div>`;
+    }
+
+    async function endorseByElder(id) {
+      const d = allDocs.find(x => x.id === id); if (!d) return;
+      const note = prompt("Andika maoni ya uthibitisho wa Mzee Kiongozi / Baraza la Kanisa:", "Imepitishwa na Baraza la Kanisa");
+      if (note === null) return;
+      const match = (d.bodyHtml || '').match(/<!--META:(.*?)-->/);
+      const cleanHtml = (d.bodyHtml || '').replace(/<!--META:.*?-->/, '');
+      const meta = match ? JSON.parse(match[1]) : {};
+      meta.elderNote = note.trim();
+
+      await fetch(`${BASE_DB}/budgets/${id}?updateMask.fieldPaths=bodyHtml`, {
+        method: 'PATCH', headers: { 'Authorization': 'Bearer ' + user.token, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ fields: { bodyHtml: { stringValue: `${cleanHtml}<!--META:${JSON.stringify(meta)}-->` } } })
+      });
+      notify("Maoni ya Mzee wa Kanisa yamehifadhiwa kwenye barua!"); await loadElderData();
+    }
+
+    document.getElementById('elderPlanForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const ch = document.getElementById('churchSelect').value;
+      await fetch(`${BASE_DB}/budgets`, {
+        method: 'POST', headers: { 'Authorization': 'Bearer ' + user.token, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ fields: { recordType: { stringValue: "elder_plan" }, district: { stringValue: user.district }, church: { stringValue: ch }, c1: { stringValue: document.getElementById('epDate').value }, c2: { stringValue: document.getElementById('epType').value }, c3: { stringValue: document.getElementById('epPerson').value.trim() }, c4: { stringValue: document.getElementById('epNotes').value.trim() } } })
+      });
+      e.target.reset(); notify("Ratiba / Tangazo limetumwa kwenye Inbox ya Karani!"); await loadElderData();
+    });
+
+    async function delElderDoc(id) {
+      if (!confirm("Futa ratiba hii?")) return;
+      await fetch(`${BASE_DB}/budgets/${id}`, { method: 'DELETE', headers: { 'Authorization': 'Bearer ' + user.token } });
+      await loadElderData();
+    }
+
+    init();
+  </script>
+</body>
+</html>
