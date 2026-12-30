@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ofisi ya Mweka Hazina - Fedha & Kitabu cha Bajeti | SDA</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://jsdelivr.net" defer></script>
+  <style>
+    .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+    .tab-btn { padding: 10px 15px; border: 1px solid var(--border-color); background: var(--bg-card); color: var(--text-main); border-radius: 9px; font-weight: 600; cursor: pointer; font-size: 13px; transition: 0.2s; }
+    .tab-btn.active { background: var(--sda-teal); color: #fff; border-color: var(--sda-teal); }
+    .tab-pane { display: none; }
+    .tab-pane.active { display: block; }
+    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr)); gap: 12px; }
+    .f-box label { display: block; font-size: 11.5px; font-weight: 700; color: var(--text-muted); margin-bottom: 4px; text-transform: uppercase; }
+    .f-box input, .f-box select { width: 100%; padding: 9px 12px; border: 1.5px solid var(--border-color); border-radius: 8px; background: var(--bg-body); color: var(--text-main); font-size: 13px; }
+
+    /* Kitabu cha Bajeti A4 */
+    .book-stage { background: #E2E8F0; padding: 20px; border-radius: 10px; margin-top: 15px; }
+    .a4-page { background: #FFFFFF; color: #04254E; max-width: 210mm; min-height: 285mm; margin: 0 auto 20px; padding: 20mm 16mm; box-shadow: 0 10px 25px rgba(0,0,0,0.14); position: relative; }
+    .cover-front, .cover-back { padding: 0 !important; display: flex; flex-direction: column; justify-content: space-between; text-align: center; overflow: hidden; border: 2px solid #04254E; }
+    .cover-wave-top { height: 55px; background: linear-gradient(135deg, #04254E 65%, #0A407A 100%); border-bottom: 6px solid #D4AF37; border-radius: 0 0 50% 50% / 0 0 26px 26px; }
+    .cover-wave-bottom { background: linear-gradient(135deg, #04254E 0%, #073366 100%); border-top: 6px solid #D4AF37; border-radius: 50% 50% 0 0 / 24px 24px 0 0; padding: 18px 25px 22px; color: #FFFFFF; }
+    .cover-header-row { display: flex; justify-content: space-between; align-items: center; padding: 0 26px; gap: 12px; }
+    .cover-church-box { flex: 1; border-left: 2.5px solid #D4AF37; border-right: 2.5px solid #D4AF37; padding: 6px 14px; }
+    .cover-banner-box { background: #04254E; border: 4px solid #D4AF37; border-radius: 22px; margin: 12px 28px; padding: 18px 14px; box-shadow: 0 8px 18px rgba(4,37,78,0.22); }
+    .cover-ribbon { background: #04254E; border-top: 3.5px solid #D4AF37; border-bottom: 3.5px solid #D4AF37; color: #FFFFFF; font-size: 30px; font-weight: 900; letter-spacing: 3px; padding: 7px 42px; display: inline-block; margin: 6px auto 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.18); }
+    .a4-page table { width: 100%; border-collapse: collapse; font-size: 11px; margin-top: 10px; }
+    .a4-page th, .a4-page td { border: 1px solid #94A3B8; padding: 5px 7px; color: #0F172A; }
+    .a4-page th { background: #04254E; color: #FFFFFF; }
+
+    #toastMsg { position: fixed; bottom: 20px; right: 20px; background: #15803D; color: #fff; padding: 12px 20px; border-radius: 8px; font-weight: 600; font-size: 13.5px; box-shadow: 0 8px 20px rgba(0,0,0,0.2); display: none; z-index: 999; }
+    @media print {
+      body * { visibility: hidden; }
+      #bookPrintContainer, #bookPrintContainer * { visibility: visible; }
+      #bookPrintContainer { position: absolute; left: 0; top: 0; width: 100%; background: none; padding: 0; }
+      .a4-page { box-shadow: none; margin: 0; page-break-after: always; }
+    }
+  </style>
+</head>
+<body>
+  <div id="toastMsg"></div>
+  <div class="main-wrapper" id="mainWrapper">
+    <main class="content">
+      <div class="kpi-grid no-print">
+        <div class="kpi"><h4>&#128176; Bajeti Iliyoidhinishwa</h4><h2 id="tBudApp" style="color:var(--sda-teal); margin-top:4px;">0 TZS</h2></div>
+        <div class="kpi" style="border-top-color:#15803D;"><h4>&#128200; Mapato (Cash In)</h4><h2 id="tCashIn" style="color:#15803D; margin-top:4px;">0 TZS</h2></div>
+        <div class="kpi" style="border-top-color:#B91C1C;"><h4>&#128184; Matumizi (Cash Out)</h4><h2 id="tCashOut" style="color:#B91C1C; margin-top:4px;">0 TZS</h2></div>
+        <div class="kpi" style="border-top-color:#C59B27;"><h4>&#127974; Salio Halisi</h4><h2 id="tBalance" style="color:#C59B27; margin-top:4px;">0 TZS</h2></div>
+      </div>
+
+      <div class="card no-print" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+        <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
+          <label><strong>Kanisa:</strong></label>
+          <select id="churchSelect" style="width:200px;" onchange="renderTreasurerViews()"></select>
+          <label><strong>Mwaka:</strong></label>
+          <input type="number" id="yearSelect" value="2026" style="width:90px;" onchange="renderTreasurerViews()">
+        </div>
+        <div style="display:flex; gap:8px;">
+          <button class="btn btn-gold" onclick="window.print()">&#128424; Print / PDF</button>
+          <button class="btn btn-teal" onclick="exportCashExcel()">&#128202; Excel</button>
+        </div>
+      </div>
+
+      <div class="tabs no-print">
+        <button class="tab-btn active" onclick="openTTab('cashbook', this)">&#128176; 1. Kitabu cha Fedha (Cashbook)</button>
+        <button class="tab-btn" onclick="openTTab('execution', this)">&#128202; 2. Bajeti Iliyoidhinishwa</button>
+        <button class="tab-btn" onclick="openTTab('book', this)">&#128214; 3. Kitabu cha Bajeti A4 (Kava)</button>
+        <button class="tab-btn" onclick="openTTab('circulars', this)">&#128226; 4. Matangazo ya Mchungaji</button>
+      </div>
+      <!-- 1. KITABU CHA FEDHA (CASHBOOK) -->
+      <div id="ttab-cashbook" class="tab-pane active">
+        <div class="card no-print">
+          <h3>Rekodi Muamala wa Fedha (Mapato ya Sabato au Malipo ya Bajeti)</h3>
+          <form id="cashForm" class="form-grid">
+            <div class="f-box"><label>Aina ya Muamala:</label>
+              <select id="cType"><option value="MAPATO">MAPATO (Cash In)</option><option value="MATUMIZI">MATUMIZI (Cash Out)</option></select>
+            </div>
+            <div class="f-box"><label>Kipengele / Idara:</label>
+              <select id="cCat">
+                <option value="Zaka (100% Konferensi)">Zaka (100% Konferensi)</option>
+                <option value="Sadaka za Kawaida (42% Kanisa / 58% Konf)">Sadaka za Kawaida (42% / 58%)</option>
+                <option value="Sadaka za Maendeleo / Ujenzi (100% Kanisa)">Sadaka za Maendeleo / Ujenzi</option>
+                <option value="Malipo ya Bajeti ya Idara">Malipo ya Bajeti ya Idara</option>
+                <option value="Matengenezo & Uendeshaji">Matengenezo & Uendeshaji</option>
+              </select>
+            </div>
+            <div class="f-box"><label>Maelezo / Risiti Na.:</label><input type="text" id="cDesc" placeholder="Risiti Na. 045 • Sabato" required></div>
+            <div class="f-box"><label>Kiasi (TZS):</label><input type="number" id="cAmount" placeholder="Mfano: 450000" required></div>
+            <div class="f-box"><label>Tarehe:</label><input type="date" id="cDate" required></div>
+            <div class="f-box" style="display:flex; align-items:end;"><button type="submit" class="btn btn-teal" style="width:100%; justify-content:center;">&#128190; Hifadhi Muamala</button></div>
+          </form>
+        </div>
+
+        <div class="card" style="overflow-x:auto;">
+          <h3>Daftari la Fedha (Cashbook)</h3>
+          <table id="cashTable">
+            <thead><tr><th>Tarehe</th><th>Aina</th><th>Kipengele</th><th>Maelezo / Risiti</th><th>Kiasi (TZS)</th><th class="no-print">Futa</th></tr></thead>
+            <tbody id="cashBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 2. BAJETI ILIYOPITISHWA -->
+      <div id="ttab-execution" class="tab-pane">
+        <div class="card" style="overflow-x:auto;">
+          <h3>Orodha ya Vipengele vya Bajeti Vilivyoidhinishwa na Mchungaji</h3>
+          <table>
+            <thead><tr><th>Ofisi / Idara</th><th>Lengo</th><th>Hitaji</th><th>Gharama</th><th>Kiasi (TZS)</th><th>Chanzo</th></tr></thead>
+            <tbody id="tBudBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 3. KITABU CHA BAJETI A4 (CHENYE KAVA LA OFISI YA MWEKA HAZINA) -->
+      <div id="ttab-book" class="tab-pane">
+        <div class="card no-print" style="display:flex; justify-content:space-between; align-items:center;">
+          <h3>Kitabu Rasmi cha Bajeti ya Kanisa (A4)</h3>
+          <button class="btn btn-gold" onclick="window.print()">&#128424; Chapisha Kitabu A4 / Pakua PDF</button>
+        </div>
+        <div class="book-stage" id="bookPrintContainer"></div>
+      </div>
+
+      <!-- 4. MATANGAZO YA MCHUNGAJI -->
+      <div id="ttab-circulars" class="tab-pane">
+        <div class="card">
+          <h3>Matangazo na Maagizo Kutoka Ofisi ya Mchungaji wa Mtaa</h3>
+          <div id="tCircFeed"></div>
+        </div>
+      </div>
+    </main>
+  </div>
+  <script src="app.js"></script>
+  <script>
+    const user = checkAuth(['mhazini']);
+    buildShell(user, "Ofisi ya Mweka Hazina", `Kanisa la ${user.church} • Fedha, Zaka, Sadaka & Kitabu cha Bajeti`);
+    let cashDocs = [], approvedBudgets = [], circularsList = [];
+
+    function notify(msg) {
+      const t = document.getElementById('toastMsg');
+      t.textContent = msg; t.style.display = 'block';
+      setTimeout(() => { t.style.display = 'none'; }, 3500);
+    }
+
+    function openTTab(name, btn) {
+      document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById('ttab-' + name).classList.add('active');
+      btn.classList.add('active');
+      if (name === 'book') buildTreasurerA4Book();
+    }
+
+    async function init() {
+      const dists = await fetchDistricts(user.token);
+      const chSel = document.getElementById('churchSelect');
+      if (user.church && user.church !== 'ALL') {
+        chSel.innerHTML = `<option value="${user.church}">${user.church}</option>`;
+        chSel.disabled = true;
+      } else {
+        (dists[user.district] || Object.values(dists).flat()).forEach(c => chSel.innerHTML += `<option value="${c}">${c}</option>`);
+      }
+      await loadTreasurerData();
+    }
+
+    async function loadTreasurerData() {
+      const res = await fetch(`${BASE_DB}/budgets?pageSize=500`, { headers: { 'Authorization': 'Bearer ' + user.token } });
+      if (res.status === 401) { alert("Muda wa kikao umeisha. Ingia tena."); logout(); return; }
+      const json = await res.json();
+      cashDocs = []; approvedBudgets = []; circularsList = [];
+
+      if (json.documents) {
+        json.documents.forEach(doc => {
+          const id = doc.name.split('/').pop(), f = doc.fields || {};
+          if (f.recordType && f.recordType.stringValue === 'treasurer_tx') {
+            cashDocs.push({ id, church: f.church?.stringValue || '', c1: f.c1?.stringValue || '', c2: f.c2?.stringValue || '', c3: f.c3?.stringValue || '', c4: Number(f.c4?.stringValue || 0), c5: f.c5?.stringValue || '' });
+          } else if (f.recordType && f.recordType.stringValue === 'pastor_circular' && f.district?.stringValue === user.district) {
+            circularsList.push({ id, c1: f.c1?.stringValue || '', c3: f.c3?.stringValue || '', bodyHtml: f.bodyHtml?.stringValue || '' });
+          } else if (f.dept && f.status?.stringValue === 'Imeidhinishwa') {
+            approvedBudgets.push({ id, church: f.church?.stringValue || '', year: f.year?.stringValue || '2026', dept: f.dept?.stringValue || '', goal: f.goal?.stringValue || '', need: f.need?.stringValue || '', costDesc: f.costDesc?.stringValue || '', amount: Number(f.amount?.doubleValue || f.amount?.integerValue || 0), source: f.source?.stringValue || '' });
+          }
+        });
+      }
+      renderTreasurerViews();
+    }
+
+    function renderTreasurerViews() {
+      const ch = document.getElementById('churchSelect').value;
+      const yr = document.getElementById('yearSelect').value;
+      const txs = cashDocs.filter(x => x.church === ch);
+      const buds = approvedBudgets.filter(b => b.church === ch && b.year === yr);
+
+      const totIn = txs.filter(x => x.c1 === 'MAPATO').reduce((s, x) => s + x.c4, 0);
+      const totOut = txs.filter(x => x.c1 === 'MATUMIZI').reduce((s, x) => s + x.c4, 0);
+      const budSum = buds.reduce((s, b) => s + b.amount, 0);
+
+      document.getElementById('tBudApp').textContent = budSum.toLocaleString() + " TZS";
+      document.getElementById('tCashIn').textContent = totIn.toLocaleString() + " TZS";
+      document.getElementById('tCashOut').textContent = totOut.toLocaleString() + " TZS";
+      document.getElementById('tBalance').textContent = (totIn - totOut).toLocaleString() + " TZS";
+
+      document.getElementById('cashBody').innerHTML = txs.map(t => `
+        <tr>
+          <td>${t.c5}</td>
+          <td><strong style="color:${t.c1==='MAPATO'?'#15803D':'#B91C1C'}">${t.c1}</strong></td>
+          <td>${t.c2}</td><td>${t.c3}</td>
+          <td style="text-align:right;"><strong>${t.c4.toLocaleString()}</strong></td>
+          <td class="no-print"><button class="btn btn-red" style="padding:2px 6px;" onclick="delTx('${t.id}')">X</button></td>
+        </tr>`).join('') || `<tr><td colspan="6" style="text-align:center;">Hakuna muamala uliorekodiwa bado.</td></tr>`;
+
+      document.getElementById('tBudBody').innerHTML = buds.map(b => `
+        <tr><td><strong>${b.dept}</strong></td><td>${b.goal}</td><td>${b.need}</td><td>${b.costDesc}</td><td style="text-align:right;"><strong>${b.amount.toLocaleString()}</strong></td><td>${b.source}</td></tr>`).join('') || `<tr><td colspan="6" style="text-align:center;">Hakuna bajeti iliyoidhinishwa bado.</td></tr>`;
+
+      document.getElementById('tCircFeed').innerHTML = circularsList.map(c => `<div style="border-left:4px solid var(--sda-gold);padding:12px;margin-bottom:10px;background:var(--bg-body);border-radius:6px;"><strong>${c.c1}</strong> (${c.c3})<div style="margin-top:6px;">${c.bodyHtml}</div></div>`).join('') || `<p>Hakuna tangazo jipya kutoka kwa Mchungaji.</p>`;
+      buildTreasurerA4Book();
+    }
+    function buildTreasurerA4Book() {
+      const ch = document.getElementById('churchSelect').value;
+      const yr = document.getElementById('yearSelect').value;
+      const items = approvedBudgets.filter(b => b.church === ch && b.year === yr);
+      const grand = items.reduce((s, b) => s + b.amount, 0);
+
+      let html = `
+        <div class="a4-page cover-front">
+          <div class="cover-wave-top"></div>
+          <div style="padding: 8px 15px 0;">
+            <h2 style="font-family: Georgia, serif; font-size: 23px; font-weight: 900; color: #04254E; line-height: 1.25;">KANISA LA WAADVENTISTA<br>WA SABATO</h2>
+            <div style="height: 3px; background: #D4AF37; width: 65%; margin: 8px auto 14px;"></div>
+            <div class="cover-header-row">
+              <div style="width: 95px; text-align: center;"><img src="logo.png" alt="SDA Logo" style="width: 82px; height: 82px; object-fit: contain;"></div>
+              <div class="cover-church-box">
+                <div style="font-size: 13px; font-weight: 800; color: #04254E;">JINA LA KANISA:</div>
+                <div style="height: 2px; background: #04254E; margin: 6px 0;"></div>
+                <div style="font-size: 17px; font-weight: 900; color: #04254E;">KANISA LA ${ch.toUpperCase()}</div>
+              </div>
+              <div style="width: 105px; text-align: center;">
+                <svg width="86" height="62" viewBox="0 0 100 72" xmlns="http://w3.org">
+                  <rect x="62" y="34" width="7" height="22" fill="#04254E"/><rect x="72" y="26" width="7" height="30" fill="#04254E"/><rect x="82" y="18" width="7" height="38" fill="#04254E"/>
+                  <path d="M52 44 Q72 28 92 10" stroke="#04254E" stroke-width="3.5" fill="none"/><polygon points="94,8 85,10 91,17" fill="#04254E"/>
+                  <ellipse cx="26" cy="24" rx="11" ry="4" fill="#D4AF37" stroke="#9A7B1C"/><path d="M15 24 v26 c0 3 22 3 22 0 v-26" fill="#E5C158" stroke="#9A7B1C"/>
+                  <ellipse cx="44" cy="36" rx="10" ry="3.5" fill="#D4AF37" stroke="#9A7B1C"/><path d="M34 36 v16 c0 2.5 20 2.5 20 0 v-16" fill="#E5C158" stroke="#9A7B1C"/>
+                  <path d="M22 54 Q45 48 56 58 Q68 48 92 54 L92 64 Q68 58 56 67 Q45 58 22 64 Z" fill="#FFFFFF" stroke="#04254E" stroke-width="2"/>
+                </svg>
+                <div style="font-size: 9.5px; font-weight: 900; color: #04254E; line-height: 1.1;">IDARA YA FEDHA</div>
+                <div style="font-size: 7.5px; font-weight: 700; color: #0A407A;">OFISI YA MWEKA HAZINA</div>
+              </div>
+            </div>
+          </div>
+          <div>
+            <div class="cover-banner-box">
+              <div style="font-family: Georgia, serif; font-size: 32px; font-weight: 900; color: #FFFFFF; line-height: 1.15;">KITABU CHA BAJETI</div>
+              <div style="font-family: Georgia, serif; font-size: 36px; font-weight: 900; color: #FACC15; line-height: 1.15; margin-top: 4px;">YA KANISA</div>
+            </div>
+            <div class="cover-ribbon">MWAKA ${yr}</div>
+            <div style="font-family: Georgia, serif; font-size: 18px; font-weight: 900; color: #04254E; margin-top: 4px;">MAKADIRIO YA MAPATO NA MATUMIZI</div>
+            <div style="font-size: 13px; font-weight: 700; color: #B48A1E; margin-top: 4px;">JUMLA KUU: TZS ${grand.toLocaleString('en-US', { minimumFractionDigits: 2 })}</div>
+          </div>
+          <div style="padding: 0 20px;">
+            <svg width="100%" height="150" viewBox="0 0 600 175" xmlns="http://w3.org">
+              <defs><linearGradient id="skyWave" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#DBEAFE" stop-opacity="0.7"/><stop offset="100%" stop-color="#EFF6FF" stop-opacity="0.2"/></linearGradient><linearGradient id="barBlue" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#1D4ED8"/><stop offset="100%" stop-color="#04254E"/></linearGradient></defs>
+              <path d="M0 65 Q200 125 600 35 L600 175 L0 175 Z" fill="url(#skyWave)"/>
+              <rect x="255" y="105" width="24" height="45" rx="2" fill="url(#barBlue)"/><rect x="290" y="92" width="24" height="58" rx="2" fill="url(#barBlue)"/>
+              <rect x="325" y="78" width="24" height="72" rx="2" fill="url(#barBlue)"/><rect x="360" y="62" width="24" height="88" rx="2" fill="url(#barBlue)"/>
+              <rect x="395" y="46" width="24" height="104" rx="2" fill="url(#barBlue)"/><rect x="430" y="30" width="24" height="120" rx="2" fill="url(#barBlue)"/>
+              <rect x="465" y="16" width="24" height="134" rx="2" fill="url(#barBlue)"/>
+              <path d="M180 112 Q310 75 445 14" stroke="#D4AF37" stroke-width="6" fill="none"/><polygon points="458,8 434,8 446,26" fill="#D4AF37"/>
+              <path d="M35 125 L145 102 L255 122 L240 162 L145 148 L48 162 Z" fill="#1E293B"/><path d="M44 121 Q95 108 145 118 Q195 108 246 121 L234 155 Q190 144 145 153 Q100 144 54 155 Z" fill="#FEF9C3" stroke="#D97706" stroke-width="1.5"/>
+              <rect x="315" y="102" width="38" height="50" rx="4" fill="#EAB308" stroke="#A16207"/><ellipse cx="334" cy="102" rx="19" ry="5" fill="#FDE047" stroke="#A16207"/>
+              <rect x="362" y="84" width="40" height="68" rx="4" fill="#EAB308" stroke="#A16207"/><ellipse cx="382" cy="84" rx="20" ry="5.5" fill="#FDE047" stroke="#A16207"/>
+              <polygon points="445,115 535,115 555,158 430,158" fill="#334155" stroke="#0F172A" stroke-width="2"/><polygon points="452,121 528,121 533,131 448,131" fill="#CBD5E1"/>
+            </svg>
+          </div>
+          <div class="cover-wave-bottom">
+            <div style="display: flex; align-items: center; justify-content: center; gap: 12px;"><div style="height: 2.5px; background: #D4AF37; width: 65px;"></div><span style="font-size: 18px; font-weight: 900; letter-spacing: 1px;">OFISI YA MWEKA HAZINA</span><div style="height: 2.5px; background: #D4AF37; width: 65px;"></div></div>
+            <p style="font-family: Georgia, serif; font-style: italic; font-size: 15px; color: #FDE68A; margin-top: 6px;">“Fedha zetu, ni kwa ajili ya huduma ya Mungu”</p>
+          </div>
+        </div>`;
+
+      const rows = items.map((b, i) => `<tr><td style="text-align:center;">${i+1}</td><td>${b.dept}</td><td>${b.goal}</td><td>${b.need}</td><td>${b.costDesc}</td><td style="text-align:right;">${b.amount.toLocaleString()}</td><td>${b.source}</td></tr>`).join('') || `<tr><td colspan="7" style="text-align:center;">Hakuna bajeti iliyoidhinishwa bado.</td></tr>`;
+      html += `<div class="a4-page"><div style="display:flex;justify-content:space-between;align-items:center;border-bottom:3px solid #04254E;padding-bottom:8px;margin-bottom:12px;"><div><h3 style="color:#04254E;">KANISA LA ${ch.toUpperCase()}</h3><small>Makadirio ya Mapato na Matumizi — Mwaka ${yr}</small></div><strong style="color:#B48A1E;">&#128176; Ofisi ya Mweka Hazina • SDA</strong></div><table><thead><tr><th>Na.</th><th>Ofisi / Idara</th><th>Lengo</th><th>Hitaji</th><th>Gharama</th><th>Fedha (TZS)</th><th>Chanzo</th></tr></thead><tbody>${rows}<tr style="background:#E2EFEA;font-weight:bold;"><td colspan="5" style="text-align:right;">JUMLA YA KANISA LA ${ch.toUpperCase()}</td><td style="text-align:right;">${grand.toLocaleString()}</td><td></td></tr></tbody></table></div>`;
+      html += `<div class="a4-page cover-back"><div class="cover-wave-top"></div><div style="padding:20px;"><div style="display:inline-block;background:#04254E;color:#fff;padding:8px 20px;border-radius:20px;font-size:12px;font-weight:bold;border:2px solid #D4AF37;">&#128274; WARAKA RASMI WA KIFEDHA WA KANISA</div><h2 style="color:#04254E;margin-top:16px;">UTHIBITISHO NA IDHINI YA BAJETI (${yr})</h2></div><div style="text-align:left;width:82%;margin:0 auto;line-height:2.6;font-size:13.5px;color:#04254E;"><p>1. <strong>Mchungaji wa Mtaa:</strong> _______________________ Tarehe: ____________</p><p>2. <strong>Mwenyekiti wa Kamati ya Fedha:</strong> _______________________ Tarehe: ____________</p><p>3. <strong>Mweka Hazina (${user.name}):</strong> _______________________ Tarehe: ____________</p><p>4. <strong>Katibu / Karani wa Kanisa:</strong> _______________________ Tarehe: ____________</p><p>5. <strong>Mhuri Rasmi wa Kanisa:</strong></p></div><div class="cover-wave-bottom"><strong style="font-size:14px;">KANISA LA WAADVENTISTA WASABATO — ${ch.toUpperCase()}</strong><br><small style="color:#FDE68A;">Idara ya Uwakili na Fedha • Ofisi ya Mweka Hazina</small></div></div>`;
+
+      document.getElementById('bookPrintContainer').innerHTML = html;
+    }
+
+    document.getElementById('cashForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const ch = document.getElementById('churchSelect').value;
+      await fetch(`${BASE_DB}/budgets`, {
+        method: 'POST', headers: { 'Authorization': 'Bearer ' + user.token, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ fields: { recordType: { stringValue: "treasurer_tx" }, district: { stringValue: user.district }, church: { stringValue: ch }, c1: { stringValue: document.getElementById('cType').value }, c2: { stringValue: document.getElementById('cCat').value }, c3: { stringValue: document.getElementById('cDesc').value.trim() }, c4: { stringValue: document.getElementById('cAmount').value }, c5: { stringValue: document.getElementById('cDate').value } } })
+      });
+      e.target.reset(); notify("Muamala wa fedha umehifadhiwa!"); await loadTreasurerData();
+    });
+
+    async function delTx(id) {
+      if (!confirm("Futa muamala huu?")) return;
+      await fetch(`${BASE_DB}/budgets/${id}`, { method: 'DELETE', headers: { 'Authorization': 'Bearer ' + user.token } });
+      await loadTreasurerData();
+    }
+
+    function exportCashExcel() {
+      if (typeof XLSX !== 'undefined') { const wb = XLSX.utils.table_to_book(document.getElementById("cashTable"), { sheet: "Fedha" }); XLSX.writeFile(wb, `Kitabu_Fedha_${user.church}.xlsx`); }
+      else window.print();
+    }
+
+    init();
+  </script>
+</body>
+</html>
