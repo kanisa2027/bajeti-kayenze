@@ -1,24 +1,22 @@
 {
-  "name": "Mfumo wa Bajeti - Kanisa la Waadventista Wasabato",
-  "short_name": "SDA Bajeti",
-  "description": "Mfumo wa Maandalizi na Usimamizi wa Bajeti za Mitaa na Makanisa ya SDA",
+  "name": "Bajeti & Utawala wa Kanisa - SDA",
+  "short_name": "SDA Kanisa",
+  "description": "Mfumo wa Bajeti, Washiriki na Utawala wa Kanisa la Waadventista Wasabato",
   "start_url": "./index.html",
   "display": "standalone",
   "background_color": "#005570",
   "theme_color": "#005570",
-  "orientation": "any",
+  "orientation": "portrait-primary",
   "icons": [
     {
-      "src": "./logo.png",
+      "src": "logo.png",
       "sizes": "192x192",
-      "type": "image/png",
-      "purpose": "any maskable"
+      "type": "image/png"
     },
     {
-      "src": "./logo.png",
+      "src": "logo.png",
       "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "any maskable"
+      "type": "image/png"
     }
   ]
 }
