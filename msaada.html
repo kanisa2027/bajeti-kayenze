@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Msaada & Mwongozo wa Matumizi | SDA</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .guide-card { border-left: 5px solid var(--sda-teal); margin-bottom: 16px; }
+    .guide-card h3 { color: var(--sda-teal); margin-bottom: 8px; }
+    .step-list { padding-left: 20px; line-height: 1.75; font-size: 13.5px; }
+    .faq-item { border-bottom: 1px solid var(--border-color); padding: 10px 0; }
+    .faq-item:last-child { border-bottom: none; }
+  </style>
+</head>
+<body>
+  <div class="main-wrapper" id="mainWrapper">
+    <main class="content">
+      <div class="card no-print" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+        <div>
+          <h2 style="color:var(--sda-teal); font-size:18px;">Mwongozo Kamili wa Matumizi ya Mfumo</h2>
+          <p style="font-size:12.5px; color:var(--text-muted);">Mafunzo mafupi kwa viongozi wote wa kanisa na mtaa (SDA)</p>
+        </div>
+        <button class="btn btn-gold" onclick="window.print()">&#128424; Chapisha Mwongozo (PDF)</button>
+      </div>
+
+      <div class="card guide-card">
+        <h3>1. Mwongozo wa Katibu / Karani wa Kanisa</h3>
+        <ol class="step-list">
+          <li><strong>Kuandaa Bajeti (`Bajeti ya Kanisa`):</strong> Ingiza makadirio ya mapato kwenye kikokotoo cha 42%, chagua <em>Ofisi/Idara</em>, andika <em>Lengo</em> moja, kisha bofya <strong>+ Ongeza Hitaji Jingine</strong> kuweka mahitaji yote chini ya lengo hilo na ubofye <strong>Hifadhi</strong>.</li>
+          <li><strong>Kuthibitisha & Kutuma:</strong> Ukimaliza kuingiza mahitaji yote, bofya <strong>Confirm</strong> kufunga uhariri, kisha bofya <strong>Tuma / Resend kwa Mchungaji</strong>. Iwapo Mchungaji atarudisha kipengele, bofya <strong>Hariri</strong>, rekebisha, kisha bofya <strong>Resend</strong>.</li>
+          <li><strong>Kazi za Ofisi (`Washiriki, Vikao & Nyaraka`):</strong> Tumia vichupo vilivyopo kusajili washiriki wapya, kuandaa uhamisho, kuandika muhtasari wa vikao (<em>Minutes</em>) wenye ajenda halisi, na kutoa <strong>Ripoti 20</strong> za ofisi na bajeti.</li>
+        </ol>
+      </div>
+
+      <div class="card guide-card" style="border-left-color: #C59B27;">
+        <h3>2. Mwongozo wa Mchungaji wa Mtaa</h3>
+        <ol class="step-list">
+          <li><strong>Dashboard ya Mtaa:</strong> Tazama takwimu za makanisa yote ya mtaa wako, linganisha ukubwa wa bajeti na idadi ya washiriki.</li>
+          <li><strong>Idhini ya Bajeti:</strong> Kagua bajeti zilizotumwa na makarani. Bofya <strong>Idhinisha</strong> kupitisha, au <strong>Rudisha</strong> kuandika sababu ya marekebisho kwa Karani.</li>
+          <li><strong>Kitabu cha Bajeti A4 (Kava):</strong> Chagua <em>Kanisa Moja</em> au <em>Mtaa Mzima</em> kisha bofya <strong>Chapisha Kitabu A4 / Pakua PDF</strong> kupata kitabu kamili chenye kava la juu na nyuma.</li>
+          <li><strong>Matangazo & Mafaili:</strong> Andika waraka wa kichungaji au ambatisha faili la PDF/Word/Excel na kulituma kwa makanisa yote ya mtaa.</li>
+        </ol>
+      </div>
+      <div class="card guide-card" style="border-left-color: #15803D;">
+        <h3>3. Mwongozo wa Mzee wa Kanisa & Mweka Hazina</h3>
+        <ol class="step-list">
+          <li><strong>Mzee wa Kanisa (`mzee.html`):</strong> Panga ratiba ya wahubiri wa Sabato, zamu za Wazee wa Kanisa, na ziara za wagonjwa. Pia soma muhtasari wa vikao na matangazo ya Mchungaji.</li>
+          <li><strong>Mweka Hazina (`mhazini.html`):</strong> Rekodi mapato ya Sabato (Zaka na Sadaka) na matumizi halisi ya idara kwenye <em>Kitabu cha Fedha (Cashbook)</em> ili kufuatilia salio halisi la kanisa na utekelezaji wa bajeti.</li>
+        </ol>
+      </div>
+
+      <div class="card guide-card" style="border-left-color: #6D28D9;">
+        <h3>4. Mwongozo wa IT Admin (Msimamizi Mkuu)</h3>
+        <ol class="step-list">
+          <li><strong>Usajili wa Mitaa & Makanisa:</strong> Sajili mitaa mipya na ongeza makanisa mengi kwa mkupuo kwa kuyatenganisha kwa alama ya koma (<code>,</code>).</li>
+          <li><strong>Usimamizi wa Watumiaji:</strong> Sajili viongozi wapya, badili vyeo vyao, au tuma kiungo cha <strong>Reset Pass</strong> endapo kiongozi amesahau nenosiri lake.</li>
+          <li><strong>Matengenezo & Usafi wa Data:</strong> Tumia <em>Maintenance Mode</em> kuzima mfumo kwa muda wakati wa maboresho, na pakua <em>Backup (JSON)</em> mara kwa mara.</li>
+        </ol>
+      </div>
+
+      <div class="card">
+        <h3>5. Maswali Yanayoulizwa Mara kwa Mara (FAQ)</h3>
+        <div class="faq-item">
+          <strong>Swali: Kwa nini mfumo unanitaka niingie tena baada ya saa 1?</strong>
+          <p style="font-size:13px; color:var(--text-muted); margin-top:4px;">Kwa sababu za kiusalama wa taarifa za kanisa, muda wa kikao kimoja (Session) ni dakika 60. Ingia tena kuendelea na kazi.</p>
+        </div>
+        <div class="faq-item">
+          <strong>Swali: Je, nikihifadhi taarifa kwenye simu zitaonekana kwenye kompyuta ya ofisini?</strong>
+          <p style="font-size:13px; color:var(--text-muted); margin-top:4px;">Ndiyo. Taarifa zote zinahifadhiwa moja kwa moja kwenye wingu (Cloud Database) na zinapatikana kwenye kifaa chochote muda huohuo.</p>
+        </div>
+      </div>
+    </main>
+  </div>
+  <script src="app.js"></script>
+  <script>
+    const user = checkAuth([]);
+    buildShell(user, "Kituo cha Msaada & Mwongozo", "Mafunzo ya Matumizi kwa Viongozi Wote wa Kanisa");
+  </script>
+</body>
+</html>
