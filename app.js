@@ -228,3 +228,9 @@ async function batchWriteBudgets(token, writesArray) {
     body: JSON.stringify({ writes: writesArray })
   });
 }
+// Sajili Service Worker ili mfumo uwe App ya Simu (PWA)
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js').catch(() => {});
+  });
+}
