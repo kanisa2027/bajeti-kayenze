@@ -77,6 +77,12 @@ function buildShell(user, pageTitle, pageSubtitle) {
       </div>
       <ul class="menu-list">
         <li class="menu-item"><a href="dashboard.html" class="menu-btn" style="text-decoration:none;"><span>&#128202; Muhtasari & Uchambuzi</span></a></li>
+               <li class="menu-item">
+          <a href="msaada.html" class="menu-btn" style="text-decoration:none;">
+            <span>&#10067; Msaada & Mwongozo</span>
+          </a>
+        </li>
+
         ${isClerk ? `
         <li class="menu-item">
           <button class="menu-btn" onclick="toggleSubMenu('subKarani')"><span>&#128221; Ofisi ya Karani</span><span>&#9662;</span></button>
