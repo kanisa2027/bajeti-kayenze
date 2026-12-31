@@ -16,10 +16,10 @@ setTimeout(() => {
 }, 1200);
 
 const SDA_DEPARTMENTS = [
-  { group: "OFISI ZA KANISA", items: ["01. Mchungaji", "02. Ofisi ya Mzee wa Kanisa", "03. Kiongozi wa Kanisa", "04. Mashemasi", "05. Mashemasi wa Kike", "06. Katibu / Karani wa Kanisa", "07. Mweka Hazina", "08. Mratibu wa Watu Wanaopendezwa"] },
-  { group: "IDARA ZA KANISA", items: ["09. Huduma kwa Wenye Mahitaji Maalumu (Possibility Ministries)", "10. Huduma za Watoto", "11. Mawasiliano", "12. Elimu", "13. Huduma za Kaya na Familia", "14. Huduma za Afya na Kiasi", "15. Muziki", "16. Masuala ya Umma na Uhuru wa Dini (PARL)", "17. Huduma za Uchapishaji", "18. Shule ya Sabato", "19. Huduma Binafsi", "20. Maandishi ya Roho ya Unabii", "21. Huduma za Uwakili", "22. Huduma za Wanawake (AWM)", "23. Huduma za Vijana wa Waadventista (AY / PFC / AC)", "24. Huduma za Wanafunzi (PCM / ASSA)", "25. Majengo na Ujenzi"] },
-  { group: "HUDUMA NA VYAMA", items: ["26. Huduma kwa Jamii / Chama cha Dorkasi", "27. Shule ya Biblia", "28. Huduma za Wanaume (AMO / Adventist Men)"] },
-  { group: "KAMATI NA MIKUTANO", items: ["29. Kamati ya Uteuzi", "30. Bodi ya Kanisa", "31. Kamati ya Fedha", "32. Baraza la Huduma Binafsi", "33. Kamati ya Shule", "34. Chama cha Nyumbani na Shule", "35. Mkutano Mkuu wa Kanisa (Business Meeting)"] }
+  { group: "UONGOZI & UTAWALA", items: ["Ofisi ya Mchungaji", "Baraza la Wazee", "Ofisi ya Karani / Katibu", "Ofisi ya Mweka Hazina", "Kamati ya Fedha", "Mashemasi (Wanaume)", "Mashemasi (Wanawake)"] },
+  { group: "HUDUMA ZA KIROHO & UINJILISTI", items: ["Huduma za Uinjilisti / Personal Ministries", "Shule ya Sabato (Sabbath School)", "Idara ya Uwakili (Stewardship)", "Idara ya Ubatizo & Mafundisho", "Idara ya Maombi", "Idara ya Muziki & Kwaya", "Idara ya Mawasiliano (Communication)"] },
+  { group: "VIJANA, WATOTO & FAMILIA", items: ["Huduma za Watoto (Children's Ministries)", "Wavumbuzi (Adventurers)", "Watafuta Njia (Pathfinders)", "Mabalozi (Ambassadors)", "Vijana Wakubwa (AY / Young Adults)", "Huduma za Wanawake (Dorcas)", "Huduma za Wanaume (AMO)", "Huduma za Familia (Family Ministries)"] },
+  { group: "ELIMU, AFYA & MAENDELEO", items: ["Idara ya Elimu (Education)", "Idara ya Afya na Kiasi (Health)", "Idara ya Uchapishaji (Publishing)", "Idara ya Uhuru wa Kidini (PARL)", "Idara ya Miradi & Ujenzi", "Idara ya Mazingira & Usafi", "Idara ya Usalama & Mapokezi"] }
 ];
 function checkAuth(allowedRoles = []) {
   const user = JSON.parse(localStorage.getItem('sda_user'));
