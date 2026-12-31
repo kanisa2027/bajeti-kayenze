@@ -3,79 +3,96 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Msaada & Mwongozo wa Matumizi | SDA</title>
+  <title>Maktaba ya Miongozo, Ngazi za Juu & Msaada | SDA</title>
   <link rel="stylesheet" href="style.css">
-  <style>
-    .guide-card { border-left: 5px solid var(--sda-teal); margin-bottom: 16px; }
-    .guide-card h3 { color: var(--sda-teal); margin-bottom: 8px; }
-    .step-list { padding-left: 20px; line-height: 1.75; font-size: 13.5px; }
-    .faq-item { border-bottom: 1px solid var(--border-color); padding: 10px 0; }
-    .faq-item:last-child { border-bottom: none; }
-  </style>
 </head>
 <body>
   <div class="main-wrapper" id="mainWrapper">
     <main class="content">
-      <div class="card no-print" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
-        <div>
-          <h2 style="color:var(--sda-teal); font-size:18px;">Mwongozo Kamili wa Matumizi ya Mfumo</h2>
-          <p style="font-size:12.5px; color:var(--text-muted);">Mafunzo mafupi kwa viongozi wote wa kanisa na mtaa (SDA)</p>
+      <!-- MAKTABA YA MIONGOZO & BARUA ZA NGAZI ZA JUU (GC, ECD, UNION, KONFERENSI) -->
+      <div class="card" style="border-left: 5px solid var(--sda-gold);">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
+          <h3>&#128218; Maktaba ya Miongozo ya Kanisa & Barua za Ngazi za Juu</h3>
+          <select id="filterManualLevel" style="width:240px;" onchange="renderAllManuals()">
+            <option value="ALL">Ngazi Zote & Miongozo Yote</option>
+            <option value="General Conference (GC)">General Conference (GC)</option>
+            <option value="East-Central Africa Division (ECD)">East-Central Africa Division (ECD)</option>
+            <option value="Northern Tanzania Union Conference (NTUC)">Northern Tanzania Union Conference (NTUC)</option>
+            <option value="Southern Tanzania Union Mission (STUM)">Southern Tanzania Union Mission (STUM)</option>
+            <option value="Konferensi / Filidi (Conference / Field)">Konferensi / Filidi (Conference / Field)</option>
+            <option value="Kanuni ya Kanisa (Church Manual)">Kanuni ya Kanisa (Church Manual)</option>
+            <option value="Mwongozo wa Mzee wa Kanisa (Elder's Handbook)">Mwongozo wa Mzee wa Kanisa (Elder's Handbook)</option>
+            <option value="Miongozo ya Idara za Kanisa (Departmental Guides)">Miongozo ya Idara za Kanisa (Departmental Guides)</option>
+          </select>
         </div>
-        <button class="btn btn-gold" onclick="window.print()">&#128424; Chapisha Mwongozo (PDF)</button>
+        <div id="globalManualsList"><p style="color:var(--text-muted);">Inapakia miongozo na nyaraka za ngazi za juu...</p></div>
       </div>
 
-      <div class="card guide-card">
-        <h3>1. Mwongozo wa Katibu / Karani wa Kanisa</h3>
-        <ol class="step-list">
-          <li><strong>Kuandaa Bajeti (`Bajeti ya Kanisa`):</strong> Ingiza makadirio ya mapato kwenye kikokotoo cha 42%, chagua <em>Ofisi/Idara</em>, andika <em>Lengo</em> moja, kisha bofya <strong>+ Ongeza Hitaji Jingine</strong> kuweka mahitaji yote chini ya lengo hilo na ubofye <strong>Hifadhi</strong>.</li>
-          <li><strong>Kuthibitisha & Kutuma:</strong> Ukimaliza kuingiza mahitaji yote, bofya <strong>Confirm</strong> kufunga uhariri, kisha bofya <strong>Tuma / Resend kwa Mchungaji</strong>. Iwapo Mchungaji atarudisha kipengele, bofya <strong>Hariri</strong>, rekebisha, kisha bofya <strong>Resend</strong>.</li>
-          <li><strong>Kazi za Ofisi (`Washiriki, Vikao & Nyaraka`):</strong> Tumia vichupo vilivyopo kusajili washiriki wapya, kuandaa uhamisho, kuandika muhtasari wa vikao (<em>Minutes</em>) wenye ajenda halisi, na kutoa <strong>Ripoti 20</strong> za ofisi na bajeti.</li>
-        </ol>
-      </div>
-
-      <div class="card guide-card" style="border-left-color: #C59B27;">
-        <h3>2. Mwongozo wa Mchungaji wa Mtaa</h3>
-        <ol class="step-list">
-          <li><strong>Dashboard ya Mtaa:</strong> Tazama takwimu za makanisa yote ya mtaa wako, linganisha ukubwa wa bajeti na idadi ya washiriki.</li>
-          <li><strong>Idhini ya Bajeti:</strong> Kagua bajeti zilizotumwa na makarani. Bofya <strong>Idhinisha</strong> kupitisha, au <strong>Rudisha</strong> kuandika sababu ya marekebisho kwa Karani.</li>
-          <li><strong>Kitabu cha Bajeti A4 (Kava):</strong> Chagua <em>Kanisa Moja</em> au <em>Mtaa Mzima</em> kisha bofya <strong>Chapisha Kitabu A4 / Pakua PDF</strong> kupata kitabu kamili chenye kava la juu na nyuma.</li>
-          <li><strong>Matangazo & Mafaili:</strong> Andika waraka wa kichungaji au ambatisha faili la PDF/Word/Excel na kulituma kwa makanisa yote ya mtaa.</li>
-        </ol>
-      </div>
-      <div class="card guide-card" style="border-left-color: #15803D;">
-        <h3>3. Mwongozo wa Mzee wa Kanisa & Mweka Hazina</h3>
-        <ol class="step-list">
-          <li><strong>Mzee wa Kanisa (`mzee.html`):</strong> Panga ratiba ya wahubiri wa Sabato, zamu za Wazee wa Kanisa, na ziara za wagonjwa. Pia soma muhtasari wa vikao na matangazo ya Mchungaji.</li>
-          <li><strong>Mweka Hazina (`mhazini.html`):</strong> Rekodi mapato ya Sabato (Zaka na Sadaka) na matumizi halisi ya idara kwenye <em>Kitabu cha Fedha (Cashbook)</em> ili kufuatilia salio halisi la kanisa na utekelezaji wa bajeti.</li>
-        </ol>
-      </div>
-
-      <div class="card guide-card" style="border-left-color: #6D28D9;">
-        <h3>4. Mwongozo wa IT Admin (Msimamizi Mkuu)</h3>
-        <ol class="step-list">
-          <li><strong>Usajili wa Mitaa & Makanisa:</strong> Sajili mitaa mipya na ongeza makanisa mengi kwa mkupuo kwa kuyatenganisha kwa alama ya koma (<code>,</code>).</li>
-          <li><strong>Usimamizi wa Watumiaji:</strong> Sajili viongozi wapya, badili vyeo vyao, au tuma kiungo cha <strong>Reset Pass</strong> endapo kiongozi amesahau nenosiri lake.</li>
-          <li><strong>Matengenezo & Usafi wa Data:</strong> Tumia <em>Maintenance Mode</em> kuzima mfumo kwa muda wakati wa maboresho, na pakua <em>Backup (JSON)</em> mara kwa mara.</li>
-        </ol>
-      </div>
-
+      <!-- MWONGOZO WA HARAKA WA KUTUMIA MFUMO -->
       <div class="card">
-        <h3>5. Maswali Yanayoulizwa Mara kwa Mara (FAQ)</h3>
-        <div class="faq-item">
-          <strong>Swali: Kwa nini mfumo unanitaka niingie tena baada ya saa 1?</strong>
-          <p style="font-size:13px; color:var(--text-muted); margin-top:4px;">Kwa sababu za kiusalama wa taarifa za kanisa, muda wa kikao kimoja (Session) ni dakika 60. Ingia tena kuendelea na kazi.</p>
-        </div>
-        <div class="faq-item">
-          <strong>Swali: Je, nikihifadhi taarifa kwenye simu zitaonekana kwenye kompyuta ya ofisini?</strong>
-          <p style="font-size:13px; color:var(--text-muted); margin-top:4px;">Ndiyo. Taarifa zote zinahifadhiwa moja kwa moja kwenye wingu (Cloud Database) na zinapatikana kwenye kifaa chochote muda huohuo.</p>
+        <h3>&#10067; Mwongozo wa Haraka wa Matumizi ya Mfumo</h3>
+        <div style="line-height:1.8; font-size:13.5px;">
+          <p><strong>1. Karani wa Kanisa:</strong> Anaandaa Bajeti (50%), anasajili washiriki, uhamisho, muhtasari wa vikao, ripoti 20, na barua rasmi zinazopitia kwa Mchungaji wa Mtaa.</p>
+          <p><strong>2. Mchungaji wa Mtaa:</strong> Anakagua na kuidhinisha bajeti na barua za mtaa wake, anachapisha Kitabu cha Bajeti A4, na kupakia miongozo na barua za ngazi za juu.</p>
+          <p><strong>3. Mzee wa Kanisa:</strong> Anapanga ratiba ya wahubiri wa Sabato na zamu, na kufuatilia utekelezaji wa malengo ya kanisa.</p>
+          <p><strong>4. Mweka Hazina:</strong> Anaingiza mapato ya kila Sabato (Zaka, Sadaka za Kawaida 50% / 50%, Miradi), matumizi dhidi ya bajeti, na kutoa risiti.</p>
+          <p><strong>5. Msimamizi wa TEHAMA (IT):</strong> Anasajili makanisa mapya, watumiaji, na kusimamia usalama na ruhusa za mfumo.</p>
         </div>
       </div>
     </main>
   </div>
+
   <script src="app.js"></script>
   <script>
-    const user = checkAuth([]);
-    buildShell(user, "Kituo cha Msaada & Mwongozo", "Mafunzo ya Matumizi kwa Viongozi Wote wa Kanisa");
+    const user = checkAuth(['karani', 'mchungaji', 'mzee', 'mhazini', 'it']);
+    buildShell(user, "Miongozo & Msaada", "Kanuni ya Kanisa, Miongozo ya Idara & Nyaraka za Ngazi za Juu");
+    let manualsData = [];
+
+    async function fetchGlobalManuals() {
+      try {
+        const res = await fetch(`${BASE_DB}/budgets?pageSize=300`, {
+          headers: { 'Authorization': 'Bearer ' + user.token }
+        });
+        if (!res.ok) return;
+        const json = await res.json();
+        manualsData = [];
+        if (json.documents) {
+          json.documents.forEach(doc => {
+            const f = doc.fields || {};
+            if (f.recordType?.stringValue === 'global_manual') {
+              manualsData.push({
+                level: f.c1?.stringValue || '',
+                title: f.c2?.stringValue || '',
+                date: f.c3?.stringValue || '',
+                fileName: f.c4?.stringValue || '',
+                notes: f.bodyHtml?.stringValue || '',
+                fileBase64: f.fileBase64?.stringValue || ''
+              });
+            }
+          });
+        }
+        renderAllManuals();
+      } catch (e) {
+        document.getElementById('globalManualsList').innerHTML = `<p style="color:#B91C1C;">Imeshindwa kupakia miongozo. Hakikisha una intaneti.</p>`;
+      }
+    }
+
+    function renderAllManuals() {
+      const filter = document.getElementById('filterManualLevel').value;
+      const list = manualsData.filter(m => filter === 'ALL' || m.level === filter);
+      document.getElementById('globalManualsList').innerHTML = list.map(m => `
+        <div style="border:1px solid var(--border-color); border-left:4px solid var(--sda-teal); padding:14px; border-radius:9px; margin-bottom:10px; background:var(--bg-body);">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+            <strong style="color:var(--sda-teal); font-size:14.5px;">&#128214; [${m.level}] — ${m.title}</strong>
+            ${m.fileBase64 ? `<a href="${m.fileBase64}" download="${m.fileName}" class="btn btn-gold" style="padding:6px 12px; font-size:12px;">&#128229; Pakua Faili (${m.fileName})</a>` : ''}
+          </div>
+          <small style="color:var(--text-muted);">Tarehe ya Kuchapishwa: ${m.date}</small>
+          <p style="margin-top:6px; font-size:13.5px;">${m.notes}</p>
+        </div>
+      `).join('') || `<p style="color:var(--text-muted);">Hakuna mwongozo au waraka uliopakiwa kwenye kipengele hiki bado.</p>`;
+    }
+
+    fetchGlobalManuals();
   </script>
 </body>
 </html>
