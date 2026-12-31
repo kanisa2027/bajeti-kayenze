@@ -86,3 +86,22 @@ th { background: var(--sda-teal); color: #fff; text-align: center; }
   .print-only { display: block !important; }
   .card { border: none; padding: 0; }
 }
+/* MABORESHO YA SIMU (MOBILE RESPONSIVE) & ALAMA ZA ARIFA (BADGES) */
+.nav-badge {
+  background: #DC2626;
+  color: #FFFFFF;
+  font-size: 10.5px;
+  font-weight: 800;
+  padding: 2px 7px;
+  border-radius: 12px;
+  margin-left: auto;
+  display: inline-block;
+}
+
+@media (max-width: 768px) {
+  .content { padding: 12px; }
+  .card, .modern-panel { padding: 14px; border-radius: 12px; }
+  table { display: block; width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; white-space: nowrap; }
+  button, .btn, .btn-clean, .act-btn, .act-pill { min-height: 36px; font-size: 12.5px; }
+  .kpi-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+}
