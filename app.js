@@ -2,10 +2,8 @@ const PROJECT_ID = "bajeti-ya-kanisa";
 const BASE_DB = `https://googleapis.com{PROJECT_ID}/databases/(default)/documents`;
 
 const DEFAULT_DISTRICTS = {
-  "Kibangu": ["Kibangu", "Nyamanoro", "Mecco"],
-  "Pasiansi": ["Pasiansi", "Nyakato", "Igoma"],
-  "Bugarika": ["Bugarika", "Mbugani", "Capripoint"],
-  "Nyamagana": ["Nyamagana", "Isamilo", "Kirumba"],
+,
+  "Kayenze": ["Bezi", "Chasubi", "Iponya", "Kayenze", "Kayenze ng'ambo", "Lagi", "Sangabuyea"],
   "Buzuruga": ["Buzuruga", "Kisesa", "Mkolani"]
 };
 
