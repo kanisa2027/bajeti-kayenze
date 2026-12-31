@@ -78,6 +78,7 @@ function buildShell(user, pageTitle, pageSubtitle) {
       <ul class="menu-list">
         <li class="menu-item"><a href="dashboard.html" class="menu-btn" style="text-decoration:none;"><span>&#128202; Muhtasari & Uchambuzi</span></a></li>
                <li class="menu-item">
+               <a href="msaada.html?tab=manuals" class="nav-item">&#128218; Miongozo & Ngazi za Juu</a>
           <a href="msaada.html" class="menu-btn" style="text-decoration:none;">
             <span>&#10067; Msaada & Mwongozo</span>
           </a>
