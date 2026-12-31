@@ -807,6 +807,7 @@
       }).join('') || `<tr><td colspan="6" style="text-align:center;">Hakuna barua iliyotumwa bado.</td></tr>`;
       const receivedLetters = allDocs.filter(d => d.recordType === 'official_letter' && d.c2.toLowerCase() === ch.toLowerCase() && d.c6 === 'Imepitishwa');
       const circulars = allDocs.filter(d => d.recordType === 'pastor_circular' || d.recordType === 'elder_plan' || (d.recordType === 'event' && d.church === ch && d.c2.includes('Tangazo')));
+      const circulars = allDocs.filter(d => d.recordType === 'pastor_circular' || d.recordType === 'elder_plan' || d.recordType === 'sda_guideline' || (d.recordType === 'event' && d.church === ch && d.c2.includes('Tangazo')));
 
       let inboxHtml = '';
       receivedLetters.forEach(l => {
