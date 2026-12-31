@@ -30,6 +30,8 @@
     .word-ribbon { background: rgba(0,85,112,0.08); border: 1px solid var(--border-color); border-bottom: none; padding: 6px 8px; border-radius: 8px 8px 0 0; display: flex; gap: 5px; flex-wrap: wrap; align-items: center; }
     .word-ribbon button, .word-ribbon select { padding: 4px 8px; border: 1px solid var(--border-color); background: var(--bg-card); color: var(--text-main); border-radius: 4px; cursor: pointer; font-weight: 600; font-size: 11.5px; width: auto; }
     .rich-box { min-height: 110px; border: 1px solid var(--border-color); border-radius: 0 0 8px 8px; padding: 12px; background: var(--bg-body); color: var(--text-main); font-size: 13.5px; outline: none; line-height: 1.55; }
+    .rich-box ol, .rich-box ul { padding-left: 26px; margin: 6px 0; list-style-position: inside; }
+    .rich-box li { margin-bottom: 4px; }
     .official-minute-doc { background: #fff; color: #000; padding: 28px; border: 1px solid #94A3B8; border-radius: 8px; margin-top: 18px; font-family: Arial, sans-serif; line-height: 1.55; }
     .official-minute-doc table { width: 100%; border-collapse: collapse; margin: 10px 0; font-size: 12px; }
     .official-minute-doc th, .official-minute-doc td { border: 1px solid #333; padding: 6px 9px; color: #000; }
@@ -50,7 +52,7 @@
       <div class="kpi-grid no-print">
         <div class="kpi"><h4>&#128101; Washiriki Hai</h4><h2 id="kMemActive" style="color:var(--sda-teal); margin-top:4px;">0</h2></div>
         <div class="kpi" style="border-top-color:#C59B27;"><h4>&#128176; Bajeti ya Kanisa</h4><h2 id="kBudTotal" style="color:#C59B27; margin-top:4px;">0 TZS</h2></div>
-        <div class="kpi" style="border-top-color:#0284C7;"><h4>&#128202; Bajeti ya Kanisa (42%)</h4><h2 id="kBudLocal" style="color:#0284C7; margin-top:4px;">0 TZS</h2></div>
+        <div class="kpi" style="border-top-color:#0284C7;"><h4>&#128202; Bajeti ya Kanisa (50%)</h4><h2 id="kBudLocal" style="color:#0284C7; margin-top:4px;">0 TZS</h2></div>
         <div class="kpi" style="border-top-color:#15803D;"><h4>&#9989; Zilizoidhinishwa</h4><h2 id="kBudApp" style="color:#15803D; margin-top:4px;">0</h2></div>
       </div>
 
@@ -392,7 +394,7 @@
           if (f.recordType) {
             allDocs.push({ id, recordType: f.recordType.stringValue, church: f.church?.stringValue || '', c1: f.c1?.stringValue || '', c2: f.c2?.stringValue || '', c3: f.c3?.stringValue || '', c4: f.c4?.stringValue || '', c5: f.c5?.stringValue || '', c6: f.c6?.stringValue || '', bodyHtml: f.bodyHtml?.stringValue || '' });
           } else if (f.dept && f.amount) {
-            allBudgetItems.push({ id, church: f.church?.stringValue || '', dept: f.dept?.stringValue || '', goal: f.goal?.stringValue || '', need: f.need?.stringValue || '', amount: Number(f.amount.doubleValue || f.amount.integerValue || 0), source: f.source?.stringValue || 'Bajeti ya Kanisa', status: f.status?.stringValue || 'Rasimu' });
+            allBudgetItems.push({ id, church: f.church?.stringValue || '', dept: f.dept?.stringValue || '', goal: f.goal?.stringValue || '', need: f.need?.stringValue || '', amount: Number(f.amount.doubleValue || f.amount.integerValue || 0), source: f.source?.stringValue || 'Bajeti ya Kanisa (50%)', status: f.status?.stringValue || 'Rasimu' });
           }
         });
       }
@@ -859,6 +861,8 @@
           .a4-sheet{max-width:170mm;margin:0 auto;}
           .hdr{display:flex;align-items:center;gap:14px;border-bottom:2.5px solid #006837;padding-bottom:8px;margin-bottom:14px;}
           .yah{color:#006837;font-weight:bold;font-size:13.5px;text-align:center;text-decoration:underline;margin:16px 0 12px;}
+          .letter-body ol,.letter-body ul{padding-left:28px;margin:8px 0;list-style-position:inside;}
+          .letter-body li{margin-bottom:4px;}
         </style></head>
         <body><div class="a4-sheet">
           <div class="hdr">
@@ -876,7 +880,7 @@
           ${viaHtml}
           <p style="margin-top:16px;">Ndugu katika Kristo,</p>
           <div class="yah">YAH: ${d.c3.toUpperCase()}</div>
-          <div>${cleanHtml}</div>
+          <div class="letter-body">${cleanHtml}</div>
           <p style="margin-top:20px;">Wako katika utumishi wa Bwana,</p>
           <div style="margin-top:38px;border-top:1px solid #333;width:240px;padding-top:6px;">
             <strong>${(meta.senderName || '').toUpperCase()}</strong><br>
