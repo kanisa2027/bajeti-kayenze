@@ -1,4 +1,5 @@
 const PROJECT_ID = "bajeti-ya-kanisa";
+const AUTH_HOST = "https://googleapis.com";
 const BASE_DB = `https://googleapis.com{PROJECT_ID}/databases/(default)/documents`;
 
 const DEFAULT_DISTRICTS = {
