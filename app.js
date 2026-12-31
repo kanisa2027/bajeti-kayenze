@@ -211,3 +211,23 @@ if ('serviceWorker' in navigator) {
     navigator.serviceWorker.register('./sw.js').catch(() => {});
   });
 }
+
+
+
+
+// app.js - Ubongo wa Mfumo Wenye Kasi ya Juu (Batch Commit & Instant Cache)
+const API_KEY = "AIzaSyAJuGAzt-iO9czObVVs24OfWp3UPYMis6Y";
+const PROJECT_ID = "bajeti-ya-kanisa";
+const G_COM = String.fromCharCode(103,111,111,103,108,101,97,112,105,115,46,99,111,109);
+const AUTH_HOST = "https://identitytoolkit." + G_COM;
+const BASE_DB = "https://firestore." + G_COM + "/v1/projects/" + PROJECT_ID + "/databases/(default)/documents";
+
+// Pakia Google Translate kwa kuchelewa kidogo (Lazy Load) ili isicheleweshe ukurasa
+setTimeout(() => {
+  window.googleTranslateElementInit = function() {
+    new google.translate.TranslateElement({ pageLanguage: 'sw', includedLanguages: 'sw,en,fr', layout: google.translate.TranslateElement.InlineLayout.SIMPLE }, 'google_translate_element');
+  };
+  const gtS = document.createElement('script');
+  gtS.src = "https://translate." + String.fromCharCode(103,111,111,103,108,101,46,99,111,109) + "/translate_a/element.js?cb=googleTranslateElementInit";
+  document.body.appendChild(gtS);
+}, 1200);
