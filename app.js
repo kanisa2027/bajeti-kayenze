@@ -197,9 +197,15 @@ function buildShell(user, pageTitle, pageSubtitle) {
 
   const footerHTML = `
     <footer class="sys-footer-bar no-print">
-      <div><strong>SDA Church System v1.0</strong> &nbsp;|&nbsp; Umoja &bull; Utumishi &bull; Injili</div>
+      <div><strong>SDA Church System v1.0</strong> &nbsp;|&nbsp; Elimu kwa Kristo, Utumishi kwa Mungu</div>
       <div>&#128737; Usalama: Mfumo salama na wa kuaminika</div>
     </footer>
+    <nav class="mobile-bottom-nav no-print">
+      <a href="dashboard.html" class="mob-nav-btn active"><span>&#127968;</span>Nyumbani</a>
+      <a href="mhazini.html" onclick="if(typeof openFinView==='function'){openFinView('statement');return false;}" class="mob-nav-btn"><span>&#128202;</span>Ripoti</a>
+      <a href="msaada.html?tab=manuals" class="mob-nav-btn"><span>&#128276;</span>Taarifa</a>
+      <a onclick="toggleSidebarMenu()" class="mob-nav-btn"><span>&#8226;&#8226;&#8226;</span>Zaidi</a>
+    </nav>
   `;
 
   document.body.insertAdjacentHTML('afterbegin', sidebarHTML);
