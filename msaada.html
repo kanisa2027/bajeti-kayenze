@@ -3,197 +3,414 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Mwongozo Kamili, Mifano & Maktaba ya Miongozo | SDA</title>
+  <title>Kitabu Kamili cha Mafunzo (Sura 25) & Miongozo | SDA</title>
   <link rel="stylesheet" href="style.css">
   <style>
-    .guide-nav { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; }
-    .g-btn { padding: 10px 15px; border: 1.5px solid var(--border-color); background: var(--bg-card); color: var(--text-main); border-radius: 10px; font-weight: 700; cursor: pointer; font-size: 12.5px; transition: 0.2s; }
-    .g-btn.active { background: linear-gradient(135deg, var(--sda-teal), var(--sda-teal-dark)); color: #fff; border-color: var(--sda-teal); box-shadow: 0 4px 12px rgba(0,85,112,0.2); }
-    .guide-section { display: none; }
-    .guide-section.active { display: block; animation: fadeIn 0.25s ease; }
-    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+    .manual-hero { background: linear-gradient(135deg, #04254E 0%, #005570 65%, #00384a 100%); color: #fff; border-radius: 16px; padding: 24px; margin-bottom: 18px; border-bottom: 5px solid #D4AF37; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 15px; }
+    .role-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; }
+    .r-tab { padding: 10px 14px; border: 1.5px solid var(--border-color); background: var(--bg-card); color: var(--text-main); border-radius: 10px; font-weight: 700; cursor: pointer; font-size: 12.5px; transition: 0.2s; }
+    .r-tab:hover { border-color: var(--sda-teal); transform: translateY(-1px); }
+    .r-tab.active { background: linear-gradient(135deg, var(--sda-teal), var(--sda-teal-dark)); color: #fff; border-color: var(--sda-teal); box-shadow: 0 4px 12px rgba(0,85,112,0.22); }
 
-    .step-card { background: var(--bg-card); border: 1px solid var(--border-color); border-left: 5px solid var(--sda-teal); border-radius: 14px; padding: 20px; margin-bottom: 18px; box-shadow: 0 4px 14px rgba(0,0,0,0.04); }
-    .step-badge { display: inline-block; background: var(--sda-gold); color: #04254E; font-weight: 900; font-size: 11px; padding: 4px 12px; border-radius: 20px; text-transform: uppercase; margin-bottom: 8px; }
-    .step-card h4 { margin: 0 0 10px; color: var(--sda-teal); font-size: 16.5px; }
-    body.dark-mode .step-card h4 { color: var(--sda-gold); }
+    .chapter-group { display: none; }
+    .chapter-group.active { display: block; animation: fadeIn 0.25s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
 
-    .example-box { background: rgba(0, 85, 112, 0.05); border: 1.5px dashed var(--sda-teal); border-radius: 10px; padding: 14px; margin: 12px 0; font-size: 13px; }
-    .example-box strong.ex-title { color: #15803D; display: block; margin-bottom: 6px; font-size: 12px; text-transform: uppercase; }
+    .book-chapter { background: var(--bg-card); border: 1px solid var(--border-color); border-top: 5px solid var(--sda-teal); border-radius: 16px; padding: 24px; margin-bottom: 22px; box-shadow: 0 6px 20px rgba(0,0,0,0.05); position: relative; }
+    .chap-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; border-bottom: 1.5px dashed var(--border-color); padding-bottom: 12px; margin-bottom: 14px; }
+    .chap-num { background: linear-gradient(135deg, #D4AF37, #B48A1E); color: #04254E; font-weight: 900; font-size: 11.5px; padding: 5px 14px; border-radius: 20px; letter-spacing: 0.5px; }
+    .chap-role { background: rgba(0,85,112,0.1); color: var(--sda-teal); font-weight: 800; font-size: 11px; padding: 4px 10px; border-radius: 8px; }
+    body.dark-mode .chap-role { color: #FACC15; background: rgba(250,204,21,0.12); }
 
-    .mockup-frame { background: #F8FAFC; border: 2px solid #CBD5E1; border-radius: 12px; padding: 14px; margin-top: 12px; overflow-x: auto; }
-    .mockup-bar { display: flex; gap: 6px; margin-bottom: 10px; border-bottom: 1px solid #E2E8F0; padding-bottom: 6px; }
-    .dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
-    .mock-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; }
-    .mock-input { background: #FFFFFF; border: 1.5px solid #94A3B8; border-radius: 7px; padding: 7px 10px; font-size: 11.5px; color: #0F172A; }
-    .mock-input small { display: block; font-size: 9.5px; color: #64748B; font-weight: 700; text-transform: uppercase; }
-    .mock-btn { display: inline-block; padding: 6px 12px; border-radius: 6px; color: #fff; font-size: 11px; font-weight: 700; margin-top: 8px; }
-    @media print { .no-print { display: none !important; } .guide-section { display: block !important; } }
+    .book-chapter h3 { margin: 0 0 12px; color: #04254E; font-size: 18px; }
+    body.dark-mode .book-chapter h3 { color: var(--sda-gold); }
+    .step-list { padding-left: 20px; line-height: 1.85; font-size: 13.8px; margin-bottom: 14px; }
+    .step-list li { margin-bottom: 6px; }
+
+    .ex-panel { background: rgba(21, 128, 61, 0.06); border: 1.5px dashed #15803D; border-radius: 12px; padding: 14px 16px; margin: 14px 0; font-size: 13px; line-height: 1.65; }
+    .ex-panel strong.lbl { color: #15803D; display: block; font-size: 11.5px; text-transform: uppercase; margin-bottom: 5px; }
+
+    /* PICHA ZA MIFANO YA MFUMO (VISUAL UI MOCKUPS) */
+    .ui-screen { background: #F1F5F9; border: 2px solid #94A3B8; border-radius: 14px; overflow: hidden; margin-top: 14px; box-shadow: 0 8px 18px rgba(0,0,0,0.08); }
+    .ui-top { background: #04254E; color: #fff; padding: 8px 14px; display: flex; justify-content: space-between; align-items: center; font-size: 11.5px; font-weight: 700; }
+    .ui-dots { display: flex; gap: 5px; }
+    .ui-dots span { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+    .ui-body { padding: 14px; color: #0F172A; font-size: 12px; }
+    .ui-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 8px; margin-bottom: 8px; }
+    .ui-box { background: #fff; border: 1.5px solid #CBD5E1; border-radius: 7px; padding: 7px 10px; }
+    .ui-box small { display: block; font-size: 9.5px; color: #64748B; font-weight: 800; text-transform: uppercase; }
+    .ui-btn { display: inline-block; padding: 6px 12px; border-radius: 6px; color: #fff; font-size: 11px; font-weight: 700; margin-right: 5px; margin-top: 4px; }
+    .ui-table { width: 100%; border-collapse: collapse; font-size: 11px; background: #fff; margin-top: 6px; }
+    .ui-table th { background: #005570; color: #fff; padding: 5px 8px; text-align: left; }
+    .ui-table td { border: 1px solid #CBD5E1; padding: 5px 8px; }
+
+    @media print {
+      .no-print { display: none !important; }
+      .chapter-group { display: block !important; }
+      .book-chapter { page-break-inside: avoid; border: 1px solid #94A3B8; box-shadow: none; }
+    }
   </style>
 </head>
 <body>
   <div class="main-wrapper" id="mainWrapper">
     <main class="content">
-      <!-- KICHWA NA VITUFE VYA KUCHAPISHA MWONGOZO -->
-      <div class="card no-print" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
+      <!-- KAVA LA KITABU CHA MAFUNZO -->
+      <div class="manual-hero no-print">
         <div>
-          <h3 style="margin:0; border:none;">&#128214; Kituo cha Mafunzo, Mifano & Maktaba ya Miongozo</h3>
-          <small style="color:var(--text-muted);">Jifunze kutumia mfumo hatua kwa hatua kwa picha na mifano bila kuhitaji semina</small>
+          <span style="background:#D4AF37; color:#04254E; font-weight:900; font-size:11px; padding:4px 12px; border-radius:20px;">MWONGOZO RASMI WA MFUMO • TOLEO LA 2027</span>
+          <h2 style="margin:8px 0 4px; font-size:21px;">KITABU KAMILI CHA MAFUNZO YA MFUMO (SURA 25)</h2>
+          <p style="margin:0; font-size:13px; opacity:0.9;">Maelezo ya kina, picha za kiolesura na mifano halisi kwa viongozi wote bila kuhitaji semina</p>
         </div>
         <div style="display:flex; gap:8px; flex-wrap:wrap;">
-          <input type="text" id="guideSearch" placeholder="&#128269; Tafuta maelekezo (mfano: barua, 50%, kikao)..." style="width:250px;" oninput="filterGuideCards()">
-          <button class="btn btn-gold" onclick="window.print()">&#128424; Chapisha Kitabu cha Mafunzo (PDF)</button>
+          <input type="text" id="manualSearchInput" placeholder="&#128269; Tafuta sura au mada..." style="width:220px; border:none;" oninput="searchManualChapters()">
+          <button class="btn btn-gold" onclick="window.print()">&#128424; Chapisha Kitabu Chote (PDF)</button>
         </div>
       </div>
 
-      <!-- VITUFE VYA KUCHAGUA SEHEMU -->
-      <div class="guide-nav no-print">
-        <button class="g-btn active" onclick="showGuideTab('karani', this)">&#128221; 1. Mwongozo wa Karani & Katibu (Kina)</button>
-        <button class="g-btn" onclick="showGuideTab('others', this)">&#128101; 2. Mchungaji, Mzee, Mhazini & IT</button>
-        <button class="g-btn" onclick="showGuideTab('manuals', this)">&#128218; 3. Maktaba ya Miongozo & Ngazi za Juu</button>
+      <!-- VICHUPO VYA VIONGOZI -->
+      <div class="role-tabs no-print">
+        <button class="r-tab active" onclick="openManualGroup('start', this)">&#128640; Sura 1–3: Link, App & Login</button>
+        <button class="r-tab" onclick="openManualGroup('karani', this)">&#128221; Sura 4–12: Karani & Katibu</button>
+        <button class="r-tab" onclick="openManualGroup('mchungaji', this)">&#9989; Sura 13–17: Mchungaji</button>
+        <button class="r-tab" onclick="openManualGroup('mzee', this)">&#128203; Sura 18–20: Mzee wa Kanisa</button>
+        <button class="r-tab" onclick="openManualGroup('mhazini', this)">&#128176; Sura 21–23: Mweka Hazina</button>
+        <button class="r-tab" onclick="openManualGroup('it', this)">&#128218; Sura 24–25: IT & Miongozo</button>
       </div>
-      <!-- SEHEMU YA 1: MWONGOZO KAMILI WA KARANI WA KANISA & KATIBU WA MTAA -->
-      <div id="sec-karani" class="guide-section active">
-        <div class="card" style="background:linear-gradient(135deg, rgba(0,85,112,0.06), rgba(212,175,55,0.1)); border-left:5px solid var(--sda-gold);">
-          <h3>&#127891; Mwongozo Kamili wa Ofisi ya Karani wa Kanisa & Katibu wa Mtaa</h3>
-          <p style="font-size:13.5px; line-height:1.6;">Karibu! Ofisi yako imegawanyika katika kurasa <strong>mbili (2)</strong> kuu kwenye menyu ya kushoto: <strong>(A) Bajeti (50%)</strong> na <strong>(B) Washiriki, Vikao & Nyaraka</strong>. Fuata hatua hizi rahisi hapa chini:</p>
+
+      <!-- KUNDI LA 1: SURA 1 - 3 (KUANZA, APP & LOGIN) -->
+      <div id="grp-start" class="chapter-group active">
+        <div class="book-chapter">
+          <div class="chap-header"><span class="chap-num">SURA YA 1</span><span class="chap-role">WATUMIAJI WOTE</span></div>
+          <h3>Kufungua Kiungo (Link) cha Mfumo Kwenye Simu au Kompyuta</h3>
+          <ol class="step-list">
+            <li>Fungua kivinjari chako cha intaneti (<strong>Google Chrome</strong> kwenye Android/Kompyuta au <strong>Safari</strong> kwenye iPhone).</li>
+            <li>Bofya kiungo rasmi cha mfumo ulichopewa na Msimamizi wa TEHAMA (IT Admin) wa Mtaa/Konferensi.</li>
+            <li>Ukurasa wa kwanza utakaofunguka ni <strong>Ukurasa wa Kuingia (Login Page)</strong> wenye nembo ya Kanisa la Waadventista Wasabato.</li>
+          </ol>
+          <div class="ex-panel"><strong class="lbl">&#128161; Kidokezo Muhimu:</strong>Hakikisha simu au kompyuta yako imeunganishwa na intaneti (Data au Wi-Fi) unapoingia mara ya kwanza ili mfumo upakie taarifa za kanisa lako.</div>
         </div>
 
-        <!-- HATUA YA 1: KUANDAA BAJETI -->
-        <div class="step-card searchable-card">
-          <span class="step-badge">SEHEMU A • HATUA YA 1</span>
-          <h4>Jinsi ya Kuandaa Bajeti ya Kanisa (50%) Bila Kukosea Hesabu</h4>
-          <ol style="line-height:1.85; font-size:13.5px; padding-left:20px;">
-            <li>Bofya <strong>Ofisi ya Karani &rarr; Bajeti (50%)</strong> kwenye menyu ya kushoto.</li>
-            <li>Kwenye kisanduku cha juu cha <strong>Kikokotoo cha Uwezo wa Kanisa</strong>, andika makadirio ya sadaka za kawaida za kanisa lako kwa mwaka mzima (Mfano: <code>20,000,000</code>). Mfumo utakupa <strong>50% (10,000,000 TZS)</strong> ambacho ndicho kikomo cha bajeti ya kanisa mahalia.</li>
-            <li>Chagua <strong>Ofisi / Idara</strong> (mfano: <em>Idara ya Uinjilisti</em>) na uandike <strong>Lengo Kuu</strong> moja la idara hiyo.</li>
-            <li>Jaza mahitaji ya lengo hilo: Andika <strong>Hitaji</strong>, chagua <strong>Unit/Kipimo</strong> (andika herufi 1–2 tu kama <em>Vip...</em> au <em>Saf...</em> itatokea orodha ya vipimo 1,500+), weka <strong>Idadi</strong> na <strong>Gharama kwa Kimoja</strong>. Kisanduku cha <strong>Fedha (TZS) kitajikokotoa chenyewe!</strong></li>
-            <li>Kama lengo lina mahitaji mengi, bofya <strong>+ Ongeza Hitaji Jingine</strong>, kisha mwisho bofya <strong>Hifadhi Kwenye Mfumo</strong>.</li>
-            <li>Ukishamaliza kuingiza idara zote, bofya <strong>Confirm</strong> (kufunga rasimu), kisha bofya <strong>Tuma / Resend kwa Mchungaji</strong>.</li>
+        <div class="book-chapter">
+          <div class="chap-header"><span class="chap-num">SURA YA 2</span><span class="chap-role">WATUMIAJI WOTE</span></div>
+          <h3>Jinsi ya Kuweka Mfumo Huu Uwe App Kwenye Simu Yako (Install App)</h3>
+          <ol class="step-list">
+            <li><strong>Kwa Simu za Android (Chrome):</strong> Ukiwa kwenye ukurasa wa mfumo, bofya <strong>vidoti vitatu (&#8942;)</strong> juu kulia mwa Chrome, kisha chagua <strong>"Add to Home screen"</strong> au <strong>"Install App"</strong>, kisha bofya <strong>Install</strong>.</li>
+            <li><strong>Kwa Simu za iPhone (Safari):</strong> Bofya kitufe cha <strong>Share (&#8593;)</strong> chini katikati, shuka chini na ubofye <strong>"Add to Home Screen"</strong>, kisha bofya <strong>Add</strong>.</li>
+            <li>Ikoni ya <strong>SDA Bajeti & Ofisi</strong> itatokea kwenye kioo cha simu yako kama App nyingine yoyote!</li>
           </ol>
-
-          <div class="example-box">
-            <strong class="ex-title">&#128161; Mfano Halisi wa Kujaza Bajeti:</strong>
-            <strong>Idara:</strong> Huduma za Uinjilisti | <strong>Lengo:</strong> Kufanya mkutano mmoja wa injili wa wiki 3.<br>
-            <strong>Hitaji 1:</strong> Kukodi vipaza sauti | <strong>Unit:</strong> <code>Siku (Days)</code> | <strong>Idadi:</strong> <code>21</code> | <strong>Gharama:</strong> <code>20000</code> &rarr; <strong>Fedha (Auto):</strong> <code>420,000 TZS</code>.<br>
-            <strong>Hitaji 2:</strong> Kununua vitabu vya mafundisho | <strong>Unit:</strong> <code>Vipande (Pieces)</code> | <strong>Idadi:</strong> <code>100</code> | <strong>Gharama:</strong> <code>3000</code> &rarr; <strong>Fedha (Auto):</strong> <code>300,000 TZS</code>.
-          </div>
-
-          <!-- PICHA YA MFANO WA FOMU (VISUAL MOCKUP) -->
-          <div class="mockup-frame">
-            <div class="mockup-bar"><span class="dot" style="background:#EF4444;"></span><span class="dot" style="background:#F59E0B;"></span><span class="dot" style="background:#10B981;"></span><small style="color:#475569;font-weight:bold;margin-left:6px;">Picha ya Mfano: Visanduku Vya Kujikokotoa Kwenye Ukurasa wa Bajeti</small></div>
-            <div class="mock-grid">
-              <div class="mock-input"><small>1. Ofisi / Idara</small>Huduma za Uinjilisti &#9662;</div>
-              <div class="mock-input"><small>2. Malengo</small>Mkutano wa Injili wa Wiki 3</div>
-              <div class="mock-input"><small>3. Unit (Kipimo)</small>Siku (Days)</div>
-              <div class="mock-input"><small>4. Idadi</small>21</div>
-              <div class="mock-input"><small>5. Gharama / Kimoja</small>20,000</div>
-              <div class="mock-input" style="background:#E0F2FE;border-color:#0284C7;"><small>6. Fedha (Automatic)</small><strong>420,000 TZS</strong></div>
-            </div>
-            <div>
-              <span class="mock-btn" style="background:#005570;">&#128190; Hifadhi Kwenye Mfumo</span>
-              <span class="mock-btn" style="background:#0284C7;">&#128274; Confirm</span>
-              <span class="mock-btn" style="background:#15803D;">&#128228; Tuma kwa Mchungaji</span>
+          <div class="ui-screen">
+            <div class="ui-top"><span>&#128241; Picha ya Mfano: Kuweka App Kwenye Simu</span><div class="ui-dots"><span style="background:#EF4444;"></span><span style="background:#F59E0B;"></span><span style="background:#10B981;"></span></div></div>
+            <div class="ui-body">
+              <div class="ui-row">
+                <div class="ui-box"><small>Hatua ya 1 (Android Chrome)</small>Bofya &#8942; (Juu Kulia) &rarr; Chagua <strong>Install App</strong></div>
+                <div class="ui-box"><small>Hatua ya 2 (iPhone Safari)</small>Bofya Share &#8593; &rarr; Chagua <strong>Add to Home Screen</strong></div>
+                <div class="ui-box" style="background:#ECFDF5;border-color:#15803D;"><small>Matokeo</small>&#9989; App inaonekana kwenye kioo cha simu!</div>
+              </div>
             </div>
           </div>
         </div>
-        <!-- HATUA YA 2: WASHIRIKI, VYETI & UHAMISHO -->
-        <div class="step-card searchable-card">
-          <span class="step-badge">SEHEMU B • HATUA YA 2</span>
-          <h4>Daftari la Washiriki, Vyeti vya Ubatizo/Watoto & Barua za Uhamisho</h4>
-          <ol style="line-height:1.85; font-size:13.5px; padding-left:20px;">
-            <li>Fungua <strong>Ofisi ya Karani &rarr; Washiriki, Vikao & Nyaraka</strong>.</li>
-            <li>Kwenye kichupo cha <strong>1. Washiriki & Vyeti</strong>: Jaza jina kamili, jinsia, simu, alivyoingia (<em>Ubatizo / Ukiri / Uhamisho</em>), tarehe, na hali (<em>Hai</em>). Kwenye jedwali la chini utaona kitufe cha njano <strong>&#127894; Cheti</strong> cha kuchapisha Cheti cha Ubatizo papo hapo.</li>
-            <li>Kwenye kichupo cha <strong>2. Uhamisho</strong>: Chagua jina la mshiriki, aina ya uhamisho (<em>Kuhamia Out</em> au <em>Kuhamia Kwetu In</em>), kanisa husika, sababu na namba ya azimio la mkutano mkuu. Bofya <strong>&#128232; Barua PDF</strong> kuchapisha barua rasmi ya uhamisho.</li>
-            <li>Kwenye kichupo cha <strong>5. Watoto, Ndoa & Vyeti</strong>: Ukisajili mtoto aliyebarikiwa (<em>Kubarikiwa Mtoto</em>), kitufe cha kuchapisha <strong>Cheti cha Mtoto</strong> kinatokea pembeni.</li>
-          </ol>
-        </div>
 
-        <!-- HATUA YA 3: MUHTASARI WA KIKAO (MINUTES) -->
-        <div class="step-card searchable-card">
-          <span class="step-badge">SEHEMU B • HATUA YA 3</span>
-          <h4>Jinsi ya Kuandika Muhtasari Rasmi wa Kikao (Minutes)</h4>
-          <ol style="line-height:1.85; font-size:13.5px; padding-left:20px;">
-            <li>Bofya kichupo cha <strong>3. Vikao (Minutes)</strong>.</li>
-            <li><strong>Hatua ya 1:</strong> Chagua <em>Union Conference</em> (mfano: NTUC), andika <em>Filidi/Konferensi</em>, chagua tarehe (<strong>Siku ya wiki itajijaza yenyewe!</strong>), muda, mwenyekiti, katibu, fungu la neno, na sala.</li>
-            <li><strong>Hatua ya 2 (Mahudhurio & Akidi):</strong> Andika majina ya wajumbe waliohudhuria na ubofye <strong>+ Ongeza Mjumbe</strong>. Mfumo unahesabu <strong>Akidi (Quorum)</strong> yenyewe.</li>
-            <li><strong>Hatua ya 3 (Ajenda & Maazimio):</strong> Andika Namba ya Azimio (mfano: <code>2027/01/001</code>) na kichwa cha ajenda, kisha andika uamuzi kwenye kisanduku cha Word. Tumia <strong>+ Ongeza Ajenda Nyingine</strong> kwa ajenda zinazofuata, kisha bofya <strong>Hifadhi Muhtasari</strong>.</li>
+        <div class="book-chapter">
+          <div class="chap-header"><span class="chap-num">SURA YA 3</span><span class="chap-role">WATUMIAJI WOTE</span></div>
+          <h3>Jinsi ya Kuingia (Login), Kubadili Mwanga & Kupakia Picha ya Wasifu</h3>
+          <ol class="step-list">
+            <li>Andika <strong>Barua Pepe (Email)</strong> yako iliyosajiliwa na IT Admin na <strong>Nenosiri (Password)</strong> lako.</li>
+            <li>Bofya kitufe cha bluu <strong>INGIA KWENYE MFUMO</strong>. Mfumo utakutambua cheo chako (Karani, Katibu wa Mtaa, Mchungaji, Mzee, Mhazini, au IT) na kukupeleka moja kwa moja kwenye ofisi yako.</li>
+            <li><strong>Kubadili Mwanga (Dark/Light Mode):</strong> Bofya alama ya mwezi <strong>(&#9790;)</strong> juu kulia ili kupunguza mwanga mkali wa kioo wakati wa usiku.</li>
+            <li><strong>Kupakia Picha Yako:</strong> Bofya jina lako juu kulia &rarr; <strong>Pakia Picha Yako</strong>.</li>
           </ol>
-          <div class="example-box">
-            <strong class="ex-title">&#128161; Mfano wa Kuandika Azimio la Kikao:</strong>
-            <strong>Azimio Na.:</strong> <code>2027/01/004</code> | <strong>Ajenda:</strong> <code>Bajeti ya Idara ya Vijana</code><br>
-            <strong>Maelezo:</strong> Baada ya kupitia makadirio ya Idara ya Vijana ya TZS 850,000, <strong>IMEPIGIWA KURA NA KUAMULIWA:</strong> Kupitisha bajeti hiyo na kuiwasilisha kwa Mchungaji wa Mtaa. <em>Waliounga mkono: 14; Waliopinga: 0; Walioacha: 0.</em>
+          <div class="ui-screen">
+            <div class="ui-top"><span>&#128274; Picha ya Mfano: Ukurasa wa Kuingia (Login)</span><div class="ui-dots"><span style="background:#EF4444;"></span><span style="background:#F59E0B;"></span><span style="background:#10B981;"></span></div></div>
+            <div class="ui-body">
+              <div class="ui-row">
+                <div class="ui-box"><small>Barua Pepe (Email)</small>karani.pasiansi@sda.or.tz</div>
+                <div class="ui-box"><small>Nenosiri (Password)</small>&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;</div>
+              </div>
+              <span class="ui-btn" style="background:#005570;">INGIA KWENYE MFUMO</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- KUNDI LA 2: SURA 4 - 12 (KARANI WA KANISA & KATIBU WA MTAA) -->
+      <div id="grp-karani" class="chapter-group">
+        <div class="book-chapter">
+          <div class="chap-header"><span class="chap-num">SURA YA 4</span><span class="chap-role">KARANI & KATIBU WA MTAA</span></div>
+          <h3>Kikokotoo cha Uwezo wa Bajeti ya Kanisa (50% ya Sadaka za Kawaida)</h3>
+          <ol class="step-list">
+            <li>Fungua <strong>Ofisi ya Karani &rarr; Bajeti (50%)</strong>. (Kama wewe ni <em>Katibu wa Mtaa</em>, chagua kanisa husika kwenye kisanduku cha juu).</li>
+            <li>Kwenye kisanduku cha <strong>Makadirio ya Sadaka za Kawaida</strong>, ingiza jumla ya sadaka za kawaida zinazotarajiwa kwa mwaka (Mfano: <code>20,000,000</code>).</li>
+            <li>Mfumo utakokotoa <strong>50% (10,000,000 TZS)</strong> ambacho ndicho kiwango cha juu cha bajeti ya kanisa mahalia, na kuonyesha <strong>Salio Lililobaki</strong> kila unapoongeza hitaji.</li>
+          </ol>
+          <div class="ui-screen">
+            <div class="ui-top"><span>&#129518; Picha ya Mfano: Kikokotoo cha 50%</span></div>
+            <div class="ui-body">
+              <div class="ui-row">
+                <div class="ui-box"><small>Makadirio ya Sadaka (Mwaka)</small>20,000,000</div>
+                <div class="ui-box" style="background:#E0F2FE;"><small>Uwezo wa Kanisa (50%)</small><strong>10,000,000 TZS</strong></div>
+                <div class="ui-box" style="background:#DCFCE7;"><small>Salio Lililobaki (50%)</small><strong style="color:#15803D;">9,280,000 TZS</strong></div>
+              </div>
+            </div>
           </div>
         </div>
 
-        <!-- HATUA YA 4: BARUA RASMI & INBOX -->
-        <div class="step-card searchable-card">
-          <span class="step-badge">SEHEMU B • HATUA YA 4</span>
-          <h4>Jinsi ya Kuandika Barua Rasmi, Kupitishwa na Mchungaji & Kutumia Inbox</h4>
-          <ol style="line-height:1.85; font-size:13.5px; padding-left:20px;">
-            <li>Bofya kichupo cha <strong>7. Barua Rasmi & Inbox</strong>.</li>
-            <li>Jaza taarifa za kanisa lako: Kumb. Na., Tarehe, <strong>S.L.P (weka namba tu, mfano 401)</strong>, Mkoa, na namba ya simu (anza na <code>7...</code>, mfumo utaweka <code>+255</code> wenyewe).</li>
+        <div class="book-chapter">
+          <div class="chap-header"><span class="chap-num">SURA YA 5</span><span class="chap-role">KARANI & KATIBU WA MTAA</span></div>
+          <h3>Kujaza Fomu ya Bajeti (Units 1,500+, Idadi, Gharama & Fedha Automatic)</h3>
+          <ol class="step-list">
+            <li>Chagua <strong>1. Ofisi / Idara</strong> (mfano: <em>Idara ya Vijana</em>) na andika <strong>2. Malengo</strong> (lengo kuu moja la idara hiyo).</li>
+            <li>Kwenye sehemu ya mahitaji: Andika <strong>Hitaji</strong>, kisha kwenye <strong>Unit / Kipimo</strong> andika herufi 1–2 (mfano: <em>Vip...</em>, <em>Kg</em>, <em>Saf...</em>, <em>Wat...</em>) ili kuchagua kutoka kwenye orodha ya vipimo 1,500+.</li>
+            <li>Ingiza <strong>Idadi</strong> na <strong>Gharama kwa Kimoja</strong>. Kisanduku cha <strong>Fedha (TZS) kitajikokotoa chenyewe!</strong></li>
+            <li>Tumia <strong>+ Ongeza Hitaji Jingine</strong> kama lengo lina mahitaji mengi, kisha bofya <strong>Hifadhi Kwenye Mfumo</strong>.</li>
+          </ol>
+          <div class="ex-panel">
+            <strong class="lbl">&#128161; Mfano wa Kujaza:</strong>
+            <strong>Idara:</strong> Huduma za Watoto | <strong>Lengo:</strong> Kufundisha watoto masomo ya Sabato.<br>
+            <strong>Hitaji:</strong> Viti vya watoto | <strong>Unit:</strong> <code>Vipande (Pieces)</code> | <strong>Idadi:</strong> <code>20</code> | <strong>Gharama:</strong> <code>15000</code> &rarr; <strong>Fedha (Auto):</strong> <code>300,000 TZS</code>.
+          </div>
+          <div class="ui-screen">
+            <div class="ui-top"><span>&#128221; Picha ya Mfano: Visanduku Vya Kujikokotoa</span></div>
+            <div class="ui-body">
+              <div class="ui-row">
+                <div class="ui-box"><small>Hitaji</small>Viti vya watoto</div>
+                <div class="ui-box"><small>Unit (Kipimo)</small>Vipande (Pieces)</div>
+                <div class="ui-box"><small>Idadi</small>20</div>
+              </div>
+              <div class="ui-row">
+                <div class="ui-box"><small>Gharama / Kimoja</small>15,000</div>
+                <div class="ui-box" style="background:#E0F2FE;"><small>Fedha (Automatic)</small><strong>300,000 TZS</strong></div>
+                <div class="ui-box"><small>Chanzo</small>Bajeti ya Kanisa (50%)</div>
+              </div>
+              <span class="ui-btn" style="background:#005570;">&#128190; Hifadhi Kwenye Mfumo</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="book-chapter">
+          <div class="chap-header"><span class="chap-num">SURA YA 6</span><span class="chap-role">KARANI & KATIBU WA MTAA</span></div>
+          <h3>Kuthibitisha (Confirm), Kutuma kwa Mchungaji & Kurekebisha Iliyorudishwa</h3>
+          <ol class="step-list">
+            <li>Ukishamaliza kuingiza bajeti za idara zote, bofya <strong>Confirm</strong> ili kufunga rasimu.</li>
+            <li>Bofya <strong>Tuma / Resend kwa Mchungaji</strong>. Hali itabadilika kuwa <em>Inasubiri</em>.</li>
+            <li>Endapo Mchungaji atarudisha kipengele fulani (<em>Imerudishwa</em>), utaona maelekezo yake chini ya hali. Bofya <strong>Edit</strong>, rekebisha kisha bofya <strong>Tuma / Resend kwa Mchungaji</strong>.</li>
+          </ol>
+        </div>
+
+        <div class="book-chapter">
+          <div class="chap-header"><span class="chap-num">SURA YA 7</span><span class="chap-role">KARANI & KATIBU WA MTAA</span></div>
+          <h3>Daftari la Washiriki & Kuchapisha Vyeti vya Ubatizo</h3>
+          <ol class="step-list">
+            <li>Fungua <strong>Ofisi ya Karani &rarr; Washiriki, Vikao & Nyaraka</strong> (Kichupo cha <strong>1. Washiriki & Vyeti</strong>).</li>
+            <li>Jaza Jina Kamili, Jinsia (ME/KE), Simu, Alivyoingia (<em>Ubatizo / Ukiri / Uhamisho</em>), Tarehe, na Hali (<em>Hai</em>).</li>
+            <li>Kwenye jedwali la washiriki, bofya kitufe cha njano <strong>&#127894; Cheti</strong> pembeni ya jina la mshiriki ili kuchapisha <strong>Cheti Rasmi cha Ubatizo</strong> chenye nembo ya SDA.</li>
+          </ol>
+        </div>
+
+        <div class="book-chapter">
+          <div class="chap-header"><span class="chap-num">SURA YA 8</span><span class="chap-role">KARANI & KATIBU WA MTAA</span></div>
+          <h3>Uhamisho wa Washiriki (Transfer In / Out) & Barua ya Uhamisho</h3>
+          <ol class="step-list">
+            <li>Fungua kichupo cha <strong>2. Uhamisho</strong>.</li>
+            <li>Chagua jina la mshiriki, aina ya uhamisho (<em>Kuhamia Out</em> au <em>Kuhamia Kwetu In</em>), kanisa husika, sababu, na namba ya azimio la mkutano mkuu (mfano: <code>2027/08</code>).</li>
+            <li>Bofya <strong>&#128232; Barua PDF</strong> kwenye jedwali ili kuchapisha barua rasmi ya uhamisho.</li>
+          </ol>
+        </div>
+
+        <div class="book-chapter">
+          <div class="chap-header"><span class="chap-num">SURA YA 9</span><span class="chap-role">KARANI & KATIBU WA MTAA</span></div>
+          <h3>Kuandaa Muhtasari Rasmi wa Kikao (Minutes, Siku Automatic & Akidi)</h3>
+          <ol class="step-list">
+            <li>Fungua kichupo cha <strong>3. Vikao (Minutes)</strong>.</li>
+            <li><strong>Hatua ya 1:</strong> Chagua <em>Union Conference</em> (NTUC/STUM/ECD), jaza <em>Filidi/Konferensi</em>, Namba ya Kikao, na Tarehe (<strong>Siku ya wiki itajijaza yenyewe!</strong>).</li>
+            <li><strong>Hatua ya 2 (Mahudhurio):</strong> Andika majina ya wajumbe waliohudhuria na ubofye <strong>+ Ongeza Mjumbe</strong>. Mfumo unakokotoa <strong>Akidi (Quorum)</strong> yenyewe.</li>
+            <li><strong>Hatua ya 3 (Ajenda & Maazimio):</strong> Jaza Namba ya Azimio (mfano: <code>2027/01/001</code>), Kichwa cha Ajenda, na uamuzi uliopigiwa kura, kisha bofya <strong>Hifadhi Muhtasari</strong>.</li>
+          </ol>
+          <div class="ex-panel">
+            <strong class="lbl">&#128161; Mfano wa Azimio la Kikao:</strong>
+            <strong>Azimio Na.:</strong> <code>2027/01/002</code> | <strong>Ajenda:</strong> <code>Ukarabati wa Paa la Kanisa</code><br>
+            <strong>Maelezo:</strong> Baada ya taarifa ya Kamati ya Ujenzi, <strong>IMEPIGIWA KURA NA KUAMULIWA:</strong> Kuanza ukarabati mwezi ujao. <em>Waliounga mkono: 16; Waliopinga: 0; Walioacha: 0.</em>
+          </div>
+        </div>
+
+        <div class="book-chapter">
+          <div class="chap-header"><span class="chap-num">SURA YA 10</span><span class="chap-role">KARANI & KATIBU WA MTAA</span></div>
+          <h3>Sajili Viongozi, Watoto Waliobarikiwa & Ndoa Takatifu</h3>
+          <ol class="step-list">
+            <li><strong>Viongozi (Kichupo cha 4):</strong> Sajili viongozi wote wa kanisa kwa mwaka husika. Orodha hii ndiyo inayotumiwa na mfumo kukokotoa akidi ya baraza la kanisa.</li>
+            <li><strong>Watoto & Ndoa (Kichupo cha 5):</strong> Sajili watoto waliobarikiwa (na kuchapisha <strong>Cheti cha Mtoto</strong>), ndoa zilizofungwa, mali/hati za kanisa, na matangazo ya Sabato.</li>
+          </ol>
+        </div>
+
+        <div class="book-chapter">
+          <div class="chap-header"><span class="chap-num">SURA YA 11</span><span class="chap-role">KARANI & KATIBU WA MTAA</span></div>
+          <h3>Kutoa Ripoti 20 za Kanisa (Ushirika & Fedha)</h3>
+          <ol class="step-list">
+            <li>Fungua kichupo cha <strong>6. Ripoti 20</strong>.</li>
+            <li>Chagua ripoti unayoitaka kati ya 1 hadi 20 (mfano: <em>Ripoti ya Robo Kwenda Konferensi</em>, <em>Takwimu za Kijinsia</em>, au <em>Muhtasari wa Bajeti</em>).</li>
+            <li>Bofya <strong>Print / PDF</strong>, <strong>Word</strong>, au <strong>Excel</strong> juu ya ukurasa kupakua ripoti hiyo.</li>
+          </ol>
+        </div>
+
+        <div class="book-chapter">
+          <div class="chap-header"><span class="chap-num">SURA YA 12</span><span class="chap-role">KARANI & KATIBU WA MTAA</span></div>
+          <h3>Kuandika Barua Rasmi, Kupitishwa na Mchungaji & Kutumia Inbox</h3>
+          <ol class="step-list">
+            <li>Fungua kichupo cha <strong>7. Barua Rasmi & Inbox</strong>.</li>
+            <li>Jaza S.L.P (weka namba tu, mfano <code>401</code>), Mkoa, na Simu (anza na <code>7...</code>, mfumo utaweka <code>+255</code> wenyewe).</li>
             <li>Jaza anwani ya Mpokeaji Mkuu na ngazi za <strong>Kupitia kwa</strong> (mfano: <em>Mchungaji wa Mtaa</em>).</li>
-            <li>Andika <strong>Kichwa cha Barua (YAH)</strong> (kitakaa katikati ya barua) na uandike barua yako kwenye <strong>Word Editor</strong> (unaweza kuweka namba <code>1, 2, 3</code> au nukta <code>•</code> na zitakaa ndani ya karatasi ya A4).</li>
-            <li>Bofya <strong>Hifadhi & Tuma Barua</strong>. Barua itaenda kwa Mchungaji wa Mtaa. Mchungaji akishaipitisha, utaona vitufe viwili: <strong>PDF (Bila Maoni)</strong> na <strong>PDF (Yenye Maoni ya Mchungaji)</strong>.</li>
+            <li>Andika <strong>YAH</strong> (itakaa katikati ya barua) na uandike maelezo kwenye Word Editor, kisha bofya <strong>Hifadhi & Tuma Barua</strong>.</li>
+            <li>Mchungaji akishaipitisha, utaona vitufe viwili: <strong>PDF (Bila Maoni)</strong> na <strong>PDF (Yenye Maoni ya Mchungaji)</strong>.</li>
           </ol>
-
-          <div class="mockup-frame">
-            <div class="mockup-bar"><span class="dot" style="background:#EF4444;"></span><span class="dot" style="background:#F59E0B;"></span><span class="dot" style="background:#10B981;"></span><small style="color:#475569;font-weight:bold;margin-left:6px;">Picha ya Mfano: Vitufe Vinavyotokea Baada ya Mchungaji Kupitisha Barua</small></div>
-            <div style="font-size:12px; color:#0F172A; margin-bottom:6px;"><strong>Hali:</strong> <span style="color:#15803D;font-weight:bold;">Imepitishwa</span> — <em>Maoni ya Mch: "Imepitishwa kwa baraka zote"</em></div>
-            <span class="mock-btn" style="background:#D97706;">&#128424; PDF (Bila Maoni)</span>
-            <span class="mock-btn" style="background:#15803D;">&#128172; PDF (Yenye Maoni)</span>
-            <span class="mock-btn" style="background:#0284C7;">&#128196; Word</span>
+          <div class="ui-screen">
+            <div class="ui-top"><span>&#9993; Picha ya Mfano: Barua Iliyopitishwa & Sanduku la Inbox</span></div>
+            <div class="ui-body">
+              <div class="ui-box" style="margin-bottom:8px;"><small>Barua Zilizotumwa (Hali: Imepitishwa)</small><strong>YAH: MAOMBI YA KIBALI CHA KAMBI</strong> — <em>Maoni ya Mch: "Imepitishwa kwa baraka zote"</em><br><span class="ui-btn" style="background:#D97706;">&#128424; PDF (Bila Maoni)</span><span class="ui-btn" style="background:#15803D;">&#128172; PDF (Yenye Maoni)</span><span class="ui-btn" style="background:#0284C7;">&#128196; Word</span></div>
+            </div>
           </div>
         </div>
       </div>
-      <!-- SEHEMU YA 2: MWONGOZO WA VIONGOZI WENGINE -->
-      <div id="sec-others" class="guide-section">
-        <div class="step-card searchable-card">
-          <span class="step-badge">OFISI YA MCHUNGAJI WA MTAA</span>
-          <h4>1. Idhini ya Bajeti, Kitabu cha Bajeti A4, Barua & Miongozo</h4>
-          <ul style="line-height:1.85; font-size:13.5px; padding-left:20px;">
-            <li><strong>Idhini ya Bajeti:</strong> Fungua <em>Idhini ya Bajeti za Makanisa</em>, kagua vipengele vilivyotumwa na Karani, kisha bofya <strong>Idhinisha</strong> au <strong>Rudisha</strong> (na kuandika maelekezo).</li>
-            <li><strong>Kitabu cha Bajeti A4:</strong> Bofya <em>Kitabu cha Bajeti A4</em>, chagua <em>Kanisa Moja</em> au <em>Mtaa Mzima</em>, kisha bofya <strong>Chapisha Kitabu A4 / Pakua PDF</strong>. Kitabu kinatoka na kava rasmi, nembo za idara, uchambuzi wa asilimia/chati, na kalenda halisi ya matukio ya mfumo.</li>
-            <li><strong>Idhini ya Barua:</strong> Bofya <strong>Soma Yote</strong> kuona barua nzima kutoka juu hadi chini. Ukibofya <strong>Pitisha</strong>, vitufe vya kuhariri vinatoweka na badala yake vinakuja vitufe vya <strong>Print Barua</strong> na <strong>Pakua Barua</strong>.</li>
-            <li><strong>Miongozo & Ngazi za Juu:</strong> Pakia <em>Kanuni ya Kanisa</em>, <em>Mwongozo wa Mzee</em>, na barua za <em>GC, ECD, NTUC/STUM, au Konferensi</em> ili viongozi wote wazione.</li>
-          </ul>
+
+      <!-- KUNDI LA 3: SURA 13 - 17 (MCHUNGAJI WA MTAA) -->
+      <div id="grp-mchungaji" class="chapter-group">
+        <div class="book-chapter">
+          <div class="chap-header"><span class="chap-num">SURA YA 13</span><span class="chap-role">MCHUNGAJI WA MTAA</span></div>
+          <h3>Kusoma Dashboard & Takwimu za Makanisa Yote ya Mtaa</h3>
+          <ol class="step-list">
+            <li>Unapoingia kama <strong>Mchungaji wa Mtaa</strong>, unaona kadi 4 za muhtasari: <em>Bajeti ya Mtaa, Bajeti Zinasubiri, Barua Zinasubiri,</em> na <em>Washiriki Hai</em>.</li>
+            <li>Tumia kichujio cha juu kuchagua <strong>Makanisa Yote ya Mtaa</strong> au kanisa moja moja ili kulinganisha takwimu na chati.</li>
+          </ol>
         </div>
 
-        <div class="step-card searchable-card">
-          <span class="step-badge">OFISI YA MZEE WA KANISA</span>
-          <h4>2. Kupanga Ratiba ya Sabato & Uchungaji</h4>
-          <ul style="line-height:1.85; font-size:13.5px; padding-left:20px;">
-            <li><strong>Ratiba ya Sabato & Wahubiri:</strong> Jaza tarehe ya Sabato, mhubiri, na mzee wa zamu kisha bofya <strong>Hifadhi & Tuma kwa Karani</strong>. Ratiba hiyo inaenda moja kwa moja kwenye Inbox ya Karani.</li>
-            <li><strong>Uchungaji & Ziara:</strong> Sajili wagonjwa waliotembelewa, waliofifia imani, na timu ya wazee/mashemasi waliohudumu.</li>
-          </ul>
+        <div class="book-chapter">
+          <div class="chap-header"><span class="chap-num">SURA YA 14</span><span class="chap-role">MCHUNGAJI WA MTAA</span></div>
+          <h3>Kukagua, Kuidhinisha au Kurudisha Bajeti za Makanisa</h3>
+          <ol class="step-list">
+            <li>Bofya <strong>Ofisi ya Mchungaji &rarr; Idhini ya Bajeti za Makanisa</strong> (au bofya kichupo cha <strong>Bajeti</strong>).</li>
+            <li>Utaona bajeti ikiwa imepangwa kwa kila idara na lengo kama ilivyoandaliwa na Karani.</li>
+            <li>Bofya <strong>&#9989; Idhinisha</strong> kwa kila kipengele sahihi, <strong>&#8617; Rudisha</strong> (na kuandika sababu kwa Karani), au <strong>&#9989; Idhinisha Zote</strong> kwa mkupuo.</li>
+          </ol>
         </div>
 
-        <div class="step-card searchable-card">
-          <span class="step-badge">OFISI YA MWEKA HAZINA (KANISA & MTAA)</span>
-          <h4>3. Mapato (Mgawanyo wa 50%/50%), Matumizi & Risiti</h4>
-          <ul style="line-height:1.85; font-size:13.5px; padding-left:20px;">
-            <li><strong>Mapato & Mgawanyo Automatic:</strong> Unapoingiza <em>Sadaka za Kawaida (50% / 50%)</em>, mfumo unagawanya nusu kwenda <strong>Fungu la Kanisa (50%)</strong> na nusu kwenda <strong>Konferensi (50%)</strong> kiotomatiki, na kutoa kitufe cha kuchapisha <strong>Risiti</strong>.</li>
-            <li><strong>Matumizi Dhidi ya Bajeti:</strong> Chagua hitaji lililoidhinishwa kwenye bajeti na uingize malipo yaliyofanyika; mfumo unakokotoa <strong>Salio Halisi la Kanisa</strong> papo hapo.</li>
-          </ul>
+        <div class="book-chapter">
+          <div class="chap-header"><span class="chap-num">SURA YA 15</span><span class="chap-role">MCHUNGAJI WA MTAA</span></div>
+          <h3>Kutengeneza & Kuchapisha Kitabu Rasmi cha Bajeti (A4)</h3>
+          <ol class="step-list">
+            <li>Bofya <strong>Kitabu cha Bajeti A4</strong> kwenye menyu ya kushoto.</li>
+            <li>Chagua aina ya kitabu: <strong>Kitabu cha Kanisa Moja</strong> au <strong>Kitabu cha Mtaa Mzima</strong>, kisha hakikisha jina la Union na Filidi/Konferensi.</li>
+            <li>Bofya <strong>&#128424; Chapisha Kitabu A4 / Pakua PDF</strong>. Kitabu kinatoka na kava rasmi la rangi, nembo za kila idara, uchambuzi wa chati na asilimia, kalenda halisi ya matukio ya mfumo, na kava la nyuma la saini.</li>
+          </ol>
         </div>
 
-        <div class="step-card searchable-card">
-          <span class="step-badge">USIMAMIZI WA TEHAMA (IT ADMIN)</span>
-          <h4>4. Kusajili Mitaa, Makanisa & Watumiaji Wote</h4>
-          <ul style="line-height:1.85; font-size:13.5px; padding-left:20px;">
-            <li><strong>Mitaa & Makanisa:</strong> Sajili mtaa mpya kisha uongeze makanisa mengi kwa mkupuo kwa kuyatenganisha kwa koma (<code>,</code>).</li>
-            <li><strong>Watumiaji:</strong> Sajili <em>Karani, Katibu wa Mtaa, Mchungaji, Mzee, Mweka Hazina wa Kanisa, Mweka Hazina wa Mtaa,</em> na <em>IT</em>.</li>
-          </ul>
+        <div class="book-chapter">
+          <div class="chap-header"><span class="chap-num">SURA YA 16</span><span class="chap-role">MCHUNGAJI WA MTAA</span></div>
+          <h3>Kusoma, Kuhariri & Kupitisha Barua Rasmi za Makanisa</h3>
+          <ol class="step-list">
+            <li>Bofya <strong>Barua, Miongozo & Matangazo</strong>. Utaona barua za makanisa ya mtaa wako pekee.</li>
+            <li>Bofya <strong>&#128065; Soma Yote</strong> ili kusoma barua nzima kutoka juu hadi chini.</li>
+            <li>Bofya <strong>&#9989; Pitisha</strong> (na kuandika maoni yako yatakayokaa chini ya anwani ya Mchungaji). Ukishaipitisha, vitufe vya kuhariri vinatoweka na badala yake vinakuja vitufe vya <strong>Print Barua</strong> na <strong>Pakua Barua</strong>.</li>
+          </ol>
+        </div>
+
+        <div class="book-chapter">
+          <div class="chap-header"><span class="chap-num">SURA YA 17</span><span class="chap-role">MCHUNGAJI WA MTAA</span></div>
+          <h3>Kupakia Miongozo ya Kanisa (Kanuni, Mzee) & Barua za Ngazi za Juu</h3>
+          <ol class="step-list">
+            <li>Kwenye ukurasa huohuo wa <em>Barua & Miongozo</em>, shuka kwenye kadi ya <strong>Pakia Miongozo ya Kanisa & Barua za Ngazi za Juu</strong>.</li>
+            <li>Chagua ngazi (<em>GC, ECD, NTUC, STUM, Konferensi, Kanuni ya Kanisa, Mwongozo wa Mzee, au Miongozo ya Idara</em>), ambatisha faili (PDF/Word/Excel), na ubofye <strong>Chapisha Mwongozo kwa Watumiaji Wote</strong>.</li>
+          </ol>
         </div>
       </div>
-      <!-- SEHEMU YA 3: MAKTABA YA MIONGOZO & BARUA ZA NGAZI ZA JUU -->
-      <div id="sec-manuals" class="guide-section">
-        <div class="card" style="border-left: 5px solid var(--sda-gold);">
-          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
-            <h3>&#128218; Maktaba ya Miongozo ya Kanisa & Barua za Ngazi za Juu</h3>
-            <select id="filterManualLevel" style="width:250px;" onchange="renderAllManuals()">
-              <option value="ALL">Ngazi Zote & Miongozo Yote</option>
+
+      <!-- KUNDI LA 4: SURA 18 - 20 (MZEE WA KANISA) -->
+      <div id="grp-mzee" class="chapter-group">
+        <div class="book-chapter">
+          <div class="chap-header"><span class="chap-num">SURA YA 18</span><span class="chap-role">MZEE WA KANISA</span></div>
+          <h3>Kupanga Ratiba ya Wahubiri & Huduma za Sabato</h3>
+          <ol class="step-list">
+            <li>Fungua <strong>Ofisi ya Mzee wa Kanisa &rarr; 1. Ratiba ya Sabato & Wahubiri</strong>.</li>
+            <li>Chagua tarehe ya Sabato, aina ya Sabato (mfano: <em>Sabato ya Meza ya Bwana</em>), jina la Mhubiri, na Mzee wa Zamu.</li>
+            <li>Bofya <strong>&#128228; Hifadhi & Tuma kwa Karani</strong>. Ratiba hiyo inaenda moja kwa moja kwenye Inbox ya Karani ili itangazwe kanisani.</li>
+          </ol>
+        </div>
+
+        <div class="book-chapter">
+          <div class="chap-header"><span class="chap-num">SURA YA 19</span><span class="chap-role">MZEE WA KANISA</span></div>
+          <h3>Ufuatiliaji wa Wagonjwa, Wafiwa & Waliofifia Imani</h3>
+          <ol class="step-list">
+            <li>Bofya kichupo cha <strong>2. Uchungaji, Ziara & Wagonjwa</strong>.</li>
+            <li>Sajili tarehe ya ziara, aina ya huduma, jina la mshiriki/familia iliyotembelewa, wazee/mashemasi walioenda, na hatua zinazofuata.</li>
+          </ol>
+        </div>
+
+        <div class="book-chapter">
+          <div class="chap-header"><span class="chap-num">SURA YA 20</span><span class="chap-role">MZEE WA KANISA</span></div>
+          <h3>Ufuatiliaji wa Malengo ya Idara & Muhtasari wa Vikao</h3>
+          <ol class="step-list">
+            <li>Tumia vichupo vya <strong>3. Ufuatiliaji wa Malengo & Bajeti</strong> na <strong>4. Muhtasari wa Vikao</strong> kukagua malengo ya idara zote zilizoidhinishiwa bajeti na kufuatilia utekelezaji wake.</li>
+          </ol>
+        </div>
+      </div>
+
+      <!-- KUNDI LA 5: SURA 21 - 23 (MWEKA HAZINA WA KANISA & MTAA) -->
+      <div id="grp-mhazini" class="chapter-group">
+        <div class="book-chapter">
+          <div class="chap-header"><span class="chap-num">SURA YA 21</span><span class="chap-role">MWEKA HAZINA (KANISA & MTAA)</span></div>
+          <h3>Kuingiza Mapato ya Sabato & Mgawanyo wa 50% / 50% Automatic</h3>
+          <ol class="step-list">
+            <li>Fungua <strong>Ofisi ya Mweka Hazina &rarr; 1. Mapato & Mgawanyo (50%/50%)</strong>. (Kama wewe ni <em>Mweka Hazina wa Mtaa</em>, chagua kanisa husika juu).</li>
+            <li>Chagua aina ya mapato: Ukibofya <strong>Sadaka za Kawaida (50% / 50%)</strong> na kuingiza kiasi (mfano: <code>200,000</code>), mfumo unagawanya <strong>100,000 TZS (Fungu la Kanisa)</strong> na <strong>100,000 TZS (Fungu la Konferensi)</strong> kiotomatiki!</li>
+            <li>Bofya <strong>&#128190; Hifadhi & Toa Risiti</strong>, kisha ubofye <strong>&#128424; Risiti</strong> kwenye jedwali kuchapisha risiti rasmi ya SDA.</li>
+          </ol>
+          <div class="ui-screen">
+            <div class="ui-top"><span>&#128176; Picha ya Mfano: Mgawanyo Automatic wa Sadaka za Kawaida</span></div>
+            <div class="ui-body">
+              <div class="ui-row">
+                <div class="ui-box"><small>Aina ya Mapato</small>Sadaka za Kawaida (50% / 50%)</div>
+                <div class="ui-box"><small>Kiasi Kilichopokelewa</small>200,000 TZS</div>
+                <div class="ui-box" style="background:#DCFCE7;"><small>Kanisa (50%)</small><strong style="color:#15803D;">100,000 TZS</strong></div>
+                <div class="ui-box" style="background:#E0F2FE;"><small>Konferensi (50%)</small><strong style="color:#005570;">100,000 TZS</strong></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="book-chapter">
+          <div class="chap-header"><span class="chap-num">SURA YA 22</span><span class="chap-role">MWEKA HAZINA (KANISA & MTAA)</span></div>
+          <h3>Kurekodi Matumizi Dhidi ya Bajeti Iliyoidhinishwa</h3>
+          <ol class="step-list">
+            <li>Fungua kichupo cha <strong>2. Matumizi Dhidi ya Bajeti</strong>.</li>
+            <li>Chagua <em>Ofisi / Idara</em>, chagua kipengele kutoka kwenye orodha ya bajeti iliyoidhinishwa, jaza mpokeaji/vocha na kiasi kilicholipwa, kisha bofya <strong>Hifadhi Matumizi</strong>.</li>
+          </ol>
+        </div>
+
+        <div class="book-chapter">
+          <div class="chap-header"><span class="chap-num">SURA YA 23</span><span class="chap-role">MWEKA HAZINA (KANISA & MTAA)</span></div>
+          <h3>Taarifa ya Fedha ya Kanisa, Salio Halisi & Fedha za Konferensi</h3>
+          <ol class="step-list">
+            <li>Fungua kichupo cha <strong>3. Taarifa ya Fedha & Konferensi</strong> kuona jumla ya mapato, fedha zinazopelekwa Konferensi, bajeti iliyoidhinishwa, matumizi halisi, na <strong>Salio Halisi la Kanisa</strong>.</li>
+          </ol>
+        </div>
+      </div>
+
+      <!-- KUNDI LA 6: SURA 24 - 25 (IT ADMIN & MAKTABA YA MIONGOZO) -->
+      <div id="grp-it" class="chapter-group">
+        <div class="book-chapter">
+          <div class="chap-header"><span class="chap-num">SURA YA 24</span><span class="chap-role">IT SUPER ADMIN</span></div>
+          <h3>Usajili wa Mitaa (50+), Makanisa, Watumiaji & Backup ya Mfumo</h3>
+          <ol class="step-list">
+            <li><strong>Sajili Mitaa & Makanisa:</strong> Kwenye <em>Utawala (IT Admin)</em>, sajili mtaa mpya kisha uongeze makanisa mengi kwa mkupuo kwa kuyatenganisha kwa koma (<code>,</code>).</li>
+            <li><strong>Sajili Watumiaji:</strong> Chagua cheo (<em>Karani, Katibu wa Mtaa, Mchungaji, Mzee, Mhazini, Mhazini wa Mtaa, IT</em>). Kwa vyeo vya ngazi ya mtaa, mfumo unajaza <code>ALL</code> kwenye kisanduku cha kanisa kiotomatiki.</li>
+            <li><strong>Usalama & Backup:</strong> Tumia <em>Maintenance Mode</em> unapofanya matengenezo, na ubofye <strong>Pakua Backup Kamili (JSON)</strong> kuhifadhi nakala ya mfumo mzima.</li>
+          </ol>
+        </div>
+
+        <div class="book-chapter" id="manualsChapterCard">
+          <div class="chap-header"><span class="chap-num">SURA YA 25</span><span class="chap-role">WATUMIAJI WOTE</span></div>
+          <h3>Maktaba ya Miongozo ya Kanisa & Barua za Ngazi za Juu (GC, ECD, Union, Konferensi)</h3>
+          <p style="font-size:13.5px; margin-bottom:12px;">Hapa chini unaweza kusoma na kupakua <strong>Kanuni ya Kanisa</strong>, <strong>Mwongozo wa Mzee</strong>, <strong>Miongozo ya Idara</strong>, na nyaraka zote kutoka <strong>GC, ECD, Union (NTUC/STUM), na Konferensi/Filidi</strong> zilizopakiwa na Mchungaji:</p>
+          <div style="margin-bottom:12px;" class="no-print">
+            <select id="filterManualLevel" style="max-width:320px;" onchange="renderAllManuals()">
+              <option value="ALL">Onyesha Ngazi Zote & Miongozo Yote</option>
               <option value="General Conference (GC)">General Conference (GC)</option>
               <option value="East-Central Africa Division (ECD)">East-Central Africa Division (ECD)</option>
               <option value="Northern Tanzania Union Conference (NTUC)">Northern Tanzania Union Conference (NTUC)</option>
@@ -213,22 +430,23 @@
   <script src="app.js"></script>
   <script>
     const user = checkAuth(['karani', 'katibu_mtaa', 'mchungaji', 'mzee', 'mhazini', 'mhazini_mtaa', 'it']);
-    buildShell(user, "Mwongozo, Mifano & Miongozo ya Kanisa", "Mafunzo ya Hatua kwa Hatua & Nyaraka za Ngazi za Juu");
+    buildShell(user, "Kitabu cha Mafunzo (Sura 25) & Miongozo", "Mwongozo wa Hatua kwa Hatua, Mifano & Nyaraka za Ngazi za Juu");
     let manualsData = [];
 
-    function showGuideTab(tabName, btn) {
-      document.querySelectorAll('.guide-section').forEach(s => s.classList.remove('active'));
-      document.querySelectorAll('.g-btn').forEach(b => b.classList.remove('active'));
-      const target = document.getElementById('sec-' + tabName);
+    function openManualGroup(grpName, btn) {
+      document.querySelectorAll('.chapter-group').forEach(g => g.classList.remove('active'));
+      document.querySelectorAll('.r-tab').forEach(b => b.classList.remove('active'));
+      const target = document.getElementById('grp-' + grpName);
       if (target) target.classList.add('active');
       if (btn) btn.classList.add('active');
     }
 
-    function filterGuideCards() {
-      const q = document.getElementById('guideSearch').value.toLowerCase();
-      document.querySelectorAll('.guide-section').forEach(s => s.classList.add('active'));
-      document.querySelectorAll('.searchable-card').forEach(card => {
-        card.style.display = (!q || card.textContent.toLowerCase().includes(q)) ? 'block' : 'none';
+    function searchManualChapters() {
+      const q = document.getElementById('manualSearchInput').value.toLowerCase();
+      if (!q) return;
+      document.querySelectorAll('.chapter-group').forEach(g => g.classList.add('active'));
+      document.querySelectorAll('.book-chapter').forEach(ch => {
+        ch.style.display = ch.textContent.toLowerCase().includes(q) ? 'block' : 'none';
       });
     }
 
@@ -276,14 +494,15 @@
       `).join('') || `<p style="color:var(--text-muted);">Hakuna mwongozo au waraka uliopakiwa kwenye kipengele hiki bado.</p>`;
     }
 
-    // Kama mtumiaji amekuja kupitia kiungo cha "Miongozo & Ngazi za Juu" (?tab=manuals)
+    // Fungua Sura ya 25 moja kwa moja kama mtumiaji amekuja kupitia "Miongozo & Ngazi za Juu"
     const urlParams = new URLSearchParams(window.location.search);
     if (urlParams.get('tab') === 'manuals') {
-      const btns = document.querySelectorAll('.g-btn');
-      showGuideTab('manuals', btns[2]);
+      const tabs = document.querySelectorAll('.r-tab');
+      openManualGroup('it', tabs[5]);
     }
 
     fetchGlobalManuals();
   </script>
 </body>
 </html>
+
