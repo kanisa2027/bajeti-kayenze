@@ -356,12 +356,13 @@
     async function init() {
       const dists = await fetchDistricts(user.token);
       const chSel = document.getElementById('churchSelect');
-      if (user.church && user.church !== 'ALL') {
-        chSel.innerHTML = `<option value="${user.church}">${user.church}</option>`;
-        chSel.disabled = true;
-      } else {
-        (dists[user.district] || Object.values(dists).flat()).forEach(c => chSel.innerHTML += `<option value="${c}">${c}</option>`);
-      }
+   if (user.role === 'karani' && user.church && user.church !== 'ALL') {
+  chSel.innerHTML = `<option value="${user.church}">${user.church}</option>`;
+  chSel.disabled = true;
+} else {
+  (dists[user.district] || Object.values(dists).flat()).forEach(c => chSel.innerHTML += `<option value="${c}">${c}</option>`);
+}
+
       const allChNames = Object.values(dists).flat();
       document.getElementById('allChurchesList').innerHTML = allChNames.map(c => `<option value="${c}">`).join('');
       const oSel = document.getElementById('oRole');
