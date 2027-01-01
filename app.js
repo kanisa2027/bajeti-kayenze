@@ -194,6 +194,8 @@ function buildShell(user, pageTitle, pageSubtitle) {
             </div>
             <div onclick="document.getElementById('userAvatarInput').click()" style="padding:11px 14px; display:block; font-size:13px; border-bottom:1px solid #CBD5E1; cursor:pointer; color:#005570; font-weight:700;">
               &#128247; Pakia Picha Yako
+                          <div onclick="changeMyPassword()" style="padding:11px 14px; display:block; font-size:13px; border-bottom:1px solid #CBD5E1; cursor:pointer; color:#0F172A; font-weight:700;">
+              &#128273; Badili Nenosiri Langu
             </div>
             <a onclick="logout()" style="color:#B91C1C !important; font-weight:700;">&#128682; Toka (Logout)</a>
           </div>
