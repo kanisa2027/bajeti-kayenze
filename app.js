@@ -1,4 +1,4 @@
-// app.js - Ubongo wa Mfumo Wenye Kasi ya Juu (Batch Commit & Instant Cache)
+// app.js - Ubongo wa Mfumo Wenye Kasi ya Juu
 const API_KEY = "AIzaSyAJuGAzt-iO9czObVVs24OfWp3UPYMis6Y";
 const PROJECT_ID = "bajeti-ya-kanisa";
 const G_COM = String.fromCharCode(103,111,111,103,108,101,97,112,105,115,46,99,111,109);
@@ -20,6 +20,7 @@ const SDA_DEPARTMENTS = [
   { group: "VIJANA, WATOTO & FAMILIA", items: ["Huduma za Watoto (Children's Ministries)", "Wavumbuzi (Adventurers)", "Watafuta Njia (Pathfinders)", "Mabalozi (Ambassadors)", "Vijana Wakubwa (AY / Young Adults)", "Huduma za Wanawake (Dorcas)", "Huduma za Wanaume (AMO)", "Huduma za Familia (Family Ministries)"] },
   { group: "ELIMU, AFYA & MAENDELEO", items: ["Idara ya Elimu (Education)", "Idara ya Afya na Kiasi (Health)", "Idara ya Uchapishaji (Publishing)", "Idara ya Uhuru wa Kidini (PARL)", "Idara ya Miradi & Ujenzi", "Idara ya Mazingira & Usafi", "Idara ya Usalama & Mapokezi"] }
 ];
+
 function checkAuth(allowedRoles = []) {
   const user = JSON.parse(localStorage.getItem('sda_user'));
   if (!user || !user.token) { window.location.href = "index.html"; return null; }
@@ -86,7 +87,7 @@ function buildShell(user, pageTitle, pageSubtitle) {
         <input type="file" accept="image/*" style="display:none;" onchange="saveChurchPhoto(event, '${placeName}')">
         <div class="church-welcome-box">
           <strong>Karibu, ${roleTitle}</strong>
-          <small>${placeName}</small>
+          <small class="notranslate">${placeName}</small>
           <span class="online-dot">Mtandaoni</span>
         </div>
       </label>
@@ -180,16 +181,16 @@ function buildShell(user, pageTitle, pageSubtitle) {
         <button class="icon-btn" style="color:#fff;border-color:rgba(255,255,255,0.3);" onclick="toggleDarkMode()" title="Mchana / Usiku">&#9790;</button>
         <div class="profile-box" onclick="document.getElementById('profDrop').classList.toggle('show')" title="Bofya kuona wasifu au kupakia picha yako">
           <img src="" id="navAvatarImg" class="avatar" style="display:none; object-fit:cover; width:38px; height:38px; border-radius:50%; border:2px solid #D4AF37;">
-          <div id="navAvatarTxt" class="avatar" style="background:#D4AF37;color:#04254E;font-weight:900;">${user.name.substring(0,2).toUpperCase()}</div>
+          <div id="navAvatarTxt" class="avatar notranslate" style="background:#D4AF37;color:#04254E;font-weight:900;">${user.name.substring(0,2).toUpperCase()}</div>
           <div class="hide-mobile" style="line-height:1.15; text-align:left;">
-            <div style="font-size:12.5px; font-weight:800; color:#FFFFFF !important;">${user.name} &#9662;</div>
-            <small style="font-size:10.5px; color:#FACC15 !important; font-weight:700;">${roleTitle} &bull; ${placeName}</small>
+            <div class="notranslate" style="font-size:12.5px; font-weight:800; color:#FFFFFF !important;">${user.name} &#9662;</div>
+            <small class="notranslate" style="font-size:10.5px; color:#FACC15 !important; font-weight:700;">${roleTitle} &bull; ${placeName}</small>
           </div>
           <div class="profile-dropdown" id="profDrop" onclick="event.stopPropagation()" style="color:#0F172A;">
             <div style="background:rgba(0,85,112,0.08); color:#0F172A !important;">
-              <strong style="color:#0F172A !important; font-size:13.5px;">${user.name}</strong><br>
-              <small style="color:#005570 !important; font-weight:bold;">${roleTitle.toUpperCase()} (${placeName})</small><br>
-              <small style="color:#475569 !important; font-size:11px;">${user.email}</small>
+              <strong class="notranslate" style="color:#0F172A !important; font-size:13.5px;">${user.name}</strong><br>
+              <small class="notranslate" style="color:#005570 !important; font-weight:bold;">${roleTitle.toUpperCase()} (${placeName})</small><br>
+              <small class="notranslate" style="color:#475569 !important; font-size:11px;">${user.email}</small>
             </div>
             <div onclick="document.getElementById('userAvatarInput').click()" style="padding:11px 14px; display:block; font-size:13px; border-bottom:1px solid #CBD5E1; cursor:pointer; color:#005570; font-weight:700;">
               &#128247; Pakia Picha Yako
@@ -245,7 +246,9 @@ function saveChurchPhoto(e, placeKey) {
       img.style.objectPosition = 'center top';
       img.style.padding = '0';
       img.style.background = '#04254E';
-
+    };
+    imgObj.src = ev.target.result;
+  };
   r.readAsDataURL(file);
 }
 
@@ -272,6 +275,7 @@ function saveNavPhoto(e, uid) {
   };
   r.readAsDataURL(file);
 }
+
 async function fetchDistricts(token) {
   const res = await fetch(BASE_DB + "/districts?pageSize=200", { headers: { 'Authorization': 'Bearer ' + token } });
   const json = await res.json();
@@ -295,6 +299,21 @@ async function batchWriteBudgets(token, writesArray) {
     body: JSON.stringify({ writes: writesArray })
   });
 }
+
+function protectSdaTerms() {
+  document.querySelectorAll('select, datalist, .notranslate').forEach(el => {
+    if (!el.classList.contains('notranslate')) el.classList.add('notranslate');
+  });
+  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null, false);
+  let node;
+  while ((node = walker.nextNode())) {
+    if (node.parentElement && ['SCRIPT', 'STYLE', 'INPUT', 'TEXTAREA'].includes(node.parentElement.tagName)) continue;
+    if (/\bStreet(s)?\b/i.test(node.nodeValue)) {
+      node.nodeValue = node.nodeValue.replace(/\bStreets\b/g, 'Districts').replace(/\bStreet\b/g, 'District');
+    }
+  }
+}
+setInterval(protectSdaTerms, 1500);
 
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {
