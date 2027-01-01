@@ -295,6 +295,25 @@ async function batchWriteBudgets(token, writesArray) {
     body: JSON.stringify({ writes: writesArray })
   });
 }
+// KINGA YA TAFSIRI: Majina ya makanisa yasitafsiriwe & "Mtaa" iwe "District" (sio Street)
+function protectSdaTerms() {
+  // 1. Zuia Google Translate kutafsiri machaguo ya makanisa/mitaa (<select> & <datalist>)
+  document.querySelectorAll('select, datalist, .notranslate').forEach(el => {
+    if (!el.classList.contains('notranslate')) el.classList.add('notranslate');
+  });
+
+  // 2. Badilisha neno "Street" lililotafsiriwa na Google Translate liwe "District"
+  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null, false);
+  let node;
+  while ((node = walker.nextNode())) {
+    if (node.parentElement && ['SCRIPT', 'STYLE', 'INPUT', 'TEXTAREA'].includes(node.parentElement.tagName)) continue;
+    if (/\bStreet(s)?\b/i.test(node.nodeValue)) {
+      node.nodeValue = node.nodeValue.replace(/\bStreets\b/g, 'Districts').replace(/\bStreet\b/g, 'District');
+    }
+  }
+}
+
+setInterval(protectSdaTerms, 1500);
 
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {
