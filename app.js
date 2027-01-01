@@ -277,6 +277,41 @@ function saveNavPhoto(e, uid) {
   };
   r.readAsDataURL(file);
 }
+async function changeMyPassword() {
+  const user = JSON.parse(localStorage.getItem('sda_user'));
+  if (!user || !user.token) return;
+  const newPass = prompt("Andika Nenosiri Jipya (angalau herufi 6):");
+  if (!newPass) return;
+  if (newPass.trim().length < 6) {
+    alert("Hitilafu: Nenosiri lazima liwe na herufi 6 au zaidi.");
+    return;
+  }
+  const confirmPass = prompt("Thibitisha Nenosiri Jipya (andika tena):");
+  if (newPass !== confirmPass) {
+    alert("Hitilafu: Nenosiri uliloandika halifanani. Jaribu tena.");
+    return;
+  }
+
+  try {
+    const res = await fetch(`${AUTH_HOST}/v1/accounts:update?key=${API_KEY}`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        idToken: user.token,
+        password: newPass.trim(),
+        returnSecureToken: true
+      })
+    });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.error ? data.error.message : "Imeshindwa kubadili nenosiri.");
+
+    user.token = data.idToken;
+    localStorage.setItem('sda_user', JSON.stringify(user));
+    alert("Hongera! Nenosiri lako limebadilishwa kikamilifu. Tumia nenosiri hili jipya utakapoingia tena.");
+  } catch (err) {
+    alert("Hitilafu: " + err.message + " (Kama kikao kimekaa muda mrefu, toka kisha uingie tena ndipo ubadili nenosiri).");
+  }
+}
 
 async function fetchDistricts(token) {
   const res = await fetch(BASE_DB + "/districts?pageSize=200", { headers: { 'Authorization': 'Bearer ' + token } });
