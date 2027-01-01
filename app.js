@@ -5,7 +5,6 @@ const G_COM = String.fromCharCode(103,111,111,103,108,101,97,112,105,115,46,99,1
 const AUTH_HOST = "https://identitytoolkit." + G_COM;
 const BASE_DB = "https://firestore." + G_COM + "/v1/projects/" + PROJECT_ID + "/databases/(default)/documents";
 
-// Pakia Google Translate kwa kuchelewa kidogo (Lazy Load) ili isicheleweshe ukurasa
 setTimeout(() => {
   window.googleTranslateElementInit = function() {
     new google.translate.TranslateElement({ pageLanguage: 'sw', includedLanguages: 'sw,en,fr', layout: google.translate.TranslateElement.InlineLayout.SIMPLE }, 'google_translate_element');
@@ -26,7 +25,6 @@ function checkAuth(allowedRoles = []) {
   const user = JSON.parse(localStorage.getItem('sda_user'));
   if (!user || !user.token) { window.location.href = "index.html"; return null; }
 
-  // Angalia kama IT amezima mfumo kwa ajili ya matengenezo (Maintenance Mode)
   if (user.role !== 'it') {
     fetch(BASE_DB + "/districts/__system_settings__").then(r => r.json()).then(doc => {
       if (doc.fields && doc.fields.maintenanceMode && doc.fields.maintenanceMode.booleanValue === true) {
@@ -66,110 +64,144 @@ function toggleSidebarMenu() {
 function toggleSubMenu(id) { document.getElementById(id).classList.toggle('open'); }
 function buildShell(user, pageTitle, pageSubtitle) {
   const isIT = user.role === 'it';
-  const isPastor = user.role === 'mchungaji' || isIT;
-  const isClerk = user.role === 'karani' || user.role === 'katibu_mtaa' || isIT;
-  const isTreasurer = user.role === 'mhazini' || user.role === 'mhazini_mtaa' || isIT;
-  const isElder = user.role === 'mzee' || isIT;
+  const isPastor = user.role === 'mchungaji';
+  const isClerk = user.role === 'karani' || user.role === 'katibu_mtaa';
+  const isTreasurer = user.role === 'mhazini' || user.role === 'mhazini_mtaa';
+  const isElder = user.role === 'mzee';
 
-  const clerkTitle = user.role === 'katibu_mtaa' ? 'Ofisi ya Katibu wa Mtaa' : 'Ofisi ya Karani';
-  const treasTitle = user.role === 'mhazini_mtaa' ? 'Ofisi ya Mhazini wa Mtaa' : 'Ofisi ya Mweka Hazina';
+  const roleTitle = user.role === 'mhazini' ? 'Mhazini'
+    : user.role === 'mhazini_mtaa' ? 'Mhazini wa Mtaa'
+    : user.role === 'karani' ? 'Karani'
+    : user.role === 'katibu_mtaa' ? 'Katibu wa Mtaa'
+    : user.role === 'mchungaji' ? 'Mchungaji'
+    : user.role === 'mzee' ? 'Mzee wa Kanisa' : 'IT Admin';
+
+  const placeName = (user.church && user.church !== 'ALL') ? `SDA ${user.church}` : `Mtaa wa ${user.district}`;
+  const defaultChurchImg = "https://unsplash.com";
+  const savedChurchImg = localStorage.getItem('sda_church_photo_' + placeName) || defaultChurchImg;
+
+  let navItemsHTML = `<a href="dashboard.html" class="sidebar-link-item"><span>&#128202;</span> Muhtasari Mkuu</a>`;
+
+  if (isTreasurer || isIT) {
+    navItemsHTML += `
+      <a href="mhazini.html" onclick="if(typeof openFinView==='function'){openFinView('dashboard');return false;}" class="sidebar-link-item"><span>&#127968;</span> Dashboard ya Hazina</a>
+      <a href="mhazini.html" onclick="if(typeof openFinView==='function'){openFinView('income');return false;}" class="sidebar-link-item"><span>&#128176;</span> Mapato (50%/50%)</a>
+      <a href="mhazini.html" onclick="if(typeof openFinView==='function'){openFinView('expense');return false;}" class="sidebar-link-item"><span>&#128184;</span> Matumizi</a>
+      <a href="mhazini.html" onclick="if(typeof openFinView==='function'){openFinView('tithe');return false;}" class="sidebar-link-item"><span>&#128156;</span> Zaka na Sadaka</a>
+      <a href="mhazini.html" onclick="if(typeof openFinView==='function'){openFinView('dept_budget');return false;}" class="sidebar-link-item"><span>&#128101;</span> Fedha za Idara</a>
+      <a href="mhazini.html" onclick="if(typeof openFinView==='function'){openFinView('bank');return false;}" class="sidebar-link-item"><span>&#127974;</span> Benki & Taslimu</a>
+      <a href="mhazini.html" onclick="if(typeof openFinView==='function'){openFinView('receipts');return false;}" class="sidebar-link-item"><span>&#129534;</span> Risiti na Vocha</a>
+      <a href="mhazini.html" onclick="if(typeof openFinView==='function'){openFinView('statement');return false;}" class="sidebar-link-item"><span>&#128202;</span> Ripoti za Fedha</a>
+      <a href="mhazini.html" onclick="if(typeof openFinView==='function'){openFinView('budget_rel');return false;}" class="sidebar-link-item"><span>&#128197;</span> Bajeti vs Makusanyo</a>
+    `;
+  }
+  if (isClerk || isIT) {
+    navItemsHTML += `
+      <a href="karani.html" class="sidebar-link-item"><span>&#128221;</span> Bajeti ya Kanisa (50%)</a>
+      <a href="karani-ofisi.html" id="navClerkOffice" class="sidebar-link-item"><span>&#128193;</span> Ofisi, Barua & Ripoti 20</a>
+    `;
+  }
+  if (isPastor || isIT) {
+    navItemsHTML += `
+      <a href="mchungaji.html?view=dash" class="sidebar-link-item"><span>&#128202;</span> Dashboard ya Mtaa</a>
+      <a href="mchungaji.html?view=budgets" id="navPastorBudgets" class="sidebar-link-item"><span>&#9989;</span> Idhini ya Bajeti</a>
+      <a href="mchungaji.html?view=book" class="sidebar-link-item"><span>&#128214;</span> Kitabu cha Bajeti A4</a>
+      <a href="mchungaji.html?view=circulars" id="navPastorLetters" class="sidebar-link-item"><span>&#9993;</span> Barua & Miongozo</a>
+      <a href="mchungaji.html?view=pastoral" class="sidebar-link-item"><span>&#128221;</span> Uchungaji & Vikao</a>
+    `;
+  }
+  if (isElder || isIT) {
+    navItemsHTML += `<a href="mzee.html" class="sidebar-link-item"><span>&#128203;</span> Ofisi ya Mzee wa Kanisa</a>`;
+  }
+  if (isIT) {
+    navItemsHTML += `
+      <a href="it.html" class="sidebar-link-item"><span>&#9881;</span> Utawala (IT Admin)</a>
+      <a href="it.html#usersSection" class="sidebar-link-item"><span>&#128101;</span> Sajili Watumiaji</a>
+    `;
+  }
+
+  navItemsHTML += `
+    <a href="msaada.html?tab=manuals" class="sidebar-link-item"><span>&#128218;</span> Miongozo & Ngazi za Juu</a>
+    <a href="msaada.html" class="sidebar-link-item"><span>&#10067;</span> Kitabu cha Mafunzo (Sura 25)</a>
+  `;
+  const now = new Date();
+  const dateStr = now.toLocaleDateString('sw-TZ', { day: 'numeric', month: 'long', year: 'numeric' });
+  const dayStr = now.toLocaleDateString('sw-TZ', { weekday: 'long' });
 
   const sidebarHTML = `
     <aside class="sidebar no-print" id="appSidebar">
-      <div class="sidebar-brand">
-        <div class="logo-circle"><img src="logo.png" alt="SDA Logo"></div>
-        <h2>KANISA LA WAADVENTISTA WASABATO</h2>
-        <p>${user.district === 'ALL' ? 'MITAA YOTE (ADMIN)' : user.district}</p>
+      <div class="sidebar-brand" style="padding:12px 10px 6px;">
+        <div class="logo-circle" style="width:62px;height:62px;margin:0 auto;"><img src="logo.png" alt="SDA Logo"></div>
       </div>
-      <ul class="menu-list">
-        <li class="menu-item"><a href="dashboard.html" class="menu-btn" style="text-decoration:none;"><span>📊 Muhtasari & Uchambuzi</span></a></li>
-        <li class="menu-item"><a href="msaada.html?tab=manuals" class="menu-btn" style="text-decoration:none;"><span>📚 Miongozo & Ngazi za Juu</span></a></li>
-        <li class="menu-item"><a href="msaada.html" class="menu-btn" style="text-decoration:none;"><span>❓ Msaada & Mwongozo</span></a></li>
 
-        ${isClerk ? `
-        <li class="menu-item">
-          <button class="menu-btn" onclick="toggleSubMenu('subKarani')"><span>📝 ${clerkTitle}</span><span>▾</span></button>
-          <ul class="submenu open" id="subKarani">
-            <li><a href="karani.html">• Bajeti (50%)</a></li>
-            <li><a href="karani-ofisi.html" id="navClerkOffice">• Washiriki, Vikao & Nyaraka</a></li>
-          </ul>
-        </li>` : ''}
+      <label class="church-photo-card" title="Bofya kubadili picha ya jengo la kanisa">
+        <img src="${savedChurchImg}" id="sidebarChurchImg" alt="Kanisa">
+        <input type="file" accept="image/*" style="display:none;" onchange="saveChurchPhoto(event, '${placeName}')">
+        <div class="church-welcome-box">
+          <strong>Karibu, ${roleTitle}</strong>
+          <small>${placeName}</small>
+          <span class="online-dot">Mtandaoni</span>
+        </div>
+      </label>
 
-        ${isTreasurer ? `
-        <li class="menu-item">
-          <button class="menu-btn" onclick="toggleSubMenu('subMhazini')"><span>💰 ${treasTitle}</span><span>▾</span></button>
-          <ul class="submenu open" id="subMhazini">
-            <li><a href="mhazini.html">• Mapato, Matumizi & Risiti</a></li>
-          </ul>
-        </li>` : ''}
-
-        ${isElder ? `
-        <li class="menu-item">
-          <button class="menu-btn" onclick="toggleSubMenu('subMzee')"><span>📋 Ofisi ya Mzee wa Kanisa</span><span>▾</span></button>
-          <ul class="submenu open" id="subMzee">
-            <li><a href="mzee.html">• Ratiba za Sabato & Ufuatiliaji</a></li>
-          </ul>
-        </li>` : ''}
-
-        ${isPastor ? `
-        <li class="menu-item">
-          <button class="menu-btn" onclick="toggleSubMenu('subMchungaji')"><span>✅ Ofisi ya Mchungaji</span><span>▾</span></button>
-          <ul class="submenu open" id="subMchungaji">
-            <li><a href="mchungaji.html?view=dash">• Dashboard & Takwimu za Mtaa</a></li>
-            <li><a href="mchungaji.html?view=budgets" id="navPastorBudgets">• Idhini ya Bajeti za Makanisa</a></li>
-            <li><a href="mchungaji.html?view=book">• Kitabu cha Bajeti A4 (Kava)</a></li>
-            <li><a href="mchungaji.html?view=circulars" id="navPastorLetters">• Barua, Miongozo & Matangazo</a></li>
-            <li><a href="mchungaji.html?view=pastoral">• Uchungaji, Vikao & Uhamisho</a></li>
-          </ul>
-        </li>` : ''}
-
-        ${isIT ? `
-        <li class="menu-item">
-          <button class="menu-btn" onclick="toggleSubMenu('subIT')"><span>⚙ Utawala (IT Admin)</span><span>▾</span></button>
-          <ul class="submenu open" id="subIT">
-            <li><a href="it.html">• Mitaa (50+) & Makanisa (15+)</a></li>
-            <li><a href="it.html#usersSection">• Sajili Watumiaji Wote</a></li>
-          </ul>
-        </li>` : ''}
-      </ul>
+      <div style="padding-bottom:10px;">
+        ${navItemsHTML}
+        <button class="btn-logout-pill" onclick="logout()">&#128682; Toka nje</button>
+      </div>
     </aside>
   `;
 
   const topbarHTML = `
     <header class="topbar no-print">
       <div class="topbar-left">
-        <button class="hamburger-btn" onclick="toggleSidebarMenu()" title="Ficha / Onyesha Menyu">☰</button>
+        <button class="hamburger-btn" style="color:#fff;border-color:rgba(255,255,255,0.3);" onclick="toggleSidebarMenu()" title="Ficha / Onyesha Menyu">&#9776;</button>
         <div>
-          <strong style="font-size:15px;">${pageTitle}</strong>
-          <div style="font-size:11.5px; color:var(--text-muted);">${pageSubtitle}</div>
+          <strong style="font-size:16px;">Kanisa la Waadventista wa Sabato (SDA)</strong>
+          <div class="topbar-motto">Umoja &bull; Utumishi &bull; Injili &nbsp;|&nbsp; <span style="color:#E2E8F0;font-style:normal;font-weight:500;">${pageTitle}</span></div>
         </div>
       </div>
       <div class="topbar-right">
+        <div class="hide-mobile" style="text-align:right; font-size:11.5px; margin-right:6px;">
+          <div>&#128197; <strong>${dateStr}</strong></div>
+          <div style="color:#FACC15 !important;">${dayStr}</div>
+        </div>
         <div id="google_translate_element"></div>
-        <button class="icon-btn" onclick="toggleDarkMode()" title="Mchana / Usiku">☾</button>
+        <button class="icon-btn" style="color:#fff;border-color:rgba(255,255,255,0.3);" onclick="toggleDarkMode()" title="Mchana / Usiku">&#9790;</button>
         <div class="profile-box" onclick="document.getElementById('profDrop').classList.toggle('show')">
           <img src="" id="navAvatarImg" class="avatar" style="display:none;">
-          <div id="navAvatarTxt" class="avatar">${user.name.substring(0,2).toUpperCase()}</div>
-          <span class="hide-mobile" style="font-size:12.5px; font-weight:600;">${user.name}</span>
-          <div class="profile-dropdown" id="profDrop" onclick="event.stopPropagation()">
-            <div style="background:rgba(0,85,112,0.08);">
-              <strong>${user.name}</strong><br>
-              <small style="color:var(--sda-teal); font-weight:bold;">${user.role.replace('_',' ').toUpperCase()}</small><br>
-              <small style="color:var(--text-muted); font-size:11px;">${user.email}</small>
+          <div id="navAvatarTxt" class="avatar" style="background:#D4AF37;color:#04254E;">${user.name.substring(0,2).toUpperCase()}</div>
+          <div class="hide-mobile" style="line-height:1.15;">
+            <div style="font-size:12.5px; font-weight:700;">${roleTitle} &#9662;</div>
+            <small style="font-size:10.5px; color:#FACC15 !important;">${placeName}</small>
+          </div>
+          <div class="profile-dropdown" id="profDrop" onclick="event.stopPropagation()" style="color:#0F172A;">
+            <div style="background:rgba(0,85,112,0.08); color:#0F172A !important;">
+              <strong style="color:#0F172A !important;">${user.name}</strong><br>
+              <small style="color:#005570 !important; font-weight:bold;">${roleTitle.toUpperCase()}</small><br>
+              <small style="color:#475569 !important; font-size:11px;">${user.email}</small>
             </div>
-            <label style="padding:11px 14px; display:block; font-size:13px; border-bottom:1px solid var(--border-color); cursor:pointer;">
-              📷 Pakia Picha Yako
+            <label style="padding:11px 14px; display:block; font-size:13px; border-bottom:1px solid #CBD5E1; cursor:pointer; color:#0F172A;">
+              &#128247; Pakia Picha Yako
               <input type="file" accept="image/*" style="display:none;" onchange="saveNavPhoto(event, '${user.uid}')">
             </label>
-            <a onclick="logout()">🚪 Toka (Logout)</a>
+            <a onclick="logout()" style="color:#B91C1C !important;">&#128682; Toka (Logout)</a>
           </div>
         </div>
       </div>
     </header>
   `;
 
+  const footerHTML = `
+    <footer class="sys-footer-bar no-print">
+      <div><strong>SDA Church System v1.0</strong> &nbsp;|&nbsp; Umoja &bull; Utumishi &bull; Injili</div>
+      <div>&#128737; Usalama: Mfumo salama na wa kuaminika</div>
+    </footer>
+  `;
+
   document.body.insertAdjacentHTML('afterbegin', sidebarHTML);
-  document.getElementById('mainWrapper').insertAdjacentHTML('afterbegin', topbarHTML);
+  const mainWrap = document.getElementById('mainWrapper');
+  mainWrap.insertAdjacentHTML('afterbegin', topbarHTML);
+  mainWrap.insertAdjacentHTML('beforeend', footerHTML);
 
   const savedPic = localStorage.getItem('sda_photo_' + user.uid);
   if (savedPic) {
@@ -178,9 +210,15 @@ function buildShell(user, pageTitle, pageSubtitle) {
     document.getElementById('navAvatarTxt').style.display = 'none';
   }
 
+  const currentPage = window.location.pathname.split('/').pop();
+  document.querySelectorAll('.sidebar-link-item').forEach(a => {
+    if (currentPage && (a.getAttribute('href') || '').includes(currentPage)) {
+      a.classList.add('active-item');
+    }
+  });
+
   loadLiveNavBadges(user);
 }
-
 async function loadLiveNavBadges(user) {
   if (!user || !user.token) return;
   try {
@@ -214,6 +252,17 @@ async function loadLiveNavBadges(user) {
       document.getElementById('navClerkOffice').innerHTML += ` <span class="nav-badge">${inboxCount}</span>`;
     }
   } catch (e) {}
+}
+
+function saveChurchPhoto(e, placeKey) {
+  const file = e.target.files[0];
+  if (!file) return;
+  const r = new FileReader();
+  r.onload = (ev) => {
+    localStorage.setItem('sda_church_photo_' + placeKey, ev.target.result);
+    document.getElementById('sidebarChurchImg').src = ev.target.result;
+  };
+  r.readAsDataURL(file);
 }
 
 function saveNavPhoto(e, uid) {
