@@ -221,3 +221,41 @@ th { background: var(--sda-teal); color: #fff; text-align: center; }
   border-top: 2px solid #D4AF37;
   margin-top: 24px;
 }
+/* UPAU WA CHINI WA SIMU (MOBILE BOTTOM NAV KAMA KWENYE PICHA) */
+.mobile-bottom-nav {
+  display: none;
+}
+@media (max-width: 768px) {
+  .mobile-bottom-nav {
+    display: flex;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: #FFFFFF;
+    border-top: 2px solid #CBD5E1;
+    justify-content: space-around;
+    padding: 6px 0;
+    z-index: 950;
+    box-shadow: 0 -4px 12px rgba(0,0,0,0.08);
+  }
+  .mob-nav-btn {
+    text-align: center;
+    font-size: 11px;
+    font-weight: 700;
+    color: #475569;
+    text-decoration: none;
+    cursor: pointer;
+  }
+  .mob-nav-btn.active, .mob-nav-btn:hover {
+    color: #0284C7;
+  }
+  .mob-nav-btn span {
+    display: block;
+    font-size: 18px;
+    margin-bottom: 2px;
+  }
+  body {
+    padding-bottom: 58px;
+  }
+}
