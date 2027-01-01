@@ -8,42 +8,30 @@
   <script src="https://jsdelivr.net" defer></script>
   <script src="https://jsdelivr.net" defer></script>
   <style>
-    /* BANGO LA KIMAANDIKO (VERSE BANNER) */
     .verse-banner { background: linear-gradient(120deg, #00384a 0%, #0284C7 55%, #005570 100%); color: #fff; border-radius: 16px; padding: 20px 26px; margin-bottom: 18px; border-bottom: 5px solid #D4AF37; box-shadow: 0 8px 22px rgba(0, 85, 112, 0.16); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; position: relative; overflow: hidden; }
     .verse-banner::after { content: "📖"; font-size: 85px; opacity: 0.12; position: absolute; right: 20px; bottom: -10px; pointer-events: none; }
     .verse-text { font-family: Georgia, serif; font-style: italic; font-size: 19px; font-weight: 700; color: #FFFFFF; margin: 0; }
     .verse-ref { font-size: 13.5px; font-weight: 800; color: #FACC15; margin-top: 4px; display: block; }
-
-    /* KADI 4 ZA MUHTASARI ZENYE IKONI ZA RANGI */
     .fin-kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-bottom: 18px; }
     .fin-kpi { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 14px; padding: 16px; display: flex; align-items: center; gap: 14px; box-shadow: 0 4px 14px rgba(0,0,0,0.04); transition: 0.2s; }
-    .fin-kpi:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(0,0,0,0.08); }
     .kpi-icon-box { width: 52px; height: 52px; border-radius: 13px; display: flex; align-items: center; justify-content: center; font-size: 24px; color: #fff; flex-shrink: 0; }
     .fin-kpi small { font-size: 11.5px; font-weight: 700; color: var(--text-muted); display: block; }
     .fin-kpi h3 { margin: 2px 0; font-size: 18px; font-weight: 900; color: var(--text-main); border: none; padding: 0; }
     .kpi-sub { font-size: 11px; font-weight: 700; }
-
-    /* GRIDI YA GRAFU & MENU YA HARAKA */
     .dash-split-2 { display: grid; grid-template-columns: 1.55fr 1fr; gap: 16px; margin-bottom: 18px; }
     @media (max-width: 900px) { .dash-split-2 { grid-template-columns: 1fr; } }
-
     .panel-box { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 14px; overflow: hidden; box-shadow: 0 4px 14px rgba(0,0,0,0.04); }
     .panel-bar { background: linear-gradient(135deg, #04254E, #005570); color: #fff; padding: 11px 16px; font-weight: 700; font-size: 13.5px; display: flex; justify-content: space-between; align-items: center; }
     .panel-inner { padding: 16px; }
     .quick-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(105px, 1fr)); gap: 10px; }
     .q-tile { background: var(--bg-body); border: 1.5px solid var(--border-color); border-radius: 12px; padding: 12px 8px; text-align: center; cursor: pointer; transition: 0.2s; }
-    .q-tile:hover, .q-tile.active { border-color: var(--sda-teal); background: rgba(0,85,112,0.07); transform: translateY(-2px); }
+    .q-tile:hover { border-color: var(--sda-teal); background: rgba(0,85,112,0.07); transform: translateY(-2px); }
     .q-tile-icon { width: 42px; height: 42px; border-radius: 11px; margin: 0 auto 7px; display: flex; align-items: center; justify-content: center; font-size: 20px; color: #fff; }
     .q-tile span { font-size: 11.5px; font-weight: 700; color: var(--text-main); display: block; line-height: 1.2; }
-
     .recent-item { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px dashed var(--border-color); font-size: 12.5px; gap: 8px; }
-    .recent-item:last-child { border-bottom: none; }
     .rec-badge { width: 28px; height: 28px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; color: #fff; font-weight: bold; font-size: 12px; flex-shrink: 0; }
-
     .sub-view { display: none; }
-    .sub-view.active { display: block; animation: fadeIn 0.25s ease; }
-    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
-
+    .sub-view.active { display: block; }
     .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; }
     .f-box label { display: block; font-size: 11px; font-weight: 800; color: var(--text-muted); margin-bottom: 5px; text-transform: uppercase; }
     .f-box input, .f-box select { width: 100%; padding: 10px 12px; border: 1.5px solid var(--border-color); border-radius: 9px; background: var(--bg-body); color: var(--text-main); font-size: 13px; }
@@ -53,19 +41,13 @@
     .stmt-doc table th { background: #04254E; color: #fff; }
     .stmt-doc table td, .stmt-doc table th { border: 1px solid #94A3B8; padding: 7px 10px; color: #0F172A; }
     #toastMsg { position: fixed; bottom: 20px; right: 20px; background: #15803D; color: #fff; padding: 12px 20px; border-radius: 9px; font-weight: 600; font-size: 13.5px; box-shadow: 0 8px 20px rgba(0,0,0,0.2); display: none; z-index: 999; }
-    @media print {
-      body * { visibility: hidden; }
-      #printSection, #printSection * { visibility: visible; }
-      #printSection { position: absolute; left: 0; top: 0; width: 100%; }
-      .no-print { display: none !important; }
-    }
+    @media print { body * { visibility: hidden; } #printSection, #printSection * { visibility: visible; } #printSection { position: absolute; left: 0; top: 0; width: 100%; } .no-print { display: none !important; } }
   </style>
 </head>
 <body>
   <div id="toastMsg"></div>
   <div class="main-wrapper" id="mainWrapper">
     <main class="content">
-      <!-- BANGO LA MAANDIKO (1 PETRO 5:7) -->
       <div class="verse-banner no-print">
         <div>
           <p class="verse-text">“Mnaweza kumtumaini Mungu kwa kila jambo.”</p>
@@ -78,51 +60,18 @@
         </div>
       </div>
 
-      <!-- KADI 4 ZA MUHTASARI ZENYE IKONI ZA RANGI -->
       <div class="fin-kpi-grid no-print">
-        <div class="fin-kpi">
-          <div class="kpi-icon-box" style="background:linear-gradient(135deg,#0284C7,#0369A1);">&#128179;</div>
-          <div>
-            <small>Salio la Sasa (Kanisa)</small>
-            <h3 id="kBalance">TZS 0</h3>
-            <span class="kpi-sub" style="color:#0284C7;" id="kBalSub">Fungu la Kanisa - Matumizi</span>
-          </div>
-        </div>
-        <div class="fin-kpi">
-          <div class="kpi-icon-box" style="background:linear-gradient(135deg,#16A34A,#15803D);">&#128200;</div>
-          <div>
-            <small>Mapato ya Kanisa (50%+)</small>
-            <h3 id="kLocalFund">TZS 0</h3>
-            <span class="kpi-sub" style="color:#15803D;" id="kIncSub">50% Sadaka + Miradi</span>
-          </div>
-        </div>
-        <div class="fin-kpi">
-          <div class="kpi-icon-box" style="background:linear-gradient(135deg,#F97316,#EA580C);">&#128722;</div>
-          <div>
-            <small>Matumizi Yote</small>
-            <h3 id="kExpTotal">TZS 0</h3>
-            <span class="kpi-sub" style="color:#EA580C;" id="kExpSub">Malipo ya Idara Zote</span>
-          </div>
-        </div>
-        <div class="fin-kpi">
-          <div class="kpi-icon-box" style="background:linear-gradient(135deg,#9333EA,#7E22CE);">&#128156;</div>
-          <div>
-            <small>Sadaka na Zaka Zote</small>
-            <h3 id="kTitheOffering">TZS 0</h3>
-            <span class="kpi-sub" style="color:#7E22CE;" id="kConfSub">Konferensi: TZS 0</span>
-          </div>
-        </div>
+        <div class="fin-kpi"><div class="kpi-icon-box" style="background:linear-gradient(135deg,#0284C7,#0369A1);">&#128179;</div><div><small>Salio la Sasa (Kanisa)</small><h3 id="kBalance">TZS 0</h3><span class="kpi-sub" style="color:#0284C7;">Fungu la Kanisa - Matumizi</span></div></div>
+        <div class="fin-kpi"><div class="kpi-icon-box" style="background:linear-gradient(135deg,#16A34A,#15803D);">&#128200;</div><div><small>Mapato ya Kanisa (50%+)</small><h3 id="kLocalFund">TZS 0</h3><span class="kpi-sub" style="color:#15803D;">50% Sadaka + Miradi</span></div></div>
+        <div class="fin-kpi"><div class="kpi-icon-box" style="background:linear-gradient(135deg,#F97316,#EA580C);">&#128722;</div><div><small>Matumizi Yote</small><h3 id="kExpTotal">TZS 0</h3><span class="kpi-sub" style="color:#EA580C;">Malipo ya Idara Zote</span></div></div>
+        <div class="fin-kpi"><div class="kpi-icon-box" style="background:linear-gradient(135deg,#9333EA,#7E22CE);">&#128156;</div><div><small>Sadaka na Zaka Zote</small><h3 id="kTitheOffering">TZS 0</h3><span class="kpi-sub" style="color:#7E22CE;" id="kConfSub">Konferensi: TZS 0</span></div></div>
       </div>
-      <!-- VIEW 0: DASHBOARD KUU YA MWEKA HAZINA -->
       <div id="view-dashboard" class="sub-view active">
         <div class="dash-split-2">
-          <!-- GRAFU YA MAPATO NA MATUMIZI (JAN - DES) -->
           <div class="panel-box">
             <div class="panel-bar"><span>&#128202; Grafu ya Mapato na Matumizi (Mwaka <span id="lblChartYr">2027</span>)</span></div>
             <div class="panel-inner"><canvas id="monthlyBarChart" height="175"></canvas></div>
           </div>
-
-          <!-- CHATI YA DUARA: MUHTASARI WA FEDHA & UTEKELEZAJI WA BAJETI -->
           <div class="panel-box">
             <div class="panel-bar"><span>&#127919; Muhtasari wa Fedha & Bajeti</span></div>
             <div class="panel-inner" style="display:flex; align-items:center; justify-content:space-around; flex-wrap:wrap; gap:12px;">
@@ -143,33 +92,27 @@
         </div>
 
         <div class="dash-split-2">
-          <!-- MENYU YA HARAKA (QUICK TILES) -->
           <div class="panel-box">
             <div class="panel-bar"><span>&#11088; Menyu ya Haraka (Chagua Kazi)</span></div>
             <div class="panel-inner">
               <div class="quick-tiles">
-                <div class="q-tile" onclick="openFinView('income')"><div class="q-tile-icon" style="background:#16A34A;">&#128176;</div><span>Mapato</span></div>
+                <div class="q-tile" onclick="openFinView('income')"><div class="q-tile-icon" style="background:#16A34A;">&#128176;</div><span>Mapato (50%/50%)</span></div>
                 <div class="q-tile" onclick="openFinView('expense')"><div class="q-tile-icon" style="background:#0284C7;">&#128184;</div><span>Matumizi</span></div>
-                <div class="q-tile" onclick="openFinView('tithe')"><div class="q-tile-icon" style="background:#9333EA;">&#9962;</div><span>Zaka</span></div>
-                <div class="q-tile" onclick="openFinView('income')"><div class="q-tile-icon" style="background:#DC2626;">&#10084;</div><span>Sadaka</span></div>
-                <div class="q-tile" onclick="openFinView('dept_budget')"><div class="q-tile-icon" style="background:#15803D;">&#128101;</div><span>Fedha za Idara</span></div>
-                <div class="q-tile" onclick="openFinView('bank')"><div class="q-tile-icon" style="background:#1E40AF;">&#127974;</div><span>Benki</span></div>
+                <div class="q-tile" onclick="openFinView('tithe')"><div class="q-tile-icon" style="background:#9333EA;">&#9962;</div><span>Zaka & Sadaka</span></div>
+                <div class="q-tile" onclick="openFinView('dept_budget')"><div class="q-tile-icon" style="background:#0D9488;">&#128101;</div><span>Fedha za Idara</span></div>
+                <div class="q-tile" onclick="openFinView('bank')"><div class="q-tile-icon" style="background:#1E40AF;">&#127974;</div><span>Benki & Taslimu</span></div>
                 <div class="q-tile" onclick="openFinView('receipts')"><div class="q-tile-icon" style="background:#D97706;">&#129534;</div><span>Risiti & Vocha</span></div>
-                <div class="q-tile" onclick="openFinView('statement')"><div class="q-tile-icon" style="background:#0284C7;">&#128202;</div><span>Ripoti</span></div>
-                <div class="q-tile" onclick="openFinView('budget_rel')"><div class="q-tile-icon" style="background:#6D28D9;">&#128197;</div><span>Bajeti</span></div>
-                <div class="q-tile" onclick="openFinView('donors')"><div class="q-tile-icon" style="background:#16A34A;">&#129309;</div><span>Wachangiaji</span></div>
-                <div class="q-tile" onclick="openFinView('audit')"><div class="q-tile-icon" style="background:#4338CA;">&#128737;</div><span>Ukaguzi</span></div>
-                <div class="q-tile" onclick="openFinView('settings')"><div class="q-tile-icon" style="background:#475569;">&#9881;</div><span>Mipangilio</span></div>
+                <div class="q-tile" onclick="openFinView('statement')"><div class="q-tile-icon" style="background:#005570;">&#128202;</div><span>Taarifa & Ripoti</span></div>
+                <div class="q-tile" onclick="openFinView('budget_rel')"><div class="q-tile-icon" style="background:#6D28D9;">&#128197;</div><span>Bajeti vs Makusanyo</span></div>
               </div>
-
-          <!-- TAARIFA ZA HIVI PUNDE -->
+            </div>
+          </div>
           <div class="panel-box">
             <div class="panel-bar"><span>&#128226; Taarifa za Hivi Punde</span></div>
             <div class="panel-inner" id="recentActivityBox"><p style="color:var(--text-muted);">Inapakia miamala ya hivi punde...</p></div>
           </div>
         </div>
       </div>
-      <!-- VIEW 1: MAPATO & MGAWANYO WA 50% / 50% -->
       <div id="view-income" class="sub-view">
         <div class="card no-print">
           <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
@@ -200,7 +143,6 @@
         </div>
       </div>
 
-      <!-- VIEW 2: MATUMIZI DHIDI YA BAJETI YA IDARA -->
       <div id="view-expense" class="sub-view">
         <div class="card no-print">
           <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
@@ -222,7 +164,6 @@
         </div>
       </div>
 
-      <!-- VIEW 3: ZAKA, SADAKA & UTUMAJI KONFERENSI -->
       <div id="view-tithe" class="sub-view">
         <div class="card" style="overflow-x:auto;">
           <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
@@ -232,35 +173,27 @@
           <table><thead><tr><th>Tarehe</th><th>Aina ya Mchango</th><th>Mtoaji</th><th>Jumla Iliyopokelewa</th><th>Fungu la Konferensi (TZS)</th></tr></thead><tbody id="titheBody"></tbody></table>
         </div>
       </div>
-      <!-- VIEW 4: UHUSIANO WA BAJETI NA MATUMIZI KWA KILA OFISI / IDARA -->
+
       <div id="view-dept_budget" class="sub-view">
         <div class="card" style="overflow-x:auto;">
           <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
             <h3>&#128101; Udhibiti wa Fedha kwa Kila Ofisi / Idara (Bajeti vs. Matumizi Halisi)</h3>
             <button class="btn btn-blue" onclick="openFinView('dashboard')">&larr; Rudi Dashboard</button>
           </div>
-          <table>
-            <thead><tr><th>Na.</th><th>Ofisi / Idara</th><th>Bajeti Iliyoidhinishwa (TZS)</th><th>Matumizi Halisi (TZS)</th><th>Salio la Bajeti (TZS)</th><th>Asilimia Iliyotumika</th></tr></thead>
-            <tbody id="deptExecutionBody"></tbody>
-          </table>
+          <table><thead><tr><th>Na.</th><th>Ofisi / Idara</th><th>Bajeti Iliyoidhinishwa (TZS)</th><th>Matumizi Halisi (TZS)</th><th>Salio la Bajeti (TZS)</th><th>Asilimia Iliyotumika</th></tr></thead><tbody id="deptExecutionBody"></tbody></table>
         </div>
       </div>
 
-      <!-- VIEW 5: UHUSIANO WA BAJETI NA MAPATO (MAKUSANYO) -->
       <div id="view-budget_rel" class="sub-view">
         <div class="card" style="overflow-x:auto;">
           <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
             <h3>&#128197; Uhusiano wa Bajeti ya Kanisa na Makusanyo Halisi</h3>
             <button class="btn btn-blue" onclick="openFinView('dashboard')">&larr; Rudi Dashboard</button>
           </div>
-          <table>
-            <thead><tr><th>Chanzo cha Bajeti</th><th>Makadirio Kwenye Bajeti (TZS)</th><th>Makusanyo Halisi (TZS)</th><th>Tofauti (Ziada / Upungufu)</th><th>Ufanisi (%)</th></tr></thead>
-            <tbody id="budgetRelBody"></tbody>
-          </table>
+          <table><thead><tr><th>Chanzo cha Bajeti</th><th>Makadirio Kwenye Bajeti (TZS)</th><th>Makusanyo Halisi (TZS)</th><th>Tofauti (Ziada / Upungufu)</th><th>Ufanisi (%)</th></tr></thead><tbody id="budgetRelBody"></tbody></table>
         </div>
       </div>
 
-      <!-- VIEW 6: BENKI & FEDHA TASLIMU -->
       <div id="view-bank" class="sub-view">
         <div class="card">
           <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
@@ -271,7 +204,6 @@
         </div>
       </div>
 
-      <!-- VIEW 7: RISITI & VOCHA ZA MALIPO -->
       <div id="view-receipts" class="sub-view">
         <div class="card" style="overflow-x:auto;">
           <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
@@ -281,45 +213,7 @@
           <table><thead><tr><th>Tarehe</th><th>Aina ya Nyaraka</th><th>Kumbukumbu / Mhusika</th><th>Kiasi (TZS)</th><th>Chapisha</th></tr></thead><tbody id="receiptsAllBody"></tbody></table>
         </div>
       </div>
-                <!-- VIEW: WACHANGIAJI -->
-      <div id="view-donors" class="sub-view">
-        <div class="card" style="overflow-x:auto;">
-          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-            <h3>&#129309; Orodha ya Wachangiaji wa Zaka na Sadaka</h3>
-            <button class="btn btn-blue" onclick="openFinView('dashboard')">&larr; Rudi Dashboard</button>
-          </div>
-          <table><thead><tr><th>Na.</th><th>Jina la Mchangiaji</th><th>Idadi ya Michango</th><th>Jumla Iliyotolewa (TZS)</th></tr></thead><tbody id="donorsListBody"></tbody></table>
-        </div>
-      </div>
 
-      <!-- VIEW: UKAGUZI WA FEDHA (AUDIT TRAIL) -->
-      <div id="view-audit" class="sub-view">
-        <div class="card" style="overflow-x:auto;">
-          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-            <h3>&#128737; Kumbukumbu za Ukaguzi wa Fedha (Audit Trail)</h3>
-            <button class="btn btn-blue" onclick="openFinView('dashboard')">&larr; Rudi Dashboard</button>
-          </div>
-          <p style="font-size:13px; color:var(--text-muted);">Miamala yote iliyoingizwa kwenye mfumo imefungwa kwa tarehe na namba ya kumbukumbu kwa ajili ya ukaguzi wa Konferensi/Kamati ya Fedha.</p>
-          <table><thead><tr><th>Kumbukumbu ID</th><th>Tarehe</th><th>Aina ya Muamala</th><th>Maelezo</th><th>Kiasi (TZS)</th></tr></thead><tbody id="auditLogBody"></tbody></table>
-        </div>
-      </div>
-
-      <!-- VIEW: MIPANGILIO YA HAZINA -->
-      <div id="view-settings" class="sub-view">
-        <div class="card">
-          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-            <h3>&#9881; Mipangilio ya Akaunti ya Benki ya Kanisa</h3>
-            <button class="btn btn-blue" onclick="openFinView('dashboard')">&larr; Rudi Dashboard</button>
-          </div>
-          <div class="form-grid">
-            <div class="f-box"><label>Jina la Benki ya Kanisa:</label><input type="text" id="setBankName" placeholder="Mfano: CRDB Bank / NMB"></div>
-            <div class="f-box"><label>Namba ya Akaunti ya Kanisa:</label><input type="text" id="setBankAcc" placeholder="Mfano: 0150123456700"></div>
-            <div class="f-box" style="display:flex; align-items:end;"><button class="btn btn-teal" onclick="localStorage.setItem('sda_bank_info', document.getElementById('setBankName').value + ' - ' + document.getElementById('setBankAcc').value); notify('Taarifa za Benki zimehifadhiwa!');">&#128190; Hifadhi Mipangilio</button></div>
-          </div>
-        </div>
-      </div>
-
-      <!-- VIEW 8: STATEMENT YA MAPATO NA MATUMIZI & RIPOTI 8 ZA SDA -->
       <div id="view-statement" class="sub-view">
         <div class="card no-print" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
           <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
@@ -329,10 +223,7 @@
               <option value="2">2. Taarifa ya Mapato na Matumizi kwa Kila Ofisi / Idara</option>
               <option value="3">3. Taarifa ya Utumaji Fedha Konferensi (Zaka & 50% Sadaka)</option>
               <option value="4">4. Ulinganisho wa Bajeti ya Kanisa na Makusanyo Halisi</option>
-              <option value="5">5. Taarifa ya Fedha za Miradi na Ujenzi (100% Kanisa)</option>
-              <option value="6">6. Daftari la Vocha za Malipo (Payment Vouchers)</option>
-              <option value="7">7. Daftari la Risiti za Zaka na Sadaka</option>
-              <option value="8">8. Taarifa Jumuishi ya Fedha za Mtaa Mzima</option>
+              <option value="8">5. Taarifa Jumuishi ya Fedha za Mtaa Mzima</option>
             </select>
           </div>
           <div style="display:flex; gap:8px;">
@@ -341,9 +232,7 @@
             <button class="btn btn-blue" onclick="openFinView('dashboard')">&larr; Dashboard</button>
           </div>
         </div>
-        <div id="printSection">
-          <div class="stmt-doc" id="statementOutputBox"></div>
-        </div>
+        <div id="printSection"><div class="stmt-doc" id="statementOutputBox"></div></div>
       </div>
 
       <datalist id="membersDatalist"></datalist>
@@ -371,6 +260,9 @@
     }
 
     async function init() {
+      const startView = new URLSearchParams(window.location.search).get('view');
+      if (startView) openFinView(startView);
+
       const dists = await fetchDistricts(user.token);
       districtChurches = dists[user.district] || Object.values(dists).flat();
       const chSel = document.getElementById('churchSelect');
@@ -402,27 +294,18 @@
           json.documents.forEach(doc => {
             const id = doc.name.split('/').pop(), f = doc.fields || {};
             if (f.recordType) {
-              allDocs.push({
-                id, recordType: f.recordType.stringValue, district: f.district?.stringValue || '', church: f.church?.stringValue || '',
-                c1: f.c1?.stringValue || '', c2: f.c2?.stringValue || '', c3: f.c3?.stringValue || '',
-                c4: f.c4?.stringValue || '', c5: f.c5?.stringValue || '', c6: f.c6?.stringValue || ''
-              });
+              allDocs.push({ id, recordType: f.recordType.stringValue, district: f.district?.stringValue || '', church: f.church?.stringValue || '', c1: f.c1?.stringValue || '', c2: f.c2?.stringValue || '', c3: f.c3?.stringValue || '', c4: f.c4?.stringValue || '', c5: f.c5?.stringValue || '', c6: f.c6?.stringValue || '' });
             } else if (f.dept) {
-              allBudgets.push({
-                id, district: f.district?.stringValue || '', church: f.church?.stringValue || '', year: f.year?.stringValue || '2027',
-                dept: f.dept.stringValue, goal: f.goal?.stringValue || '', need: f.need?.stringValue || '',
-                amount: Number(f.amount?.doubleValue || f.amount?.integerValue || 0),
-                source: f.source?.stringValue || 'Bajeti ya Kanisa (50%)', status: f.status?.stringValue || 'Rasimu'
-              });
+              allBudgets.push({ id, district: f.district?.stringValue || '', church: f.church?.stringValue || '', year: f.year?.stringValue || '2027', dept: f.dept.stringValue, goal: f.goal?.stringValue || '', need: f.need?.stringValue || '', amount: Number(f.amount?.doubleValue || f.amount?.integerValue || 0), source: f.source?.stringValue || 'Bajeti ya Kanisa (50%)', status: f.status?.stringValue || 'Rasimu' });
             }
           });
         }
         renderAll();
       } catch (e) { notify("Hitilafu ya mtandao wakati wa kupakia data.", true); }
     }
+
     function calcSplitPreview() {
-      const type = document.getElementById('iType').value;
-      const amt = Number(document.getElementById('iAmount').value || 0);
+      const type = document.getElementById('iType').value, amt = Number(document.getElementById('iAmount').value || 0);
       let local = 0, conf = 0;
       if (type.includes('50% / 50%')) { local = amt * 0.50; conf = amt * 0.50; }
       else if (type.includes('100% Konferensi')) { conf = amt; }
@@ -441,13 +324,7 @@
 
       const res = await fetch(`${BASE_DB}/budgets`, {
         method: 'POST', headers: { 'Authorization': 'Bearer ' + user.token, 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          fields: {
-            recordType: { stringValue: "treasury_income" }, district: { stringValue: user.district }, church: { stringValue: ch },
-            c1: { stringValue: document.getElementById('iDate').value }, c2: { stringValue: type }, c3: { stringValue: document.getElementById('iPayer').value.trim() },
-            c4: { stringValue: String(amt) }, c5: { stringValue: String(local) }, c6: { stringValue: String(conf) }
-          }
-        })
+        body: JSON.stringify({ fields: { recordType: { stringValue: "treasury_income" }, district: { stringValue: user.district }, church: { stringValue: ch }, c1: { stringValue: document.getElementById('iDate').value }, c2: { stringValue: type }, c3: { stringValue: document.getElementById('iPayer').value.trim() }, c4: { stringValue: String(amt) }, c5: { stringValue: String(local) }, c6: { stringValue: String(conf) } } })
       });
       if (res.ok) { e.target.reset(); calcSplitPreview(); notify("Mapato yamehifadhiwa!"); await loadTreasuryData(); }
     });
@@ -457,14 +334,7 @@
       const ch = document.getElementById('churchSelect').value;
       const res = await fetch(`${BASE_DB}/budgets`, {
         method: 'POST', headers: { 'Authorization': 'Bearer ' + user.token, 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          fields: {
-            recordType: { stringValue: "treasury_expense" }, district: { stringValue: user.district }, church: { stringValue: ch },
-            c1: { stringValue: document.getElementById('eDate').value }, c2: { stringValue: document.getElementById('eDept').value },
-            c3: { stringValue: document.getElementById('eDesc').value.trim() }, c4: { stringValue: document.getElementById('ePayee').value.trim() },
-            c5: { stringValue: String(Number(document.getElementById('eAmount').value || 0)) }
-          }
-        })
+        body: JSON.stringify({ fields: { recordType: { stringValue: "treasury_expense" }, district: { stringValue: user.district }, church: { stringValue: ch }, c1: { stringValue: document.getElementById('eDate').value }, c2: { stringValue: document.getElementById('eDept').value }, c3: { stringValue: document.getElementById('eDesc').value.trim() }, c4: { stringValue: document.getElementById('ePayee').value.trim() }, c5: { stringValue: String(Number(document.getElementById('eAmount').value || 0)) } } })
       });
       if (res.ok) { e.target.reset(); notify("Matumizi yamehifadhiwa!"); await loadTreasuryData(); }
     });
@@ -477,9 +347,6 @@
     function renderAll() {
       const ch = document.getElementById('churchSelect').value, yr = document.getElementById('yearSelect').value;
       document.getElementById('lblChartYr').textContent = yr;
-      const dMap = {}; incs.forEach(x => { if (!dMap[x.c3]) dMap[x.c3] = { cnt: 0, sum: 0 }; dMap[x.c3].cnt++; dMap[x.c3].sum += Number(x.c4 || 0); });
-      document.getElementById('donorsListBody').innerHTML = Object.keys(dMap).sort().map((k, i) => `<tr><td>${i+1}</td><td><strong>${k}</strong></td><td>${dMap[k].cnt}</td><td style="text-align:right;"><strong>${dMap[k].sum.toLocaleString()}</strong></td></tr>`).join('') || `<tr><td colspan="4" style="text-align:center;">Hakuna mchangiaji bado.</td></tr>`;
-      document.getElementById('auditLogBody').innerHTML = [...incs.map(x => `<tr><td>SDA-${x.id.substring(0,6).toUpperCase()}</td><td>${x.c1}</td><td>Mapato</td><td>${x.c2} (${x.c3})</td><td style="text-align:right;">${Number(x.c4).toLocaleString()}</td></tr>`), ...exps.map(x => `<tr><td>PV-${x.id.substring(0,6).toUpperCase()}</td><td>${x.c1}</td><td>Matumizi</td><td>${x.c2} (${x.c3})</td><td style="text-align:right;">${Number(x.c5).toLocaleString()}</td></tr>`)].join('') || `<tr><td colspan="5" style="text-align:center;">Hakuna kumbukumbu za ukaguzi bado.</td></tr>`;
 
       const mems = allDocs.filter(d => d.recordType === 'member' && d.church === ch);
       document.getElementById('membersDatalist').innerHTML = mems.map(m => `<option value="${m.c1}">`).join('');
@@ -503,17 +370,13 @@
       document.getElementById('kTitheOffering').textContent = "TZS " + totInc.toLocaleString();
       document.getElementById('kConfSub').textContent = "Konferensi: TZS " + totConf.toLocaleString();
 
-      // Grafu ya Miraba (Jan - Des)
       const mInc = Array(12).fill(0), mExp = Array(12).fill(0);
       incs.forEach(x => { const m = Number(x.c1.split('-')[1] || 1) - 1; if (m >= 0 && m < 12) mInc[m] += Number(x.c5 || 0); });
       exps.forEach(x => { const m = Number(x.c1.split('-')[1] || 1) - 1; if (m >= 0 && m < 12) mExp[m] += Number(x.c5 || 0); });
 
       if (typeof Chart !== 'undefined') {
         if (barChartInst) barChartInst.destroy();
-        barChartInst = new Chart(document.getElementById('monthlyBarChart'), {
-          type: 'bar',
-          data: { labels: ['Jan', 'Feb', 'Mac', 'Apr', 'Mei', 'Jun', 'Jul', 'Ago', 'Sep', 'Okt', 'Nov', 'Des'], datasets: [{ label: 'Mapato (Kanisa)', data: mInc, backgroundColor: '#0284C7', borderRadius: 5 }, { label: 'Matumizi', data: mExp, backgroundColor: '#F97316', borderRadius: 5 }] }
-        });
+        barChartInst = new Chart(document.getElementById('monthlyBarChart'), { type: 'bar', data: { labels: ['Jan', 'Feb', 'Mac', 'Apr', 'Mei', 'Jun', 'Jul', 'Ago', 'Sep', 'Okt', 'Nov', 'Des'], datasets: [{ label: 'Mapato (Kanisa)', data: mInc, backgroundColor: '#0284C7', borderRadius: 5 }, { label: 'Matumizi', data: mExp, backgroundColor: '#F97316', borderRadius: 5 }] } });
 
         const execPct = totBudApp ? Math.min(100, Math.round((totExp / totBudApp) * 100)) : 0;
         const incPct = totBudApp ? Math.min(100, Math.round((totLocal / totBudApp) * 100)) : 0;
@@ -522,50 +385,32 @@
         document.getElementById('legExpPct').textContent = execPct + "%";
 
         if (donutChartInst) donutChartInst.destroy();
-        donutChartInst = new Chart(document.getElementById('budgetExecDonut'), {
-          type: 'doughnut',
-          data: { labels: ['Mapato', 'Matumizi', 'Salio la Bajeti'], datasets: [{ data: [totLocal || 1, totExp, Math.max(0, totBudApp - totExp)], backgroundColor: ['#0284C7', '#F97316', '#16A34A'] }] },
-          options: { cutout: '68%', plugins: { legend: { display: false } } }
-        });
+        donutChartInst = new Chart(document.getElementById('budgetExecDonut'), { type: 'doughnut', data: { labels: ['Mapato', 'Matumizi', 'Salio la Bajeti'], datasets: [{ data: [totLocal || 1, totExp, Math.max(0, totBudApp - totExp)], backgroundColor: ['#0284C7', '#F97316', '#16A34A'] }] }, options: { cutout: '68%', plugins: { legend: { display: false } } } });
       }
 
-      // Taarifa za Hivi Punde
       const recent = [...incs.map(x => ({ date: x.c1, title: `${x.c2}: TZS ${Number(x.c4).toLocaleString()}`, icon: '&#10003;', color: '#16A34A' })), ...exps.map(x => ({ date: x.c1, title: `Malipo (${x.c2}): TZS ${Number(x.c5).toLocaleString()}`, icon: '&#8599;', color: '#F97316' }))].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 4);
       document.getElementById('recentActivityBox').innerHTML = recent.map(r => `<div class="recent-item"><div style="display:flex;align-items:center;gap:8px;"><span class="rec-badge" style="background:${r.color};">${r.icon}</span><strong>${r.title}</strong></div><small style="color:var(--text-muted);">${r.date}</small></div>`).join('') || `<p style="color:var(--text-muted);">Hakuna muamala bado.</p>`;
 
-      // Majedwali ya Mapato, Matumizi, Zaka & Risiti
       document.getElementById('incomeBody').innerHTML = incs.map(x => `<tr><td>${x.c1}</td><td><strong>${x.c2}</strong></td><td>${x.c3}</td><td style="text-align:right;">${Number(x.c4).toLocaleString()}</td><td style="text-align:right;color:#15803D;font-weight:bold;">${Number(x.c5).toLocaleString()}</td><td style="text-align:right;color:#005570;">${Number(x.c6).toLocaleString()}</td><td class="no-print"><button class="act-btn btn-gold" onclick="printVoucherOrReceipt('RISITI','${x.id}')">&#128424; Risiti</button> <button class="act-btn btn-red" onclick="delTreasDoc('${x.id}')">&#128465;</button></td></tr>`).join('') || `<tr><td colspan="7" style="text-align:center;">Hakuna mapato bado.</td></tr>`;
-
       document.getElementById('expenseBody').innerHTML = exps.map(x => `<tr><td>${x.c1}</td><td><strong>${x.c2}</strong></td><td>${x.c3}</td><td>${x.c4}</td><td style="text-align:right;color:#B91C1C;font-weight:bold;">${Number(x.c5).toLocaleString()}</td><td class="no-print"><button class="act-btn btn-blue" onclick="printVoucherOrReceipt('VOCHA','${x.id}')">&#128424; Vocha</button> <button class="act-btn btn-red" onclick="delTreasDoc('${x.id}')">&#128465;</button></td></tr>`).join('') || `<tr><td colspan="6" style="text-align:center;">Hakuna matumizi bado.</td></tr>`;
-
       document.getElementById('titheBody').innerHTML = incs.filter(x => Number(x.c6) > 0).map(x => `<tr><td>${x.c1}</td><td><strong>${x.c2}</strong></td><td>${x.c3}</td><td style="text-align:right;">${Number(x.c4).toLocaleString()}</td><td style="text-align:right;color:#005570;font-weight:bold;">${Number(x.c6).toLocaleString()}</td></tr>`).join('') || `<tr><td colspan="5" style="text-align:center;">Hakuna zaka au sadaka ya Konferensi bado.</td></tr>`;
 
-      // Uhusiano wa Bajeti na Matumizi kwa Kila Idara
       const deptMap = {};
       appBuds.forEach(b => { if (!deptMap[b.dept]) deptMap[b.dept] = { bud: 0, exp: 0 }; deptMap[b.dept].bud += b.amount; });
       exps.forEach(x => { if (!deptMap[x.c2]) deptMap[x.c2] = { bud: 0, exp: 0 }; deptMap[x.c2].exp += Number(x.c5 || 0); });
       document.getElementById('deptExecutionBody').innerHTML = Object.keys(deptMap).sort().map((d, i) => {
-        const rem = deptMap[d].bud - deptMap[d].exp;
-        const pct = deptMap[d].bud ? Math.round((deptMap[d].exp / deptMap[d].bud) * 100) : 100;
+        const rem = deptMap[d].bud - deptMap[d].exp, pct = deptMap[d].bud ? Math.round((deptMap[d].exp / deptMap[d].bud) * 100) : 100;
         return `<tr><td>${i + 1}</td><td><strong>${d}</strong></td><td style="text-align:right;">${deptMap[d].bud.toLocaleString()}</td><td style="text-align:right;">${deptMap[d].exp.toLocaleString()}</td><td style="text-align:right;color:${rem < 0 ? '#B91C1C' : '#15803D'};font-weight:bold;">${rem.toLocaleString()}</td><td style="text-align:center;"><strong>${pct}%</strong></td></tr>`;
       }).join('') || `<tr><td colspan="6" style="text-align:center;">Hakuna takwimu za idara bado.</td></tr>`;
 
-      // Uhusiano wa Bajeti na Makusanyo
       const budLocal = appBuds.filter(b => b.source.toLowerCase().includes('bajeti ya kanisa')).reduce((s, b) => s + b.amount, 0);
       const budProj = appBuds.filter(b => !b.source.toLowerCase().includes('bajeti ya kanisa')).reduce((s, b) => s + b.amount, 0);
       const actLocal50 = incs.filter(x => x.c2.includes('50% / 50%')).reduce((s, x) => s + Number(x.c5 || 0), 0);
       const actProj = totLocal - actLocal50;
-      document.getElementById('budgetRelBody').innerHTML = `
-        <tr><td><strong>Bajeti ya Kanisa (50% Sadaka za Kawaida)</strong></td><td style="text-align:right;">${budLocal.toLocaleString()}</td><td style="text-align:right;">${actLocal50.toLocaleString()}</td><td style="text-align:right;">${(actLocal50 - budLocal).toLocaleString()}</td><td style="text-align:center;">${budLocal ? Math.round((actLocal50 / budLocal) * 100) : 0}%</td></tr>
-        <tr><td><strong>Miradi, Ujenzi & Michango Mingine</strong></td><td style="text-align:right;">${budProj.toLocaleString()}</td><td style="text-align:right;">${actProj.toLocaleString()}</td><td style="text-align:right;">${(actProj - budProj).toLocaleString()}</td><td style="text-align:center;">${budProj ? Math.round((actProj / budProj) * 100) : 0}%</td></tr>
-      `;
+      document.getElementById('budgetRelBody').innerHTML = `<tr><td><strong>Bajeti ya Kanisa (50% Sadaka za Kawaida)</strong></td><td style="text-align:right;">${budLocal.toLocaleString()}</td><td style="text-align:right;">${actLocal50.toLocaleString()}</td><td style="text-align:right;">${(actLocal50 - budLocal).toLocaleString()}</td><td style="text-align:center;">${budLocal ? Math.round((actLocal50 / budLocal) * 100) : 0}%</td></tr><tr><td><strong>Miradi, Ujenzi & Michango Mingine</strong></td><td style="text-align:right;">${budProj.toLocaleString()}</td><td style="text-align:right;">${actProj.toLocaleString()}</td><td style="text-align:right;">${(actProj - budProj).toLocaleString()}</td><td style="text-align:center;">${budProj ? Math.round((actProj / budProj) * 100) : 0}%</td></tr>`;
 
       document.getElementById('bankSummaryBox').innerHTML = `<p style="font-size:15px;"><strong>Salio la Fungu la Kanisa:</strong> TZS ${bal.toLocaleString()} | <strong>Fedha za Dhamana za Konferensi:</strong> TZS ${totConf.toLocaleString()}</p>`;
-
-      document.getElementById('receiptsAllBody').innerHTML = [
-        ...incs.map(x => `<tr><td>${x.c1}</td><td>Risiti ya Mapato</td><td>${x.c3} (${x.c2})</td><td style="text-align:right;">${Number(x.c4).toLocaleString()}</td><td><button class="act-btn btn-gold" onclick="printVoucherOrReceipt('RISITI','${x.id}')">&#128424; Print Risiti</button></td></tr>`),
-        ...exps.map(x => `<tr><td>${x.c1}</td><td>Vocha ya Malipo</td><td>${x.c4} (${x.c2})</td><td style="text-align:right;">${Number(x.c5).toLocaleString()}</td><td><button class="act-btn btn-blue" onclick="printVoucherOrReceipt('VOCHA','${x.id}')">&#128424; Print Vocha</button></td></tr>`)
-      ].join('') || `<tr><td colspan="5" style="text-align:center;">Hakuna risiti wala vocha bado.</td></tr>`;
+      document.getElementById('receiptsAllBody').innerHTML = [...incs.map(x => `<tr><td>${x.c1}</td><td>Risiti ya Mapato</td><td>${x.c3} (${x.c2})</td><td style="text-align:right;">${Number(x.c4).toLocaleString()}</td><td><button class="act-btn btn-gold" onclick="printVoucherOrReceipt('RISITI','${x.id}')">&#128424; Print Risiti</button></td></tr>`), ...exps.map(x => `<tr><td>${x.c1}</td><td>Vocha ya Malipo</td><td>${x.c4} (${x.c2})</td><td style="text-align:right;">${Number(x.c5).toLocaleString()}</td><td><button class="act-btn btn-blue" onclick="printVoucherOrReceipt('VOCHA','${x.id}')">&#128424; Print Vocha</button></td></tr>`)].join('') || `<tr><td colspan="5" style="text-align:center;">Hakuna risiti wala vocha bado.</td></tr>`;
 
       renderTreasurerStatement();
     }
@@ -573,62 +418,32 @@
       const ch = document.getElementById('churchSelect').value, yr = document.getElementById('yearSelect').value, rNo = document.getElementById('treasReportSelect').value;
       const incs = allDocs.filter(d => d.recordType === 'treasury_income' && d.church === ch && d.c1.startsWith(yr));
       const exps = allDocs.filter(d => d.recordType === 'treasury_expense' && d.church === ch && d.c1.startsWith(yr));
-      const appBuds = allBudgets.filter(b => b.church === ch && b.year === yr && b.status === 'Imeidhinishwa');
-
-      const totInc = incs.reduce((s, x) => s + Number(x.c4 || 0), 0);
-      const totLocal = incs.reduce((s, x) => s + Number(x.c5 || 0), 0);
-      const totConf = incs.reduce((s, x) => s + Number(x.c6 || 0), 0);
-      const totExp = exps.reduce((s, x) => s + Number(x.c5 || 0), 0);
-      const bal = totLocal - totExp;
+      const totLocal = incs.reduce((s, x) => s + Number(x.c5 || 0), 0), totConf = incs.reduce((s, x) => s + Number(x.c6 || 0), 0), totExp = exps.reduce((s, x) => s + Number(x.c5 || 0), 0), bal = totLocal - totExp;
 
       const title = document.getElementById('treasReportSelect').selectedOptions[0].text;
       let html = `<div style="text-align:center;border-bottom:2.5px solid #04254E;padding-bottom:10px;margin-bottom:14px;"><img src="logo.png" style="width:60px;height:60px;"><h2 style="color:#04254E;margin:4px 0;">KANISA LA WAADVENTISTA WASABATO (SDA)</h2><h3 style="margin:2px 0;">KANISA LA ${ch.toUpperCase()} — ${title.toUpperCase()}</h3><small>Mwaka wa Fedha: ${yr} • Ofisi ya Mweka Hazina</small></div>`;
 
       if (rNo === '1') {
-        const expByDept = {};
-        exps.forEach(x => { expByDept[x.c2] = (expByDept[x.c2] || 0) + Number(x.c5 || 0); });
+        const expByDept = {}; exps.forEach(x => { expByDept[x.c2] = (expByDept[x.c2] || 0) + Number(x.c5 || 0); });
         const deptRows = Object.keys(expByDept).sort().map(d => `<tr><td style="padding-left:20px;">• Matumizi — ${d}</td><td style="text-align:right;">${expByDept[d].toLocaleString()}</td></tr>`).join('') || `<tr><td style="padding-left:20px;">Hakuna matumizi yaliyofanyika</td><td style="text-align:right;">0</td></tr>`;
-
-        html += `<table>
-          <thead><tr><th>MAELEZO YA KIHASIBU (SDA STATEMENT OF INCOME & EXPENDITURE)</th><th style="text-align:right;">KIASI (TZS)</th></tr></thead>
-          <tbody>
-            <tr style="background:#EFF6FF;"><td colspan="2"><strong>SEHEMU A: MAPATO YA KANISA MAHALIA (LOCAL CHURCH FUNDS)</strong></td></tr>
-            <tr><td style="padding-left:20px;">• Fungu la Kanisa (50% ya Sadaka za Kawaida)</td><td style="text-align:right;">${incs.filter(x => x.c2.includes('50% / 50%')).reduce((s, x) => s + Number(x.c5 || 0), 0).toLocaleString()}</td></tr>
-            <tr><td style="padding-left:20px;">• Sadaka za Miradi, Ujenzi & Michango Mingine (100% Kanisa)</td><td style="text-align:right;">${incs.filter(x => !x.c2.includes('50% / 50%')).reduce((s, x) => s + Number(x.c5 || 0), 0).toLocaleString()}</td></tr>
-            <tr style="background:#E2EFEA;"><td><strong>JUMLA YA MAPATO YA KANISA MAHALIA</strong></td><td style="text-align:right;"><strong>${totLocal.toLocaleString()}</strong></td></tr>
-            <tr style="background:#EFF6FF;"><td colspan="2"><strong>SEHEMU B: MATUMIZI KWA KILA OFISI / IDARA</strong></td></tr>
-            ${deptRows}
-            <tr style="background:#FEE2E2;"><td><strong>JUMLA YA MATUMIZI YA KANISA MAHALIA</strong></td><td style="text-align:right;"><strong>${totExp.toLocaleString()}</strong></td></tr>
-            <tr style="background:#04254E;color:#fff;"><td><strong style="color:#fff;">SEHEMU C: SALIO HALISI LA KANISA (MAPATO - MATUMIZI)</strong></td><td style="text-align:right;"><strong style="color:#FACC15;font-size:14px;">TZS ${bal.toLocaleString()}</strong></td></tr>
-            <tr style="background:#FEF3C7;"><td><strong>SEHEMU D: FEDHA ZA DHAMANA ZA KONFERENSI (100% ZAKA & 50% SADAKA)</strong></td><td style="text-align:right;"><strong>TZS ${totConf.toLocaleString()}</strong></td></tr>
-          </tbody>
-        </table><div style="margin-top:30px;display:flex;justify-content:space-between;"><div>_____________________<br><strong>Mweka Hazina wa Kanisa</strong></div><div>_____________________<br><strong>Mchungaji / Mzee Kiongozi</strong></div></div>`;
-      } else if (rNo === '2') {
-        html += document.getElementById('deptExecutionBody').parentElement.outerHTML;
-      } else if (rNo === '3') {
-        html += document.getElementById('titheBody').parentElement.outerHTML;
-      } else if (rNo === '4') {
-        html += document.getElementById('budgetRelBody').parentElement.outerHTML;
-      } else if (rNo === '8') {
+        html += `<table><thead><tr><th>MAELEZO YA KIHASIBU (SDA STATEMENT OF INCOME & EXPENDITURE)</th><th style="text-align:right;">KIASI (TZS)</th></tr></thead><tbody><tr style="background:#EFF6FF;"><td colspan="2"><strong>SEHEMU A: MAPATO YA KANISA MAHALIA (LOCAL CHURCH FUNDS)</strong></td></tr><tr><td style="padding-left:20px;">• Fungu la Kanisa (50% ya Sadaka za Kawaida)</td><td style="text-align:right;">${incs.filter(x => x.c2.includes('50% / 50%')).reduce((s, x) => s + Number(x.c5 || 0), 0).toLocaleString()}</td></tr><tr><td style="padding-left:20px;">• Sadaka za Miradi, Ujenzi & Michango Mingine (100% Kanisa)</td><td style="text-align:right;">${incs.filter(x => !x.c2.includes('50% / 50%')).reduce((s, x) => s + Number(x.c5 || 0), 0).toLocaleString()}</td></tr><tr style="background:#E2EFEA;"><td><strong>JUMLA YA MAPATO YA KANISA MAHALIA</strong></td><td style="text-align:right;"><strong>${totLocal.toLocaleString()}</strong></td></tr><tr style="background:#EFF6FF;"><td colspan="2"><strong>SEHEMU B: MATUMIZI KWA KILA OFISI / IDARA</strong></td></tr>${deptRows}<tr style="background:#FEE2E2;"><td><strong>JUMLA YA MATUMIZI YA KANISA MAHALIA</strong></td><td style="text-align:right;"><strong>${totExp.toLocaleString()}</strong></td></tr><tr style="background:#04254E;color:#fff;"><td><strong style="color:#fff;">SEHEMU C: SALIO HALISI LA KANISA (MAPATO - MATUMIZI)</strong></td><td style="text-align:right;"><strong style="color:#FACC15;font-size:14px;">TZS ${bal.toLocaleString()}</strong></td></tr><tr style="background:#FEF3C7;"><td><strong>SEHEMU D: FEDHA ZA DHAMANA ZA KONFERENSI (100% ZAKA & 50% SADAKA)</strong></td><td style="text-align:right;"><strong>TZS ${totConf.toLocaleString()}</strong></td></tr></tbody></table><div style="margin-top:30px;display:flex;justify-content:space-between;"><div>_____________________<br><strong>Mweka Hazina wa Kanisa</strong></div><div>_____________________<br><strong>Mchungaji / Mzee Kiongozi</strong></div></div>`;
+      } else if (rNo === '2') html += document.getElementById('deptExecutionBody').parentElement.outerHTML;
+      else if (rNo === '3') html += document.getElementById('titheBody').parentElement.outerHTML;
+      else if (rNo === '4') html += document.getElementById('budgetRelBody').parentElement.outerHTML;
+      else {
         const rows = districtChurches.map(c => {
-          const cInc = allDocs.filter(d => d.recordType === 'treasury_income' && d.church === c && d.c1.startsWith(yr));
-          const cExp = allDocs.filter(d => d.recordType === 'treasury_expense' && d.church === c && d.c1.startsWith(yr));
+          const cInc = allDocs.filter(d => d.recordType === 'treasury_income' && d.church === c && d.c1.startsWith(yr)), cExp = allDocs.filter(d => d.recordType === 'treasury_expense' && d.church === c && d.c1.startsWith(yr));
           const loc = cInc.reduce((s, x) => s + Number(x.c5 || 0), 0), cnf = cInc.reduce((s, x) => s + Number(x.c6 || 0), 0), exp = cExp.reduce((s, x) => s + Number(x.c5 || 0), 0);
           return `<tr><td><strong>${c}</strong></td><td style="text-align:right;">${loc.toLocaleString()}</td><td style="text-align:right;">${cnf.toLocaleString()}</td><td style="text-align:right;">${exp.toLocaleString()}</td><td style="text-align:right;"><strong>${(loc - exp).toLocaleString()}</strong></td></tr>`;
         }).join('');
         html += `<table><thead><tr><th>Kanisa</th><th>Fungu la Kanisa</th><th>Fungu la Konferensi</th><th>Matumizi</th><th>Salio</th></tr></thead><tbody>${rows}</tbody></table>`;
-      } else {
-        html += document.getElementById('incomeBody').parentElement.outerHTML;
       }
-
       document.getElementById('statementOutputBox').innerHTML = html;
     }
 
     function printVoucherOrReceipt(kind, id) {
       const x = allDocs.find(d => d.id === id); if (!x) return;
-      const isRec = kind === 'RISITI';
-      const amt = isRec ? Number(x.c4) : Number(x.c5);
-      const w = window.open('', '', 'width=560,height=650');
+      const isRec = kind === 'RISITI', amt = isRec ? Number(x.c4) : Number(x.c5), w = window.open('', '', 'width=560,height=650');
       w.document.write(`<html><head><title>${kind} - SDA</title><style>body{font-family:Arial,sans-serif;padding:25px;}.box{border:3px double #04254E;padding:22px;max-width:440px;margin:0 auto;}</style></head><body><div class="box"><div style="text-align:center;border-bottom:2px solid #D4AF37;padding-bottom:10px;margin-bottom:14px;"><img src="logo.png" style="width:60px;height:60px;"><h3 style="color:#04254E;margin:4px 0;">KANISA LA WAADVENTISTA WASABATO</h3><strong>KANISA LA ${x.church.toUpperCase()} — ${isRec ? 'RISITI YA SADAKA / ZAKA' : 'VOCHA YA MALIPO'}</strong></div><p><strong>Tarehe:</strong> ${x.c1}<br><strong>Namba:</strong> SDA-${x.id.substring(0,6).toUpperCase()}</p><p><strong>${isRec ? 'Imepokelewa Kutoka:' : 'Imelipwa Kwa:'}</strong> ${isRec ? x.c3 : x.c4}</p><p><strong>${isRec ? 'Kwa Ajili Ya:' : 'Idara & Maelezo:'}</strong> ${isRec ? x.c2 : `${x.c2} — ${x.c3}`}</p><p style="font-size:16px;background:#F0FDF4;padding:10px;border-left:4px solid #15803D;"><strong>Kiasi: TZS ${amt.toLocaleString()}</strong></p><div style="margin-top:30px;">_________________________<br><strong>Mweka Hazina wa Kanisa</strong></div></div></body></html>`);
       w.document.close(); w.print();
     }
