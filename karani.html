@@ -516,6 +516,43 @@ if (user.role === 'karani' && user.church && user.church !== 'ALL') {
     }
 
     init();
+
+    async function syncChurch50Cap(saveMode = false) {
+  const ch = document.getElementById('churchSelect').value;
+  const yr = document.getElementById('yearSelect').value;
+  const capInput = document.getElementById('estOfferingInput');
+  if (!ch || !yr || !capInput) return;
+
+  const docId = encodeURIComponent(`cap50_${ch}_${yr}`);
+  if (saveMode) {
+    const val = Number(capInput.value || 0);
+    await fetch(`${BASE_DB}/budgets/${docId}`, {
+      method: 'PATCH',
+      headers: { 'Authorization': 'Bearer ' + user.token, 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        fields: {
+          recordType: { stringValue: "church_50_cap" },
+          district: { stringValue: user.district },
+          church: { stringValue: ch },
+          year: { stringValue: yr },
+          amount: { doubleValue: val }
+        }
+      })
+    });
+  } else {
+    try {
+      const res = await fetch(`${BASE_DB}/budgets/${docId}`, { headers: { 'Authorization': 'Bearer ' + user.token } });
+      if (res.ok) {
+        const doc = await res.json();
+        if (doc.fields && doc.fields.amount) {
+          capInput.value = Number(doc.fields.amount.doubleValue || doc.fields.amount.integerValue || 0);
+          if (typeof calc50Capacity === 'function') calc50Capacity();
+        }
+      }
+    } catch (e) {}
+  }
+}
+
   </script>
 </body>
 </html>
