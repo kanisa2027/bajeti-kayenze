@@ -477,6 +477,9 @@
     function renderAll() {
       const ch = document.getElementById('churchSelect').value, yr = document.getElementById('yearSelect').value;
       document.getElementById('lblChartYr').textContent = yr;
+      const dMap = {}; incs.forEach(x => { if (!dMap[x.c3]) dMap[x.c3] = { cnt: 0, sum: 0 }; dMap[x.c3].cnt++; dMap[x.c3].sum += Number(x.c4 || 0); });
+      document.getElementById('donorsListBody').innerHTML = Object.keys(dMap).sort().map((k, i) => `<tr><td>${i+1}</td><td><strong>${k}</strong></td><td>${dMap[k].cnt}</td><td style="text-align:right;"><strong>${dMap[k].sum.toLocaleString()}</strong></td></tr>`).join('') || `<tr><td colspan="4" style="text-align:center;">Hakuna mchangiaji bado.</td></tr>`;
+      document.getElementById('auditLogBody').innerHTML = [...incs.map(x => `<tr><td>SDA-${x.id.substring(0,6).toUpperCase()}</td><td>${x.c1}</td><td>Mapato</td><td>${x.c2} (${x.c3})</td><td style="text-align:right;">${Number(x.c4).toLocaleString()}</td></tr>`), ...exps.map(x => `<tr><td>PV-${x.id.substring(0,6).toUpperCase()}</td><td>${x.c1}</td><td>Matumizi</td><td>${x.c2} (${x.c3})</td><td style="text-align:right;">${Number(x.c5).toLocaleString()}</td></tr>`)].join('') || `<tr><td colspan="5" style="text-align:center;">Hakuna kumbukumbu za ukaguzi bado.</td></tr>`;
 
       const mems = allDocs.filter(d => d.recordType === 'member' && d.church === ch);
       document.getElementById('membersDatalist').innerHTML = mems.map(m => `<option value="${m.c1}">`).join('');
