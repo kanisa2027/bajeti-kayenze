@@ -179,25 +179,25 @@ function buildShell(user, pageTitle, pageSubtitle) {
         <div id="google_translate_element"></div>
         <button class="icon-btn" style="color:#fff;border-color:rgba(255,255,255,0.3);" onclick="toggleDarkMode()" title="Mchana / Usiku">&#9790;</button>
         <div class="profile-box" onclick="document.getElementById('profDrop').classList.toggle('show')" title="Bofya kuona wasifu au kupakia picha yako">
-          <img src="" id="navAvatarImg" class="avatar" style="display:none; object-fit:cover;">
-          <div id="navAvatarTxt" class="avatar" style="background:#D4AF37;color:#04254E;">${user.name.substring(0,2).toUpperCase()}</div>
-          <div class="hide-mobile" style="line-height:1.15;">
-            <div style="font-size:12.5px; font-weight:700;">${roleTitle} &#9662;</div>
-            <small style="font-size:10.5px; color:#FACC15 !important;">${placeName}</small>
+          <img src="" id="navAvatarImg" class="avatar" style="display:none; object-fit:cover; width:38px; height:38px; border-radius:50%; border:2px solid #D4AF37;">
+          <div id="navAvatarTxt" class="avatar" style="background:#D4AF37;color:#04254E;font-weight:900;">${user.name.substring(0,2).toUpperCase()}</div>
+          <div class="hide-mobile" style="line-height:1.15; text-align:left;">
+            <div style="font-size:12.5px; font-weight:800; color:#FFFFFF !important;">${user.name} &#9662;</div>
+            <small style="font-size:10.5px; color:#FACC15 !important; font-weight:700;">${roleTitle} &bull; ${placeName}</small>
           </div>
           <div class="profile-dropdown" id="profDrop" onclick="event.stopPropagation()" style="color:#0F172A;">
             <div style="background:rgba(0,85,112,0.08); color:#0F172A !important;">
-              <strong style="color:#0F172A !important;">${user.name}</strong><br>
-              <small style="color:#005570 !important; font-weight:bold;">${roleTitle.toUpperCase()}</small><br>
+              <strong style="color:#0F172A !important; font-size:13.5px;">${user.name}</strong><br>
+              <small style="color:#005570 !important; font-weight:bold;">${roleTitle.toUpperCase()} (${placeName})</small><br>
               <small style="color:#475569 !important; font-size:11px;">${user.email}</small>
             </div>
-            <label style="padding:11px 14px; display:block; font-size:13px; border-bottom:1px solid #CBD5E1; cursor:pointer; color:#0F172A; font-weight:600;">
+            <div onclick="document.getElementById('userAvatarInput').click()" style="padding:11px 14px; display:block; font-size:13px; border-bottom:1px solid #CBD5E1; cursor:pointer; color:#005570; font-weight:700;">
               &#128247; Pakia Picha Yako
-              <input type="file" accept="image/*" style="display:none;" onchange="saveNavPhoto(event, '${user.uid}')">
-            </label>
+            </div>
             <a onclick="logout()" style="color:#B91C1C !important; font-weight:700;">&#128682; Toka (Logout)</a>
           </div>
         </div>
+        <input type="file" id="userAvatarInput" accept="image/*" style="display:none;" onchange="saveNavPhoto(event, '${user.uid}')">
       </div>
     </header>
   `;
@@ -216,8 +216,9 @@ function buildShell(user, pageTitle, pageSubtitle) {
 
   const savedPic = localStorage.getItem('sda_photo_' + user.uid);
   if (savedPic) {
-    document.getElementById('navAvatarImg').src = savedPic;
-    document.getElementById('navAvatarImg').style.display = 'block';
+    const imgEl = document.getElementById('navAvatarImg');
+    imgEl.src = savedPic;
+    imgEl.style.display = 'block';
     document.getElementById('navAvatarTxt').style.display = 'none';
   }
 }
@@ -226,12 +227,23 @@ function saveChurchPhoto(e, placeKey) {
   if (!file) return;
   const r = new FileReader();
   r.onload = (ev) => {
-    localStorage.setItem('sda_church_photo_' + placeKey, ev.target.result);
-    const img = document.getElementById('sidebarChurchImg');
-    img.src = ev.target.result;
-    img.style.objectFit = 'cover';
-    img.style.padding = '0';
-    img.style.background = '#04254E';
+    const imgObj = new Image();
+    imgObj.onload = () => {
+      const canvas = document.createElement('canvas');
+      const maxW = 420;
+      const scale = Math.min(1, maxW / imgObj.width);
+      canvas.width = imgObj.width * scale;
+      canvas.height = imgObj.height * scale;
+      canvas.getContext('2d').drawImage(imgObj, 0, 0, canvas.width, canvas.height);
+      const compressed = canvas.toDataURL('image/jpeg', 0.8);
+      localStorage.setItem('sda_church_photo_' + placeKey, compressed);
+      const img = document.getElementById('sidebarChurchImg');
+      img.src = compressed;
+      img.style.objectFit = 'cover';
+      img.style.padding = '0';
+      img.style.background = '#04254E';
+    };
+    imgObj.src = ev.target.result;
   };
   r.readAsDataURL(file);
 }
@@ -241,16 +253,24 @@ function saveNavPhoto(e, uid) {
   if (!file) return;
   const r = new FileReader();
   r.onload = (ev) => {
-    localStorage.setItem('sda_photo_' + uid, ev.target.result);
-    const img = document.getElementById('navAvatarImg');
-    img.src = ev.target.result;
-    img.style.display = 'block';
-    document.getElementById('navAvatarTxt').style.display = 'none';
-    document.getElementById('profDrop').classList.remove('show');
+    const imgObj = new Image();
+    imgObj.onload = () => {
+      const canvas = document.createElement('canvas');
+      canvas.width = 180;
+      canvas.height = 180;
+      canvas.getContext('2d').drawImage(imgObj, 0, 0, 180, 180);
+      const compressed = canvas.toDataURL('image/jpeg', 0.85);
+      localStorage.setItem('sda_photo_' + uid, compressed);
+      const img = document.getElementById('navAvatarImg');
+      img.src = compressed;
+      img.style.display = 'block';
+      document.getElementById('navAvatarTxt').style.display = 'none';
+      document.getElementById('profDrop').classList.remove('show');
+    };
+    imgObj.src = ev.target.result;
   };
   r.readAsDataURL(file);
 }
-
 async function fetchDistricts(token) {
   const res = await fetch(BASE_DB + "/districts?pageSize=200", { headers: { 'Authorization': 'Bearer ' + token } });
   const json = await res.json();
