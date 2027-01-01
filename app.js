@@ -82,7 +82,7 @@ function buildShell(user, pageTitle, pageSubtitle) {
   const sidebarHTML = `
     <aside class="sidebar no-print" id="appSidebar">
       <label class="church-photo-card" style="margin-top:14px;" title="Bofya kupakia picha ya jengo la kanisa">
-        <img src="${savedChurchImg}" id="sidebarChurchImg" alt="Kanisa" style="height:105px; object-fit:${isDefaultLogo ? 'contain' : 'cover'}; padding:${isDefaultLogo ? '10px' : '0'}; background:${isDefaultLogo ? '#FFFFFF' : '#04254E'};">
+        <img src="${savedChurchImg}" id="sidebarChurchImg" alt="Kanisa" style="width:100%; height:130px; object-fit:${isDefaultLogo ? 'contain' : 'cover'}; object-position:center top; padding:${isDefaultLogo ? '10px' : '0'}; background:${isDefaultLogo ? '#FFFFFF' : '#04254E'}; display:block;">
         <input type="file" accept="image/*" style="display:none;" onchange="saveChurchPhoto(event, '${placeName}')">
         <div class="church-welcome-box">
           <strong>Karibu, ${roleTitle}</strong>
