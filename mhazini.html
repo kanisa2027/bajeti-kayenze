@@ -281,6 +281,44 @@
           <table><thead><tr><th>Tarehe</th><th>Aina ya Nyaraka</th><th>Kumbukumbu / Mhusika</th><th>Kiasi (TZS)</th><th>Chapisha</th></tr></thead><tbody id="receiptsAllBody"></tbody></table>
         </div>
       </div>
+                <!-- VIEW: WACHANGIAJI -->
+      <div id="view-donors" class="sub-view">
+        <div class="card" style="overflow-x:auto;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+            <h3>&#129309; Orodha ya Wachangiaji wa Zaka na Sadaka</h3>
+            <button class="btn btn-blue" onclick="openFinView('dashboard')">&larr; Rudi Dashboard</button>
+          </div>
+          <table><thead><tr><th>Na.</th><th>Jina la Mchangiaji</th><th>Idadi ya Michango</th><th>Jumla Iliyotolewa (TZS)</th></tr></thead><tbody id="donorsListBody"></tbody></table>
+        </div>
+      </div>
+
+      <!-- VIEW: UKAGUZI WA FEDHA (AUDIT TRAIL) -->
+      <div id="view-audit" class="sub-view">
+        <div class="card" style="overflow-x:auto;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+            <h3>&#128737; Kumbukumbu za Ukaguzi wa Fedha (Audit Trail)</h3>
+            <button class="btn btn-blue" onclick="openFinView('dashboard')">&larr; Rudi Dashboard</button>
+          </div>
+          <p style="font-size:13px; color:var(--text-muted);">Miamala yote iliyoingizwa kwenye mfumo imefungwa kwa tarehe na namba ya kumbukumbu kwa ajili ya ukaguzi wa Konferensi/Kamati ya Fedha.</p>
+          <table><thead><tr><th>Kumbukumbu ID</th><th>Tarehe</th><th>Aina ya Muamala</th><th>Maelezo</th><th>Kiasi (TZS)</th></tr></thead><tbody id="auditLogBody"></tbody></table>
+        </div>
+      </div>
+
+      <!-- VIEW: MIPANGILIO YA HAZINA -->
+      <div id="view-settings" class="sub-view">
+        <div class="card">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+            <h3>&#9881; Mipangilio ya Akaunti ya Benki ya Kanisa</h3>
+            <button class="btn btn-blue" onclick="openFinView('dashboard')">&larr; Rudi Dashboard</button>
+          </div>
+          <div class="form-grid">
+            <div class="f-box"><label>Jina la Benki ya Kanisa:</label><input type="text" id="setBankName" placeholder="Mfano: CRDB Bank / NMB"></div>
+            <div class="f-box"><label>Namba ya Akaunti ya Kanisa:</label><input type="text" id="setBankAcc" placeholder="Mfano: 0150123456700"></div>
+            <div class="f-box" style="display:flex; align-items:end;"><button class="btn btn-teal" onclick="localStorage.setItem('sda_bank_info', document.getElementById('setBankName').value + ' - ' + document.getElementById('setBankAcc').value); notify('Taarifa za Benki zimehifadhiwa!');">&#128190; Hifadhi Mipangilio</button></div>
+          </div>
+        </div>
+      </div>
+
       <!-- VIEW 8: STATEMENT YA MAPATO NA MATUMIZI & RIPOTI 8 ZA SDA -->
       <div id="view-statement" class="sub-view">
         <div class="card no-print" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
