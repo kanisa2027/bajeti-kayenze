@@ -84,17 +84,21 @@ function buildShell(user, pageTitle, pageSubtitle) {
 
   if (isTreasurer || isIT) {
     navItemsHTML += `
-      <a href="mhazini.html" onclick="if(typeof openFinView==='function'){openFinView('dashboard');return false;}" class="sidebar-link-item"><span>&#127968;</span> Dashboard ya Hazina</a>
-      <a href="mhazini.html" onclick="if(typeof openFinView==='function'){openFinView('income');return false;}" class="sidebar-link-item"><span>&#128176;</span> Mapato (50%/50%)</a>
+      <a href="mhazini.html" onclick="if(typeof openFinView==='function'){openFinView('dashboard');return false;}" class="sidebar-link-item"><span>&#127968;</span> Dashboard</a>
+      <a href="mhazini.html" onclick="if(typeof openFinView==='function'){openFinView('income');return false;}" class="sidebar-link-item"><span>&#128176;</span> Mapato</a>
       <a href="mhazini.html" onclick="if(typeof openFinView==='function'){openFinView('expense');return false;}" class="sidebar-link-item"><span>&#128184;</span> Matumizi</a>
       <a href="mhazini.html" onclick="if(typeof openFinView==='function'){openFinView('tithe');return false;}" class="sidebar-link-item"><span>&#128156;</span> Zaka na Sadaka</a>
       <a href="mhazini.html" onclick="if(typeof openFinView==='function'){openFinView('dept_budget');return false;}" class="sidebar-link-item"><span>&#128101;</span> Fedha za Idara</a>
-      <a href="mhazini.html" onclick="if(typeof openFinView==='function'){openFinView('bank');return false;}" class="sidebar-link-item"><span>&#127974;</span> Benki & Taslimu</a>
+      <a href="mhazini.html" onclick="if(typeof openFinView==='function'){openFinView('bank');return false;}" class="sidebar-link-item"><span>&#127974;</span> Benki na Fedha Taslimu</a>
       <a href="mhazini.html" onclick="if(typeof openFinView==='function'){openFinView('receipts');return false;}" class="sidebar-link-item"><span>&#129534;</span> Risiti na Vocha</a>
       <a href="mhazini.html" onclick="if(typeof openFinView==='function'){openFinView('statement');return false;}" class="sidebar-link-item"><span>&#128202;</span> Ripoti za Fedha</a>
-      <a href="mhazini.html" onclick="if(typeof openFinView==='function'){openFinView('budget_rel');return false;}" class="sidebar-link-item"><span>&#128197;</span> Bajeti vs Makusanyo</a>
+      <a href="mhazini.html" onclick="if(typeof openFinView==='function'){openFinView('budget_rel');return false;}" class="sidebar-link-item"><span>&#128197;</span> Bajeti ya Mwaka</a>
+      <a href="mhazini.html" onclick="if(typeof openFinView==='function'){openFinView('donors');return false;}" class="sidebar-link-item"><span>&#129309;</span> Wachangiaji</a>
+      <a href="mhazini.html" onclick="if(typeof openFinView==='function'){openFinView('audit');return false;}" class="sidebar-link-item"><span>&#128737;</span> Ukaguzi wa Fedha</a>
+      <a href="mhazini.html" onclick="if(typeof openFinView==='function'){openFinView('settings');return false;}" class="sidebar-link-item"><span>&#9881;</span> Mipangilio</a>
     `;
   }
+
   if (isClerk || isIT) {
     navItemsHTML += `
       <a href="karani.html" class="sidebar-link-item"><span>&#128221;</span> Bajeti ya Kanisa (50%)</a>
