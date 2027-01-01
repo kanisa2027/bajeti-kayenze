@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ofisi ya Mweka Hazina - Mapato (50%/50%), Matumizi & Risiti | SDA</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://jsdelivr.net" defer></script>
+  <style>
+    .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; }
+    .tab-btn { padding: 10px 15px; border: 1px solid var(--border-color); background: var(--bg-card); color: var(--text-main); border-radius: 10px; font-weight: 600; cursor: pointer; font-size: 13px; transition: 0.2s; }
+    .tab-btn.active { background: linear-gradient(135deg, var(--sda-teal), var(--sda-teal-dark)); color: #fff; border-color: var(--sda-teal); box-shadow: 0 4px 12px rgba(0,85,112,0.22); }
+    .tab-pane { display: none; }
+    .tab-pane.active { display: block; animation: fadeIn 0.25s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; }
+    .f-box label { display: block; font-size: 11px; font-weight: 800; color: var(--text-muted); margin-bottom: 5px; text-transform: uppercase; letter-spacing: 0.4px; }
+    .f-box input, .f-box select { width: 100%; padding: 10px 13px; border: 1.5px solid var(--border-color); border-radius: 9px; background: var(--bg-body); color: var(--text-main); font-size: 13px; }
+    .f-box input:focus, .f-box select:focus { outline: none; border-color: var(--sda-teal); box-shadow: 0 0 0 3px rgba(0,85,112,0.12); }
+    .f-box input[readonly] { background: rgba(0,85,112,0.08); font-weight: 800; color: var(--sda-teal); }
+    .act-btn { padding: 5px 10px; border: none; border-radius: 6px; font-weight: 600; font-size: 11.5px; cursor: pointer; color: #fff; }
+    #toastMsg { position: fixed; bottom: 20px; right: 20px; background: #15803D; color: #fff; padding: 12px 20px; border-radius: 9px; font-weight: 600; font-size: 13.5px; box-shadow: 0 8px 20px rgba(0,0,0,0.2); display: none; z-index: 999; }
+    @media print { .no-print { display: none !important; } }
+  </style>
+</head>
+<body>
+  <div id="toastMsg"></div>
+  <div class="main-wrapper" id="mainWrapper">
+    <main class="content">
+      <!-- KADI 4 ZA TAKWIMU ZA FEDHA -->
+      <div class="kpi-grid no-print">
+        <div class="kpi"><h4>&#128176; Mapato Yote (TZS)</h4><h2 id="kIncTotal" style="color:var(--sda-teal); margin-top:4px;">0</h2></div>
+        <div class="kpi" style="border-top-color:#C59B27;"><h4>&#127963; Fungu la Kanisa (50%+)</h4><h2 id="kLocalFund" style="color:#C59B27; margin-top:4px;">0</h2></div>
+        <div class="kpi" style="border-top-color:#DC2626;"><h4>&#128184; Matumizi Yote (TZS)</h4><h2 id="kExpTotal" style="color:#DC2626; margin-top:4px;">0</h2></div>
+        <div class="kpi" style="border-top-color:#15803D;"><h4>&#9989; Salio la Kanisa (TZS)</h4><h2 id="kBalance" style="color:#15803D; margin-top:4px;">0</h2></div>
+      </div>
+
+      <div class="card no-print" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+        <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
+          <label><strong>Kanisa:</strong></label>
+          <select id="churchSelect" style="width:200px;" onchange="renderAll()"></select>
+          <input type="number" id="yearSelect" value="2027" style="width:90px;" onchange="renderAll()">
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn btn-gold" onclick="window.print()">&#128424; Print Taarifa / PDF</button>
+          <button class="btn btn-teal" onclick="exportTreasExcel()">&#128202; Pakua Excel</button>
+        </div>
+      </div>
+
+      <div class="tabs no-print">
+        <button class="tab-btn active" onclick="openTab('income', this)">&#128176; 1. Mapato & Mgawanyo (50%/50%)</button>
+        <button class="tab-btn" onclick="openTab('expense', this)">&#128184; 2. Matumizi Dhidi ya Bajeti</button>
+        <button class="tab-btn" onclick="openTab('summary', this)">&#128202; 3. Taarifa ya Fedha & Konferensi</button>
+      </div>
+      <!-- TAB 1: MAPATO YA SABATO & MGAWANYO WA 50% / 50% -->
+      <div id="tab-income" class="tab-pane active">
+        <div class="card no-print">
+          <h3>&#128176; Ingiza Mapato ya Sabato / Zaka / Sadaka (Mgawanyo wa 50% Kanisa / 50% Konferensi)</h3>
+          <form id="incomeForm" class="form-grid">
+            <div class="f-box"><label>Tarehe ya Mapato:</label><input type="date" id="iDate" required></div>
+            <div class="f-box"><label>Aina ya Mapato:</label>
+              <select id="iType" onchange="calcSplitPreview()" required>
+                <option value="Sadaka za Kawaida (50% / 50%)">Sadaka za Kawaida (50% Kanisa / 50% Konferensi)</option>
+                <option value="Zaka (100% Konferensi)">Zaka (100% Konferensi)</option>
+                <option value="Sadaka za Miradi / Ujenzi (100% Kanisa)">Sadaka za Miradi / Ujenzi (100% Kanisa)</option>
+                <option value="Michango ya Idara / Kambi (100% Kanisa)">Michango ya Idara / Kambi (100% Kanisa)</option>
+                <option value="Sadaka za Shule ya Sabato">Sadaka za Shule ya Sabato (100% Konferensi)</option>
+              </select>
+            </div>
+            <div class="f-box"><label>Mtoaji / Kumbukumbu:</label><input type="text" id="iPayer" list="membersDatalist" placeholder="Jina la Mshiriki au 'Sadaka za Sabato'" required></div>
+            <div class="f-box"><label>Kiasi Kilichopokelewa (TZS):</label><input type="number" id="iAmount" placeholder="Mfano: 100000" oninput="calcSplitPreview()" required></div>
+            <div class="f-box"><label>Fungu la Kanisa (TZS):</label><input type="text" id="iLocalShare" readonly value="0"></div>
+            <div class="f-box"><label>Fungu la Konferensi (TZS):</label><input type="text" id="iConfShare" readonly value="0"></div>
+            <div class="f-box" style="display:flex; align-items:end;"><button type="submit" class="btn btn-green" style="width:100%; justify-content:center;">&#128190; Hifadhi & Toa Risiti</button></div>
+          </form>
+        </div>
+
+        <div class="card" style="overflow-x:auto;">
+          <h3>Daftari la Mapato & Risiti (<span id="lblIncCh"></span>)</h3>
+          <table id="incomeTable">
+            <thead><tr><th>Tarehe</th><th>Aina ya Mapato</th><th>Mtoaji / Maelezo</th><th>Jumla (TZS)</th><th>Kanisa (50%+)</th><th>Konferensi</th><th class="no-print">Risiti & Vitendo</th></tr></thead>
+            <tbody id="incomeBody"></tbody>
+          </table>
+        </div>
+      </div>
+      <!-- TAB 2: MATUMIZI DHIDI YA BAJETI ILIYOPITISHWA -->
+      <div id="tab-expense" class="tab-pane">
+        <div class="card no-print">
+          <h3>&#128184; Ingiza Matumizi ya Fedha za Kanisa</h3>
+          <form id="expenseForm" class="form-grid">
+            <div class="f-box"><label>Tarehe ya Malipo:</label><input type="date" id="eDate" required></div>
+            <div class="f-box"><label>Ofisi / Idara Inayotumia:</label><select id="eDept" required></select></div>
+            <div class="f-box"><label>Kipengele cha Bajeti (Au Maelezo ya Matumizi):</label><input type="text" id="eDesc" list="approvedNeedsList" placeholder="Chagua hitaji la bajeti au andika..." required></div>
+            <div class="f-box"><label>Mpokeaji wa Fedha / Vocha Na.:</label><input type="text" id="ePayee" placeholder="Jina la Mpokeaji & Vocha Na." required></div>
+            <div class="f-box"><label>Kiasi Kilicholipwa (TZS):</label><input type="number" id="eAmount" placeholder="Mfano: 50000" required></div>
+            <div class="f-box" style="display:flex; align-items:end;"><button type="submit" class="btn btn-teal" style="width:100%; justify-content:center;">&#128190; Hifadhi Matumizi</button></div>
+          </form>
+        </div>
+
+        <div class="card" style="overflow-x:auto;">
+          <h3>Daftari la Matumizi ya Kanisa</h3>
+          <table>
+            <thead><tr><th>Tarehe</th><th>Ofisi / Idara</th><th>Maelezo ya Matumizi</th><th>Mpokeaji & Vocha</th><th>Kiasi (TZS)</th><th class="no-print">Vitendo</th></tr></thead>
+            <tbody id="expenseBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- TAB 3: TAARIFA YA FEDHA YA KANISA & KONFERENSI -->
+      <div id="tab-summary" class="tab-pane">
+        <div class="card" style="overflow-x:auto;">
+          <h3>&#128202; Muhtasari wa Fedha za Kanisa & Utumaji Konferensi (<span id="lblSumYr">2027</span>)</h3>
+          <table>
+            <thead><tr><th>Kipengele cha Kifedha</th><th>Kiasi (TZS)</th><th>Maelezo / Mgawanyo</th></tr></thead>
+            <tbody id="summaryBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <datalist id="membersDatalist"></datalist>
+      <datalist id="approvedNeedsList"></datalist>
+    </main>
+  </div>
+  <script src="app.js"></script>
+  <script>
+    const user = checkAuth(['mhazini', 'mhazini_mtaa']);
+    const titleScope = user.role === 'mhazini_mtaa' ? `Mtaa wa ${user.district}` : `Kanisa la ${user.church}`;
+    buildShell(user, "Ofisi ya Mweka Hazina", `${titleScope} • Mapato (50%/50%), Matumizi & Risiti`);
+    let allDocs = [], allBudgets = [];
+
+    function notify(msg, isErr = false) {
+      const t = document.getElementById('toastMsg');
+      t.textContent = msg; t.style.background = isErr ? '#B91C1C' : '#15803D';
+      t.style.display = 'block'; setTimeout(() => { t.style.display = 'none'; }, 3500);
+    }
+
+    function openTab(name, btn) {
+      document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById('tab-' + name).classList.add('active');
+      btn.classList.add('active');
+    }
+
+    async function init() {
+      const dists = await fetchDistricts(user.token);
+      const chSel = document.getElementById('churchSelect');
+      if (user.role === 'mhazini' && user.church && user.church !== 'ALL') {
+        chSel.innerHTML = `<option value="${user.church}">${user.church}</option>`;
+        chSel.disabled = true;
+      } else {
+        (dists[user.district] || Object.values(dists).flat()).forEach(c => chSel.innerHTML += `<option value="${c}">${c}</option>`);
+      }
+
+      const dSel = document.getElementById('eDept');
+      SDA_DEPARTMENTS.forEach(g => {
+        const og = document.createElement('optgroup'); og.label = g.group;
+        g.items.forEach(i => og.innerHTML += `<option value="${i}">${i}</option>`);
+        dSel.appendChild(og);
+      });
+
+      await loadTreasuryData();
+    }
+
+    async function loadTreasuryData() {
+      try {
+        const res = await fetch(`${BASE_DB}/budgets?pageSize=400`, { headers: { 'Authorization': 'Bearer ' + user.token } });
+        if (res.status === 401) { alert("Muda wa kikao umeisha. Ingia tena."); logout(); return; }
+        const json = await res.json();
+        allDocs = []; allBudgets = [];
+
+        if (json.documents) {
+          json.documents.forEach(doc => {
+            const id = doc.name.split('/').pop(), f = doc.fields || {};
+            if (f.recordType) {
+              allDocs.push({
+                id, recordType: f.recordType.stringValue, church: f.church?.stringValue || '',
+                c1: f.c1?.stringValue || '', c2: f.c2?.stringValue || '', c3: f.c3?.stringValue || '',
+                c4: f.c4?.stringValue || '', c5: f.c5?.stringValue || '', c6: f.c6?.stringValue || ''
+              });
+            } else if (f.dept) {
+              allBudgets.push({
+                id, church: f.church?.stringValue || '', year: f.year?.stringValue || '2027',
+                dept: f.dept.stringValue, need: f.need?.stringValue || '',
+                amount: Number(f.amount?.doubleValue || f.amount?.integerValue || 0),
+                status: f.status?.stringValue || 'Rasimu'
+              });
+            }
+          });
+        }
+        renderAll();
+      } catch (e) {
+        notify("Hitilafu ya mtandao wakati wa kupakia data.", true);
+      }
+    }
+    function calcSplitPreview() {
+      const type = document.getElementById('iType').value;
+      const amt = Number(document.getElementById('iAmount').value || 0);
+      let local = 0, conf = 0;
+
+      if (type.includes('50% / 50%')) {
+        local = amt * 0.50;
+        conf = amt * 0.50;
+      } else if (type.includes('100% Konferensi')) {
+        conf = amt;
+      } else {
+        local = amt;
+      }
+      document.getElementById('iLocalShare').value = local.toLocaleString();
+      document.getElementById('iConfShare').value = conf.toLocaleString();
+    }
+
+    document.getElementById('incomeForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const ch = document.getElementById('churchSelect').value;
+      const type = document.getElementById('iType').value;
+      const amt = Number(document.getElementById('iAmount').value || 0);
+      let local = 0, conf = 0;
+      if (type.includes('50% / 50%')) { local = amt * 0.50; conf = amt * 0.50; }
+      else if (type.includes('100% Konferensi')) { conf = amt; }
+      else { local = amt; }
+
+      const res = await fetch(`${BASE_DB}/budgets`, {
+        method: 'POST',
+        headers: { 'Authorization': 'Bearer ' + user.token, 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          fields: {
+            recordType: { stringValue: "treasury_income" },
+            district: { stringValue: user.district },
+            church: { stringValue: ch },
+            c1: { stringValue: document.getElementById('iDate').value },
+            c2: { stringValue: type },
+            c3: { stringValue: document.getElementById('iPayer').value.trim() },
+            c4: { stringValue: String(amt) },
+            c5: { stringValue: String(local) },
+            c6: { stringValue: String(conf) }
+          }
+        })
+      });
+      if (res.ok) {
+        e.target.reset(); calcSplitPreview();
+        notify("Mapato yamehifadhiwa kikamilifu!");
+        await loadTreasuryData();
+      }
+    });
+
+    document.getElementById('expenseForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const ch = document.getElementById('churchSelect').value;
+      const res = await fetch(`${BASE_DB}/budgets`, {
+        method: 'POST',
+        headers: { 'Authorization': 'Bearer ' + user.token, 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          fields: {
+            recordType: { stringValue: "treasury_expense" },
+            district: { stringValue: user.district },
+            church: { stringValue: ch },
+            c1: { stringValue: document.getElementById('eDate').value },
+            c2: { stringValue: document.getElementById('eDept').value },
+            c3: { stringValue: document.getElementById('eDesc').value.trim() },
+            c4: { stringValue: document.getElementById('ePayee').value.trim() },
+            c5: { stringValue: String(Number(document.getElementById('eAmount').value || 0)) }
+          }
+        })
+      });
+      if (res.ok) {
+        e.target.reset();
+        notify("Matumizi yamehifadhiwa!");
+        await loadTreasuryData();
+      }
+    });
+
+    async function delTreasDoc(id) {
+      if (!confirm("Futa kumbukumbu hii ya fedha?")) return;
+      await fetch(`${BASE_DB}/budgets/${id}`, { method: 'DELETE', headers: { 'Authorization': 'Bearer ' + user.token } });
+      notify("Imefutwa!");
+      await loadTreasuryData();
+    }
+    function renderAll() {
+      const ch = document.getElementById('churchSelect').value;
+      const yr = document.getElementById('yearSelect').value;
+      document.getElementById('lblIncCh').textContent = ch;
+      document.getElementById('lblSumYr').textContent = yr;
+
+      const mems = allDocs.filter(d => d.recordType === 'member' && d.church === ch);
+      document.getElementById('membersDatalist').innerHTML = mems.map(m => `<option value="${m.c1}">`).join('');
+
+      const appBuds = allBudgets.filter(b => b.church === ch && b.year === yr && b.status === 'Imeidhinishwa');
+      document.getElementById('approvedNeedsList').innerHTML = appBuds.map(b => `<option value="${b.need} (${b.dept} - Bajeti: ${b.amount.toLocaleString()})">`).join('');
+
+      const incs = allDocs.filter(d => d.recordType === 'treasury_income' && d.church === ch && d.c1.startsWith(yr));
+      const exps = allDocs.filter(d => d.recordType === 'treasury_expense' && d.church === ch && d.c1.startsWith(yr));
+
+      const totInc = incs.reduce((s, x) => s + Number(x.c4 || 0), 0);
+      const totLocal = incs.reduce((s, x) => s + Number(x.c5 || 0), 0);
+      const totConf = incs.reduce((s, x) => s + Number(x.c6 || 0), 0);
+      const totExp = exps.reduce((s, x) => s + Number(x.c5 || 0), 0);
+      const bal = totLocal - totExp;
+
+      document.getElementById('kIncTotal').textContent = totInc.toLocaleString();
+      document.getElementById('kLocalFund').textContent = totLocal.toLocaleString();
+      document.getElementById('kExpTotal').textContent = totExp.toLocaleString();
+      document.getElementById('kBalance').textContent = bal.toLocaleString();
+
+      document.getElementById('incomeBody').innerHTML = incs.map(x => `
+        <tr>
+          <td>${x.c1}</td><td><strong>${x.c2}</strong></td><td>${x.c3}</td>
+          <td style="text-align:right;">${Number(x.c4).toLocaleString()}</td>
+          <td style="text-align:right;color:#15803D;font-weight:bold;">${Number(x.c5).toLocaleString()}</td>
+          <td style="text-align:right;color:#005570;">${Number(x.c6).toLocaleString()}</td>
+          <td class="no-print"><button class="act-btn btn-gold" onclick="printReceipt('${x.id}')">&#128424; Risiti</button> <button class="act-btn btn-red" onclick="delTreasDoc('${x.id}')">&#128465;</button></td>
+        </tr>`).join('') || `<tr><td colspan="7" style="text-align:center;">Hakuna mapato yaliyoingizwa mwaka ${yr} bado.</td></tr>`;
+
+      document.getElementById('expenseBody').innerHTML = exps.map(x => `
+        <tr>
+          <td>${x.c1}</td><td><strong>${x.c2}</strong></td><td>${x.c3}</td><td>${x.c4}</td>
+          <td style="text-align:right;color:#B91C1C;font-weight:bold;">${Number(x.c5).toLocaleString()}</td>
+          <td class="no-print"><button class="act-btn btn-red" onclick="delTreasDoc('${x.id}')">&#128465; Futa</button></td>
+        </tr>`).join('') || `<tr><td colspan="6" style="text-align:center;">Hakuna matumizi yaliyoingizwa mwaka ${yr} bado.</td></tr>`;
+
+      const totBudApp = appBuds.reduce((s, b) => s + b.amount, 0);
+      document.getElementById('summaryBody').innerHTML = `
+        <tr><td><strong>1. Jumla ya Mapato Yote Yaliyokusanywa (${yr})</strong></td><td style="text-align:right;"><strong>${totInc.toLocaleString()} TZS</strong></td><td>Zaka, Sadaka za Kawaida & Miradi</td></tr>
+        <tr><td><strong>2. Fungu la Konferensi / Filidi (Zaka + 50% Sadaka)</strong></td><td style="text-align:right;color:#005570;"><strong>${totConf.toLocaleString()} TZS</strong></td><td>Fedha zinazotumwa Konferensi</td></tr>
+        <tr><td><strong>3. Fungu la Kanisa Mahalia (50% Sadaka + Miradi)</strong></td><td style="text-align:right;color:#15803D;"><strong>${totLocal.toLocaleString()} TZS</strong></td><td>Uwezo halisi wa kifedha wa kanisa</td></tr>
+        <tr><td><strong>4. Bajeti Iliyoidhinishwa na Mchungaji (${yr})</strong></td><td style="text-align:right;">${totBudApp.toLocaleString()} TZS</td><td>Kikomo cha matumizi yaliyopitishwa</td></tr>
+        <tr><td><strong>5. Jumla ya Matumizi Halisi Yaliyofanyika</strong></td><td style="text-align:right;color:#B91C1C;"><strong>${totExp.toLocaleString()} TZS</strong></td><td>Malipo yote ya idara</td></tr>
+        <tr style="background:#E2EFEA;"><td><strong>6. SALIO HALISI LA KANISA (FUNGU LA KANISA - MATUMIZI)</strong></td><td style="text-align:right;font-size:15px;"><strong>${bal.toLocaleString()} TZS</strong></td><td>Fedha iliyopo benki / mkononi</td></tr>
+      `;
+    }
+
+    function printReceipt(id) {
+      const x = allDocs.find(d => d.id === id); if (!x) return;
+      const w = window.open('', '', 'width=550,height=650');
+      w.document.write(`<html><head><title>Risiti Rasmi - SDA</title><style>body{font-family:Arial,sans-serif;padding:25px;}.box{border:3px double #005570;padding:22px;max-width:420px;margin:0 auto;}</style></head><body><div class="box"><div style="text-align:center;border-bottom:2px solid #C59B27;padding-bottom:10px;margin-bottom:14px;"><img src="logo.png" style="width:60px;height:60px;"><h3 style="color:#005570;margin:4px 0;">KANISA LA WAADVENTISTA WASABATO</h3><strong>KANISA LA ${x.church.toUpperCase()} — RISITI YA SADAKA/ZAKA</strong></div><p><strong>Tarehe:</strong> ${x.c1}<br><strong>Namba ya Risiti:</strong> SDA-${x.id.substring(0,6).toUpperCase()}</p><p><strong>Imepokelewa Kutoka:</strong> ${x.c3}</p><p><strong>Kwa Ajili Ya:</strong> ${x.c2}</p><p style="font-size:16px;background:#F0FDF4;padding:10px;border-left:4px solid #15803D;"><strong>Kiasi: TZS ${Number(x.c4).toLocaleString()}</strong></p><p style="font-size:11.5px;color:#475569;"><em>Mungu akubariki kwa uaminifu wako (Malaki 3:10).</em></p><div style="margin-top:28px;">_________________________<br><strong>Mweka Hazina wa Kanisa</strong></div></div></body></html>`);
+      w.document.close(); w.print();
+    }
+
+    function exportTreasExcel() {
+      if (typeof XLSX !== 'undefined') {
+        const wb = XLSX.utils.table_to_book(document.getElementById("incomeTable"), { sheet: "Mapato" });
+        XLSX.writeFile(wb, `Hazina_${user.church}.xlsx`);
+      } else window.print();
+    }
+
+    init();
+  </script>
+</body>
+</html>
