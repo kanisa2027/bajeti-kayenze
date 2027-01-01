@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Ingia - Mfumo wa Bajeti | SDA</title>
-    <link rel="manifest" href="manifest.json">
+  <title>Ingia - Mfumo wa Bajeti & Ofisi | SDA</title>
+  <link rel="manifest" href="manifest.json">
   <meta name="theme-color" content="#005570">
   <link rel="apple-touch-icon" href="logo.png">
   <style>
@@ -17,8 +17,14 @@
     .logo { width: 90px; height: 90px; background: #fff; border: 3px solid var(--sda-gold); border-radius: 50%; padding: 6px; margin-bottom: 16px; object-fit: contain; }
     .right { flex: 1.1; padding: 45px 35px; display: flex; flex-direction: column; justify-content: center; }
     input { width: 100%; padding: 12px; margin: 6px 0 16px; border: 1.5px solid #CBD5E1; border-radius: 8px; font-size: 15px; }
-    button { width: 100%; padding: 14px; background: var(--sda-teal); color: #fff; border: none; border-radius: 8px; font-size: 15px; font-weight: 700; cursor: pointer; }
+    input:focus { outline: none; border-color: var(--sda-teal); box-shadow: 0 0 0 3px rgba(0,85,112,0.12); }
+    .pass-wrap { position: relative; width: 100%; margin: 6px 0 16px; }
+    .pass-wrap input { margin: 0; padding-right: 44px; }
+    .eye-btn { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); background: none; border: none; width: auto; padding: 4px; cursor: pointer; font-size: 18px; color: #475569; }
+    button[type="submit"] { width: 100%; padding: 14px; background: var(--sda-teal); color: #fff; border: none; border-radius: 8px; font-size: 15px; font-weight: 700; cursor: pointer; transition: 0.2s; }
+    button[type="submit"]:hover { background: var(--sda-teal-dark); }
     .msg { padding: 10px; border-radius: 6px; font-size: 13px; margin-bottom: 12px; display: none; background: #FEE2E2; color: #B91C1C; }
+    .msg.ok { background: #DCFCE7; color: #15803D; }
     @media (max-width: 768px) { .card { flex-direction: column; max-width: 420px; } .left { border-right: none; border-bottom: 4px solid var(--sda-gold); padding: 25px; } }
   </style>
 </head>
@@ -28,8 +34,8 @@
     <div class="left">
       <img src="logo.png" alt="SDA Logo" class="logo">
       <h2 style="font-size:19px; margin-bottom:6px;">KANISA LA WAADVENTISTA WASABATO</h2>
-      <p style="color:var(--sda-gold); font-weight:600; font-size:14px;">MFUMO WA BAJETI YA MITAA & MAKANISA</p>
-      <p style="font-size:12px; opacity:0.85; margin-top:6px;">P.O. Box 401, Pasiansi, Mwanza</p>
+      <p style="color:var(--sda-gold); font-weight:600; font-size:14px;">MFUMO WA BAJETI & OFISI ZA KANISA</p>
+      <p style="font-size:12px; opacity:0.85; margin-top:6px;">Umoja &bull; Utumishi &bull; Injili</p>
     </div>
     <div class="right">
       <h2 style="margin-bottom:15px; color:var(--text-dark);">Ingia Kwenye Mfumo</h2>
@@ -38,18 +44,67 @@
         <label><strong>Barua Pepe (Email)</strong></label>
         <input type="email" id="email" placeholder="Weka barua pepe" required>
         <label><strong>Nenosiri (Password)</strong></label>
-        <input type="password" id="password" placeholder="Weka nenosiri" required>
+        <div class="pass-wrap">
+          <input type="password" id="password" placeholder="Weka nenosiri" required>
+          <button type="button" class="eye-btn" id="toggleEyeBtn" onclick="togglePassEye()" title="Onyesha / Ficha Nenosiri">&#128065;</button>
+        </div>
         <button type="submit" id="loginBtn">INGIA KWENYE MFUMO</button>
       </form>
+      <div style="text-align:center; margin-top:15px;">
+        <a href="#" onclick="forgotPasswordLogin(event)" style="color:var(--sda-teal); font-size:13.5px; font-weight:700; text-decoration:none;">&#128273; Umesahau Nenosiri? Bonyeza hapa</a>
+      </div>
     </div>
   </div>
-
   <script src="app.js"></script>
   <script>
+    function togglePassEye() {
+      const pInput = document.getElementById('password');
+      const eyeBtn = document.getElementById('toggleEyeBtn');
+      if (pInput.type === 'password') {
+        pInput.type = 'text';
+        eyeBtn.innerHTML = '&#128584;';
+        eyeBtn.title = 'Ficha Nenosiri';
+      } else {
+        pInput.type = 'password';
+        eyeBtn.innerHTML = '&#128065;';
+        eyeBtn.title = 'Onyesha Nenosiri';
+      }
+    }
+
+    async function forgotPasswordLogin(e) {
+      e.preventDefault();
+      const box = document.getElementById('statusBox');
+      box.className = 'msg';
+      box.style.display = 'none';
+
+      const email = document.getElementById('email').value.trim() || prompt("Andika Barua Pepe (Email) yako iliyosajiliwa kwenye mfumo:");
+      if (!email) return;
+
+      try {
+        const res = await fetch(AUTH_HOST + "/v1/accounts:sendOobCode?key=" + API_KEY, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ requestType: "PASSWORD_RESET", email: email.trim() })
+        });
+        if (res.ok) {
+          box.className = 'msg ok';
+          box.textContent = "Kiungo cha kubadili nenosiri kimetumwa kwenye barua pepe yako (" + email + "). Angalia Inbox au Spam.";
+          box.style.display = 'block';
+        } else {
+          const err = await res.json();
+          throw new Error(err.error ? err.error.message : "Barua pepe haijatambuliwa.");
+        }
+      } catch (err) {
+        box.textContent = "Hitilafu: " + err.message;
+        box.style.display = 'block';
+      }
+    }
+
     document.getElementById('loginForm').addEventListener('submit', async (e) => {
       e.preventDefault();
       const box = document.getElementById('statusBox');
       const btn = document.getElementById('loginBtn');
+      box.className = 'msg';
       box.style.display = 'none';
       btn.disabled = true; btn.textContent = 'INAINGIA...';
 
