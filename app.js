@@ -239,12 +239,13 @@ function saveChurchPhoto(e, placeKey) {
       localStorage.setItem('sda_church_photo_' + placeKey, compressed);
       const img = document.getElementById('sidebarChurchImg');
       img.src = compressed;
+      img.style.width = '100%';
+      img.style.height = '130px';
       img.style.objectFit = 'cover';
+      img.style.objectPosition = 'center top';
       img.style.padding = '0';
       img.style.background = '#04254E';
-    };
-    imgObj.src = ev.target.result;
-  };
+
   r.readAsDataURL(file);
 }
 
