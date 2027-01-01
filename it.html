@@ -27,7 +27,7 @@
       </div>
 
       <div class="card">
-        <h3>1. Udhibiti Mkuu wa Mfumo, Matengenezo & Nakala (Backup)</h3>
+        <h3>1. Udhibiti Mkuu wa Mfumo, Matengenezo, Backup & Restore</h3>
         <div class="control-card">
           <div>
             <strong style="font-size:14.5px;">&#128679; Hali ya Matengenezo (Maintenance Mode)</strong>
@@ -52,6 +52,8 @@
 
         <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:10px;">
           <button class="btn btn-blue" onclick="downloadFullBackup()">&#128229; Pakua Backup Kamili ya Mfumo (JSON)</button>
+          <button class="btn btn-green" onclick="document.getElementById('restoreBackupInput').click()">&#128228; Rejesha Data Kutoka Backup (JSON)</button>
+          <input type="file" id="restoreBackupInput" accept=".json" style="display:none;" onchange="restoreFullBackup(event)">
         </div>
       </div>
       <div class="danger-zone">
@@ -201,7 +203,6 @@
       document.getElementById('kUsers').textContent = users.length;
       document.getElementById('kRecords').textContent = allSystemDocs.length;
     }
-
     function populatePurgeChurches() {
       const d = document.getElementById('purgeDistSelect').value, cSel = document.getElementById('purgeChurchSelect');
       cSel.innerHTML = '';
@@ -234,6 +235,39 @@
       const blob = new Blob([JSON.stringify({ exportedAt: new Date().toISOString(), districts, users, records: allSystemDocs }, null, 2)], { type: "application/json" });
       const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `SDA_System_Backup_${new Date().toISOString().split('T')[0]}.json`; a.click();
       notify("Backup ya mfumo mzima imepakuliwa!");
+    }
+
+    async function restoreFullBackup(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = async (ev) => {
+        try {
+          const parsed = JSON.parse(ev.target.result);
+          const recs = parsed.records || [];
+          if (!recs.length) return notify("Faili hili la Backup halina rekodi zozote.", true);
+          if (!confirm(`Je, unataka kurejesha rekodi ${recs.length} kutoka kwenye Backup ya tarehe ${parsed.exportedAt || ''}?`)) return;
+
+          for (let i = 0; i < recs.length; i += 400) {
+            const writes = recs.slice(i, i + 400).map(r => ({
+              update: {
+                name: r.fullPath || `projects/${PROJECT_ID}/databases/(default)/documents/budgets/${r.id}`,
+                fields: r.raw || {}
+              }
+            }));
+            await batchWriteBudgets(user.token, writes);
+          }
+
+          notify(`Hongera! Rekodi ${recs.length} zimerejeshwa kikamilifu!`);
+          await loadAllSystemRecords();
+          updateAdminKPIs();
+        } catch (err) {
+          notify("Hitilafu: Faili la Backup si sahihi (" + err.message + ")", true);
+        } finally {
+          e.target.value = '';
+        }
+      };
+      reader.readAsText(file);
     }
     function populateDistrictDropdowns() {
       const dSel = document.getElementById('distSelect'), uSel = document.getElementById('uDistrict'), pSel = document.getElementById('purgeDistSelect'), dBody = document.getElementById('distBody');
